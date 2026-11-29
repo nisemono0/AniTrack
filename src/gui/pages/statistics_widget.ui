@@ -96,6 +96,9 @@
      </item>
      <item row="6" column="1">
       <widget class="QLabel" name="labelStandardDeviation">
+       <property name="cursor">
+        <cursorShape>IBeamCursor</cursorShape>
+       </property>
        <property name="text">
         <string>Score deviation</string>
        </property>
@@ -219,6 +222,9 @@
      </item>
      <item row="5" column="1">
       <widget class="QLabel" name="labelMeanScore">
+       <property name="cursor">
+        <cursorShape>IBeamCursor</cursorShape>
+       </property>
        <property name="text">
         <string>Mean score</string>
        </property>
@@ -232,6 +238,9 @@
      </item>
      <item row="4" column="1">
       <widget class="QLabel" name="labelTimeWatched">
+       <property name="cursor">
+        <cursorShape>IBeamCursor</cursorShape>
+       </property>
        <property name="text">
         <string>Time watched</string>
        </property>
@@ -245,6 +254,9 @@
      </item>
      <item row="3" column="1">
       <widget class="QLabel" name="labelEpisodeCount">
+       <property name="cursor">
+        <cursorShape>IBeamCursor</cursorShape>
+       </property>
        <property name="text">
         <string>Episode count</string>
        </property>
@@ -258,6 +270,9 @@
      </item>
      <item row="2" column="1">
       <widget class="QLabel" name="labelAnimeCount">
+       <property name="cursor">
+        <cursorShape>IBeamCursor</cursorShape>
+       </property>
        <property name="text">
         <string>Anime count</string>
        </property>
@@ -293,6 +308,9 @@
      </item>
      <item row="0" column="1">
       <widget class="QLabel" name="labelUsername">
+       <property name="cursor">
+        <cursorShape>IBeamCursor</cursorShape>
+       </property>
        <property name="text">
         <string>Username</string>
        </property>
@@ -306,6 +324,9 @@
      </item>
      <item row="1" column="1">
       <widget class="QLabel" name="labelUserId">
+       <property name="cursor">
+        <cursorShape>IBeamCursor</cursorShape>
+       </property>
        <property name="text">
         <string>User id</string>
        </property>
@@ -430,6 +451,9 @@
      </item>
      <item row="2" column="1">
       <widget class="QLabel" name="labelDatabaseLocation">
+       <property name="cursor">
+        <cursorShape>IBeamCursor</cursorShape>
+       </property>
        <property name="text">
         <string>Database location</string>
        </property>
@@ -443,6 +467,9 @@
      </item>
      <item row="0" column="1">
       <widget class="QLabel" name="labelDatabaseCount">
+       <property name="cursor">
+        <cursorShape>IBeamCursor</cursorShape>
+       </property>
        <property name="text">
         <string>Database count</string>
        </property>
@@ -456,6 +483,9 @@
      </item>
      <item row="1" column="1">
       <widget class="QLabel" name="labelDatabaseSize">
+       <property name="cursor">
+        <cursorShape>IBeamCursor</cursorShape>
+       </property>
        <property name="text">
         <string>Database size</string>
        </property>
@@ -558,6 +588,9 @@
      </item>
      <item row="0" column="1">
       <widget class="QLabel" name="labelCacheCount">
+       <property name="cursor">
+        <cursorShape>IBeamCursor</cursorShape>
+       </property>
        <property name="text">
         <string>Cache count</string>
        </property>
@@ -593,6 +626,9 @@
      </item>
      <item row="1" column="1">
       <widget class="QLabel" name="labelCacheSize">
+       <property name="cursor">
+        <cursorShape>IBeamCursor</cursorShape>
+       </property>
        <property name="text">
         <string>Cache size</string>
        </property>
@@ -606,6 +642,9 @@
      </item>
      <item row="2" column="1">
       <widget class="QLabel" name="labelCacheLocation">
+       <property name="cursor">
+        <cursorShape>IBeamCursor</cursorShape>
+       </property>
        <property name="text">
         <string>Cache location</string>
        </property>
