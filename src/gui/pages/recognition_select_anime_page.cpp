@@ -88,8 +88,6 @@ void RecognitionSelectAnimePage::updateSelection() {
     this->ui_->labelNotInList->setVisible(has_not_in_list_items);
     this->ui_->lineNotInList->setVisible(has_not_in_list_items);
     this->ui_->scrollAreaNotInList->setVisible(has_not_in_list_items);
-
-
 }
 
 void RecognitionSelectAnimePage::initPage() {
