@@ -26,27 +26,17 @@ public:
 
 public slots:
     void onAnimeAddFinished(const QList<AnilistAnime> &anime_list);
-
-    void onQuietSearchFinished(const QList<AnilistMedia> &media_list);
-    void onIdSearchFinished(const QList<AnilistMedia> &media_list);
-
-    void onQuietSearchFailed(const QString &message);
-    void onIdSearchFailed(const QString &message);
-
-    void onRecognizedAnimeSelected(const RecognizedAnime &selected_anime);
+    void onRecognizedAnimeSelected(const AnilistAnime &selected_anime);
 
 signals:
     void requestShowNoMatchPage(const QString &message);
     void requestShowIdlePage();
-    void requestShowSelectAnimePage(const QList<RecognizedAnime> &recognized_anime,
+    void requestShowSelectAnimePage(const QList<AnilistAnime> &recognized_anime,
                                     const QString &title,
                                     int episode,
                                     const QString &release_group);
     void requestShowNowPlayingPage(const RecognizedAnime &recognized_anime, const QString &title);
-
     void requestShowSearchPage(const QString &title, int episode);
-
-    void requestAnimeSearchById(const QList<int> &media_ids);
 
 private:
     Database *database_;
@@ -54,9 +44,6 @@ private:
     QString recognized_title_;
     QString recognized_release_group_;
     int recognized_episode_;
-
-    QList<RecognizedAnime> recognized_anime_;
-    QHash<int, int> missing_ids_to_redirected_episode_;
 
     bool recognition_enabled_ = true;
     double min_score_ = 0.6;
@@ -73,7 +60,7 @@ private:
 
     void failRecognition(const QString &message);
 
-    void handleExactMatch(const int media_id);
+    void handleSingleMatch(const int media_id);
     void handlePartialMatches(const QList<int> &media_ids);
 
 private slots:
