@@ -17,26 +17,19 @@ public:
 public slots:
     void requestAnimeSearch(const QString &title);
     void requestQuietAnimeSearch(const QString &title);
-    void requestAnimeSearchById(const QList<int> &media_ids);
 
 signals:
     void searchProgressStarted(const QString &title, const QString &message);
     void searchProgressFinished();
 
     void searchFinished(const QList<AnilistMedia> &media_list);
-    void quietSearchFinished(const QList<AnilistMedia> &media_list);
-    void idSearchFinished(const QList<AnilistMedia> &media_list);
-
     void searchFailed(const QString &title, const QString &message);
-    void quietSearchFailed(const QString &message);
-    void idSearchFailed(const QString &message);
 
 private:
     enum class SearchType {
         None,
         Normal,
-        Quiet,
-        Id
+        Quiet
     };
     AnilistApi *anilist_api_;
 

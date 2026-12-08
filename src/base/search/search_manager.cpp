@@ -8,7 +8,6 @@ SearchManager::SearchManager(
     anilist_api_(anilist_api) {
 
     connect(this->anilist_api_, &AnilistApi::searchAnimeFailed, this, &SearchManager::onSearchAnimeFailed);
-
     connect(this->anilist_api_, &AnilistApi::searchAnimeFinished, this, &SearchManager::onSearchAnimeFinished);
 }
 
@@ -39,17 +38,6 @@ void SearchManager::requestQuietAnimeSearch(const QString &title) {
     this->anilist_api_->searchAnime(title);
 }
 
-void SearchManager::requestAnimeSearchById(const QList<int> &media_ids) {
-    if (this->search_in_progress_) {
-        return;
-    }
-
-    this->search_in_progress_ = true;
-    this->search_type_ = SearchType::Id;
-
-    this->anilist_api_->searchAnimeIds(media_ids);
-}
-
 void SearchManager::resetSearch() {
     this->search_in_progress_ = false;
     this->search_type_ = SearchType::None;
@@ -71,11 +59,10 @@ void SearchManager::onSearchAnimeFailed(const QString &message) {
             break;
         }
         case SearchType::Quiet: {
-            emit quietSearchFailed(message);
-            break;
-        }
-        case SearchType::Id: {
-            emit idSearchFailed(message);
+            emit searchFailed(
+                QStringLiteral("Quiet search"),
+                message
+            );
             break;
         }
     }
@@ -94,11 +81,7 @@ void SearchManager::onSearchAnimeFinished(const QList<AnilistMedia> &media_list)
             break;
         }
         case SearchType::Quiet: {
-            emit quietSearchFinished(media_list);
-            break;
-        }
-        case SearchType::Id: {
-            emit idSearchFinished(media_list);
+            emit searchFinished(media_list);
             break;
         }
     }
