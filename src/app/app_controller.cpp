@@ -153,21 +153,11 @@ void AppController::setupSearchConnections() {
     connect(this, &AppController::requestAnimeSearch, this->search_manager_, &SearchManager::requestAnimeSearch);
     connect(this, &AppController::requestQuietAnimeSearch, this->search_manager_, &SearchManager::requestQuietAnimeSearch);
 
-    connect(this->recognition_manager_, &RecognitionManager::requestAnimeSearchById, this->search_manager_, &SearchManager::requestAnimeSearchById);
-
     connect(this->search_manager_, &SearchManager::searchProgressStarted, this, &AppController::requestShowInfiniteProgressDialog);
     connect(this->search_manager_, &SearchManager::searchProgressFinished, this, &AppController::requestCloseInfiniteProgressDialog);
 
     connect(this->search_manager_, &SearchManager::searchFinished, this, &AppController::searchFinished);
-
-    connect(this->search_manager_, &SearchManager::quietSearchFinished, this->recognition_manager_, &RecognitionManager::onQuietSearchFinished);
-    connect(this->search_manager_, &SearchManager::idSearchFinished, this->recognition_manager_, &RecognitionManager::onIdSearchFinished);
-
     connect(this->search_manager_, &SearchManager::searchFailed, this, &AppController::onErrorOccurred);
-
-    connect(this->search_manager_, &SearchManager::quietSearchFailed, this->recognition_manager_, &RecognitionManager::onQuietSearchFailed);
-    connect(this->search_manager_, &SearchManager::idSearchFailed, this->recognition_manager_, &RecognitionManager::onIdSearchFailed);
-
 }
 
 void AppController::setupRecognitionConnections() {

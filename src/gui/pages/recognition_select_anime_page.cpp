@@ -22,7 +22,7 @@ void RecognitionSelectAnimePage::updateUserPreferences(const AnilistAccount::Use
     this->updateSelection();
 }
 
-void RecognitionSelectAnimePage::setAnimeSelection(const QList<RecognizedAnime> &recognized_anime) {
+void RecognitionSelectAnimePage::setAnimeSelection(const QList<AnilistAnime> &recognized_anime) {
     this->recognized_anime_ = recognized_anime;
     this->updateSelection();
 }
@@ -43,12 +43,7 @@ void RecognitionSelectAnimePage::setPlayingAnime(const QString &title, int episo
 void RecognitionSelectAnimePage::clearSelection() {
     QLayoutItem *item;
 
-    while ((item = this->ui_->verticalLayoutInList->takeAt(0)) != nullptr) {
-        delete item->widget();
-        delete item;
-    }
-
-    while ((item = this->ui_->verticalLayoutNotInList->takeAt(0)) != nullptr) {
+    while ((item = this->ui_->verticalLayoutAnimeList->takeAt(0)) != nullptr) {
         delete item->widget();
         delete item;
     }
@@ -72,28 +67,13 @@ void RecognitionSelectAnimePage::updateSelection() {
             );
         });
 
-        if (recognized.entry) {
-            this->ui_->verticalLayoutInList->addWidget(label);
-        } else {
-            this->ui_->verticalLayoutNotInList->addWidget(label);
-        }
+        this->ui_->verticalLayoutAnimeList->addWidget(label);
     }
-
-    const bool has_in_list_items = this->ui_->verticalLayoutInList->count() > 0;
-    this->ui_->labelInList->setVisible(has_in_list_items);
-    this->ui_->lineInList->setVisible(has_in_list_items);
-    this->ui_->scrollAreaInList->setVisible(has_in_list_items);
-
-    const bool has_not_in_list_items = this->ui_->verticalLayoutNotInList->count() > 0;
-    this->ui_->labelNotInList->setVisible(has_not_in_list_items);
-    this->ui_->lineNotInList->setVisible(has_not_in_list_items);
-    this->ui_->scrollAreaNotInList->setVisible(has_not_in_list_items);
 }
 
 void RecognitionSelectAnimePage::initPage() {
     this->ui_->setupUi(this);
-    this->ui_->verticalLayoutInList->setAlignment(Qt::AlignTop);
-    this->ui_->verticalLayoutNotInList->setAlignment(Qt::AlignTop);
+    this->ui_->verticalLayoutAnimeList->setAlignment(Qt::AlignTop);
 }
 
 void RecognitionSelectAnimePage::setupPage() {

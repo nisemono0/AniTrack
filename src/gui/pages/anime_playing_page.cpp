@@ -42,7 +42,7 @@ void AnimePlayingPage::showIdlePage() {
     this->stopNowPlaying();
 }
 
-void AnimePlayingPage::showSelectAnimePage(const QList<RecognizedAnime> &recognized_anime,
+void AnimePlayingPage::showSelectAnimePage(const QList<AnilistAnime> &recognized_anime,
                                            const QString &title,
                                            int episode,
                                            const QString &release_group) {

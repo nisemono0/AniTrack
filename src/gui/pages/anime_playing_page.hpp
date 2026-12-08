@@ -3,8 +3,7 @@
 #include "ui_anime_playing_widget.h"
 
 #include "base/anilist/anilist_account.hpp"
-
-#include "base/recognition/recognized_anime.hpp"
+#include "base/anilist/anilist_anime.hpp"
 
 #include <QWidget>
 
@@ -25,7 +24,7 @@ public slots:
 
     void showNoMatchPage(const QString &message);
     void showIdlePage();
-    void showSelectAnimePage(const QList<RecognizedAnime> &recognized_anime,
+    void showSelectAnimePage(const QList<AnilistAnime> &recognized_anime,
                              const QString &title,
                              int episode,
                              const QString &release_group);
@@ -42,7 +41,7 @@ signals:
     void requestAddNowPlayingMedia(const AnilistMedia &media, int progress);
     void requestSetNowPlayingAnimeProgress(const AnilistAnime &anime, int progress);
 
-    void recognizedAnimeSelected(const RecognizedAnime &recognized_anime);
+    void recognizedAnimeSelected(const AnilistAnime &recognized_anime);
 
     void requestShowStatusBarMessage(const QString &message, int timeout);
 

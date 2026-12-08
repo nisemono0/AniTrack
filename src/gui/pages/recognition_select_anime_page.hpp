@@ -3,8 +3,7 @@
 #include "ui_recognition_select_anime_widget.h"
 
 #include "base/anilist/anilist_account.hpp"
-
-#include "base/recognition/recognized_anime.hpp"
+#include "base/anilist/anilist_anime.hpp"
 
 #include <QWidget>
 #include <QLabel>
@@ -22,11 +21,11 @@ public:
 
     void updateUserPreferences(const AnilistAccount::User &user);
 
-    void setAnimeSelection(const QList<RecognizedAnime> &recognized_anime);
+    void setAnimeSelection(const QList<AnilistAnime> &recognized_anime);
     void setPlayingAnime(const QString &title, int episode, const QString &release_group);
 
 signals:
-    void recognizedAnimeSelected(const RecognizedAnime &recognized_anime);
+    void recognizedAnimeSelected(const AnilistAnime &recognized_anime);
     void requestQuietAnimeSearch(const QString &title);
 
 private:
@@ -35,7 +34,7 @@ private:
     AnilistAccount::TitleLanguage title_language_;
     QString playing_title_;
 
-    QList<RecognizedAnime> recognized_anime_;
+    QList<AnilistAnime> recognized_anime_;
 
     void clearSelection();
     void updateSelection();

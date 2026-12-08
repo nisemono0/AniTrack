@@ -263,7 +263,7 @@ void MainWindow::setupPlayingPage() {
     connect(this->app_controller_, &AppController::requestShowIdlePage, this->ui_->pagePlaying, &AnimePlayingPage::showIdlePage);
     connect(
         this->app_controller_, &AppController::requestShowSelectAnimePage,
-        this->ui_->pagePlaying, [this] (const QList<RecognizedAnime> &recognized_anime, const QString &title, int episode, const QString &release_group) {
+        this->ui_->pagePlaying, [this] (const QList<AnilistAnime> &recognized_anime, const QString &title, int episode, const QString &release_group) {
             if (this->recognition_fail_goto_now_playing_) {
                 this->ui_->listWidgetNavigation->setCurrentPage(ListWidgetNavigation::Page::Playing);
             }
