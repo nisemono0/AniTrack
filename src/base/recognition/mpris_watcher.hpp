@@ -13,10 +13,12 @@ public:
 
     // Register any whitelisted already running players
     void registerRunningPlayers();
+    // Reset the mpris watcher
+    void reset();
 
 signals:
     void mediaFileChanged(const QString &file_name);
-    void mediaPlayerClosed();
+    void mprisServicesCleared();
 
 private:
     QDBusServiceWatcher *dbus_watcher_;

@@ -56,6 +56,31 @@ void MprisWatcher::registerRunningPlayers() {
     }
 }
 
+void MprisWatcher::reset() {
+    for (const auto &service : this->active_services_) {
+        const bool disconnected = this->session_bus_.disconnect(
+            service,
+            MprisConfig::ObjectPath,
+            MprisConfig::PropertiesInterface,
+            MprisConfig::PropertiesChangedSignal,
+            this,
+            SLOT(onPropertiesChanged(QString,QVariantMap,QStringList))
+        );
+
+        if (!disconnected) {
+            Log::warning(
+                CONTEXT_CLASS,
+                QStringLiteral("Failed to disconnect: %1").arg(service)
+            );
+        }
+    }
+
+    this->current_file_url_.clear();
+    this->active_services_.clear();
+
+    emit mprisServicesCleared();
+}
+
 void MprisWatcher::processMetadataAndNotify(const QVariantMap &metadata_vmap) {
     if (metadata_vmap.isEmpty()) {
         Log::warning(
@@ -209,7 +234,7 @@ void MprisWatcher::onServiceUnregistered(const QString &service_name) {
 
     if (this->active_services_.isEmpty()) {
         this->current_file_url_.clear();
-        emit mediaPlayerClosed();
+        emit mprisServicesCleared();
     }
 }
 

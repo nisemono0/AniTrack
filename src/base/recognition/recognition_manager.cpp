@@ -31,6 +31,8 @@ void RecognitionManager::onAnimeAddFinished(const QList<AnilistAnime> &anime_lis
     for (const auto &anime : anime_list) {
         this->recognition_cache_->addMedia(anime.media);
     }
+    this->mpris_watcher_->reset();
+    this->mpris_watcher_->registerRunningPlayers();
 }
 
 void RecognitionManager::onRecognizedAnimeSelected(const AnilistAnime &selected_anime) {
@@ -66,7 +68,7 @@ void RecognitionManager::initWatcher() {
     this->mpris_watcher_ = new MprisWatcher(this);
 
     connect(this->mpris_watcher_, &MprisWatcher::mediaFileChanged, this, &RecognitionManager::onMediaFileChanged);
-    connect(this->mpris_watcher_, &MprisWatcher::mediaPlayerClosed, this, &RecognitionManager::onMediaPlayerClosed);
+    connect(this->mpris_watcher_, &MprisWatcher::mprisServicesCleared, this, &RecognitionManager::onMprisServicesCleared);
 }
 
 void RecognitionManager::failRecognition(const QString &message) {
@@ -198,7 +200,7 @@ void RecognitionManager::onMediaFileChanged(const QString &filename) {
     this->handlePartialMatches(media_ids);
 }
 
-void RecognitionManager::onMediaPlayerClosed() {
+void RecognitionManager::onMprisServicesCleared() {
     this->resetRecognition();
     emit requestShowIdlePage();
 }

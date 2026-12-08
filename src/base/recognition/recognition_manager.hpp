@@ -65,7 +65,7 @@ private:
 
 private slots:
     void onMediaFileChanged(const QString &filename);
-    void onMediaPlayerClosed();
+    void onMprisServicesCleared();
 
     void applySettings();
 
