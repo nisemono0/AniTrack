@@ -57,7 +57,7 @@ void MprisWatcher::registerRunningPlayers() {
 }
 
 void MprisWatcher::reset() {
-    for (const auto &service : this->active_services_) {
+    for (const auto &service : std::as_const(this->active_services_)) {
         const bool disconnected = this->session_bus_.disconnect(
             service,
             MprisConfig::ObjectPath,
