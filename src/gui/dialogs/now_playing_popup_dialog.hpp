@@ -14,8 +14,6 @@ class NowPlayingPopupDialog final : public QDialog {
     Q_OBJECT;
 public:
     enum class PopupType {
-        AddWatching,
-        AddCompleted,
         Update,
         Complete
     };

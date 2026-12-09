@@ -36,9 +36,7 @@ signals:
     void requestQuietAnimeSearch(const QString &title);
 
     void requestShowAnimeInfoEditDialog(const AnilistAnime &anime, AnimeInfoEditDialog::Page page);
-    void requestAddMedia(const QList<AnilistMedia> &media_list, AnilistEntry::Status status);
 
-    void requestAddNowPlayingMedia(const AnilistMedia &media, int progress);
     void requestSetNowPlayingAnimeProgress(const AnilistAnime &anime, int progress);
 
     void recognizedAnimeSelected(const AnilistAnime &recognized_anime);

@@ -105,8 +105,7 @@ void RecognitionManager::handleSingleMatch(const int media_id) {
     }
 
     RecognizedAnime recognized;
-    recognized.entry = anime.entry;
-    recognized.media = anime.media;
+    recognized.anime = anime;
     recognized.release_group = this->recognized_release_group_;
     recognized.episode = redirection.episode;
 

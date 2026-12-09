@@ -33,13 +33,11 @@ void RecognitionNowPlayingPage::handleAnimeLoadAddUpdateFinished(const QList<Ani
     }
 
     for (const auto &anime : anime_list) {
-        if (anime.media.id != this->media_.id) {
+        if (anime.media.id != this->anime_.media.id) {
             continue;
         }
 
-        this->entry_ = anime.entry;
-        this->media_ = anime.media;
-        this->showEdit();
+        this->anime_ = anime;
 
         this->updateNowPlayingInfo();
     }
@@ -50,21 +48,15 @@ void RecognitionNowPlayingPage::setAnimeRecognized(bool anime_recognized) {
 }
 
 void RecognitionNowPlayingPage::setNowPlayingAnime(const RecognizedAnime &recognized_anime, const QString &title) {
+    this->playing_title_ = AnilistUtils::animeTitleToPrettyString(recognized_anime.anime.media.title, this->title_language_);
+    this->recognized_title_ = title;
     this->playing_episode_ = recognized_anime.episode;
     this->release_group_ = recognized_anime.release_group;
 
-    const bool is_same_anime = this->entry_.has_value() && this->media_.id == recognized_anime.media.id;
-
-    this->media_ = recognized_anime.media;
-    // entry_ is nullopt if anime not in our list
-    if (!recognized_anime.entry) {
-        this->entry_.reset();
-        this->showAdd();
-    } else {
-        if (!is_same_anime) {
-            this->entry_ = recognized_anime.entry;
-        }
-        this->showEdit();
+    const bool is_same_media_id = this->anime_.media.id == recognized_anime.anime.media.id;
+    const bool is_same_progress = this->anime_.entry.state().progress == recognized_anime.anime.entry.state().progress;
+    if (!(is_same_media_id && is_same_progress)) {
+        this->anime_ = recognized_anime.anime;
     }
 
     this->updateCoverImage();
@@ -86,17 +78,6 @@ void RecognitionNowPlayingPage::stopPopupTimer() {
     this->display_timer_->stop();
 }
 
-void RecognitionNowPlayingPage::showEdit() {
-    this->ui_->pushButtonEdit->show();
-    this->ui_->comboBoxAnimeStatus->hide();
-}
-
-void RecognitionNowPlayingPage::showAdd() {
-    this->ui_->pushButtonEdit->hide();
-    this->ui_->comboBoxAnimeStatus->show();
-    this->ui_->comboBoxAnimeStatus->setCurrentIndex(-1);
-}
-
 void RecognitionNowPlayingPage::initPage() {
     this->ui_->setupUi(this);
 
@@ -111,22 +92,13 @@ void RecognitionNowPlayingPage::initPage() {
 void RecognitionNowPlayingPage::setupPage() {
     connect(this->ui_->pushButtonManualSearch, &QPushButton::clicked, this, [this] {
         emit requestShowSearchPage(
-            this->playing_title_,
+            this->recognized_title_,
             this->playing_episode_
         );
     });
 
-    connect(this->ui_->comboBoxAnimeStatus, &AnimeStatusComboBox::animeStatusActivated, this, [this] (AnilistEntry::Status status) {
-        emit requestAddMedia({this->media_}, status);
-    });
-
     connect(this->ui_->pushButtonEdit, &QPushButton::clicked, this, [this] {
-        AnilistAnime anime{
-            this->entry_.value(),
-            this->media_
-        };
-
-        emit requestShowAnimeInfoEditDialog(anime, AnimeInfoEditDialog::Page::Edit);
+        emit requestShowAnimeInfoEditDialog(this->anime_, AnimeInfoEditDialog::Page::Edit);
     });
 
     connect(this->popup_timer_, &QTimer::timeout, this, &RecognitionNowPlayingPage::onPopupTimerTimeout);
@@ -144,7 +116,7 @@ void RecognitionNowPlayingPage::setupPage() {
 }
 
 void RecognitionNowPlayingPage::updateCoverImage() {
-    auto *request = Cache::requestPixmap(this->media_.cover_url);
+    auto *request = Cache::requestPixmap(this->anime_.media.cover_url);
     connect(request, &ImageRequest::finished, this->ui_->labelCoverImage, &QLabel::setPixmap);
     connect(request, &ImageRequest::failed, this, [this] {
         Log::warning(
@@ -158,26 +130,20 @@ void RecognitionNowPlayingPage::updateCoverImage() {
 }
 
 void RecognitionNowPlayingPage::updateNowPlayingInfo() {
-    const auto &media = this->media_;
+    const auto &media = this->anime_.media;
+    const auto &entry = this->anime_.entry;
 
-    // Show the entry progress if entry in our list
-    // otherwise hide it
-    const auto &entry = this->entry_;
-    if (entry) {
-        this->ui_->labelProgress->setVisible(true);
-        this->ui_->labelProgressText->setVisible(true);
-        if (media.episodes <= 0) {
-            this->ui_->labelProgressText->setText(
-                QStringLiteral("%1/?").arg(entry->state().progress)
-            );
-        } else {
-            this->ui_->labelProgressText->setText(
-                QStringLiteral("%1/%2").arg(entry->state().progress).arg(media.episodes)
-            );
-        }
+
+    this->ui_->labelProgress->setVisible(true);
+    this->ui_->labelProgressText->setVisible(true);
+    if (media.episodes <= 0) {
+        this->ui_->labelProgressText->setText(
+            QStringLiteral("%1/?").arg(entry.state().progress)
+        );
     } else {
-        this->ui_->labelProgress->setVisible(false);
-        this->ui_->labelProgressText->setVisible(false);
+        this->ui_->labelProgressText->setText(
+            QStringLiteral("%1/%2").arg(entry.state().progress).arg(media.episodes)
+        );
     }
 
     // Now playing episode
@@ -187,7 +153,6 @@ void RecognitionNowPlayingPage::updateNowPlayingInfo() {
     );
 
     // Top title
-    this->playing_title_ = AnilistUtils::animeTitleToPrettyString(media.title, this->title_language_);
     this->ui_->labelTitleHeader->setText(
         LinksUtils::createTextLink(media.site_url, this->playing_title_)
     );
@@ -262,85 +227,40 @@ void RecognitionNowPlayingPage::openPopupDialog(const QString &header_text,
 void RecognitionNowPlayingPage::onPopupTimerTimeout() {
     this->display_timer_->stop();
 
-    const bool is_last_episode = this->media_.episodes > 0 && this->playing_episode_ >= this->media_.episodes;
+    const bool is_last_episode = this->anime_.media.episodes > 0 && this->playing_episode_ >= this->anime_.media.episodes;
 
-    // anime not in list, ask to add
-    if (!this->entry_) {
+    // update anime
+    // ask to set it as completed if current episode >= total episodes
+    // and anime has a known number of episodes media.episodes > 0
+    // don't show the popup if current episode == entry progress
+    if (is_last_episode) {
         if (this->is_popup_auto_accept_enabled_) {
-            if (is_last_episode) {
-                this->onPopupAccepted(NowPlayingPopupDialog::PopupType::AddCompleted);
-            } else {
-                this->onPopupAccepted(NowPlayingPopupDialog::PopupType::AddWatching);
-            }
+            this->onPopupAccepted(NowPlayingPopupDialog::PopupType::Complete);
         } else {
-            if (is_last_episode) {
-                this->openPopupDialog(
-                    this->playing_title_,
-                    QStringLiteral("Add to list as completed"),
-                    NowPlayingPopupDialog::PopupType::AddCompleted
-                );
-            } else {
-                this->openPopupDialog(
-                    this->playing_title_,
-                    QStringLiteral("Add as watching and set progress to: %1").arg(this->playing_episode_),
-                    NowPlayingPopupDialog::PopupType::AddWatching
-                );
-            }
+            this->openPopupDialog(
+                this->playing_title_,
+                QStringLiteral("Set as completed"),
+                NowPlayingPopupDialog::PopupType::Complete
+            );
         }
-    } else {
-        // anime in list, update it
-        // ask to set it as completed if current episode >= total episodes
-        // and anime has a known number of episodes media.episodes > 0
-        // don't show the popup if current episode == entry progress
-        if (is_last_episode) {
-            if (this->is_popup_auto_accept_enabled_) {
-                this->onPopupAccepted(NowPlayingPopupDialog::PopupType::Complete);
-            } else {
-                this->openPopupDialog(
-                    this->playing_title_,
-                    QStringLiteral("Set as completed"),
-                    NowPlayingPopupDialog::PopupType::Complete
-                );
-            }
-        } else if (this->playing_episode_ > this->entry_->state().progress) {
-            // ask to set progress to currently playing episode
-            if (this->is_popup_auto_accept_enabled_) {
-                this->onPopupAccepted(NowPlayingPopupDialog::PopupType::Update);
-            } else {
-                this->openPopupDialog(
-                    this->playing_title_,
-                    QStringLiteral("Set as watching and progress to: %1").arg(this->playing_episode_),
-                    NowPlayingPopupDialog::PopupType::Update
-                );
-            }
+    } else if (this->playing_episode_ > this->anime_.entry.state().progress) {
+        // ask to set progress to currently playing episode
+        if (this->is_popup_auto_accept_enabled_) {
+            this->onPopupAccepted(NowPlayingPopupDialog::PopupType::Update);
+        } else {
+            this->openPopupDialog(
+                this->playing_title_,
+                QStringLiteral("Set as watching and progress to: %1").arg(this->playing_episode_),
+                NowPlayingPopupDialog::PopupType::Update
+            );
         }
     }
 }
 
 void RecognitionNowPlayingPage::onPopupAccepted(NowPlayingPopupDialog::PopupType popup_type) {
     switch (popup_type) {
-        case NowPlayingPopupDialog::PopupType::AddWatching: {
-            emit requestAddNowPlayingMedia(this->media_, this->playing_episode_);
-            emit requestShowStatusBarMessage(
-                QStringLiteral("Add playing anime as watching and set progress: %1").arg(this->playing_episode_),
-                3000
-            );
-            break;
-        }
-        case NowPlayingPopupDialog::PopupType::AddCompleted: {
-            emit requestAddNowPlayingMedia(this->media_, this->media_.episodes);
-            emit requestShowStatusBarMessage(
-                QStringLiteral("Add playing anime as completed"),
-                3000
-            );
-            break;
-        }
         case NowPlayingPopupDialog::PopupType::Update: {
-            AnilistAnime anime{
-                this->entry_.value(),
-                this->media_
-            };
-            emit requestSetNowPlayingAnimeProgress(anime, this->playing_episode_);
+            emit requestSetNowPlayingAnimeProgress(this->anime_, this->playing_episode_);
             emit requestShowStatusBarMessage(
                 QStringLiteral("Update playing anime to watching and set progress: %1").arg(this->playing_episode_),
                 3000
@@ -348,15 +268,11 @@ void RecognitionNowPlayingPage::onPopupAccepted(NowPlayingPopupDialog::PopupType
             break;
         }
         case NowPlayingPopupDialog::PopupType::Complete: {
-            if (this->media_.episodes <= 0) {
+            if (this->anime_.media.episodes <= 0) {
                 return;
             }
 
-            AnilistAnime anime{
-                this->entry_.value(),
-                this->media_
-            };
-            emit requestSetNowPlayingAnimeProgress(anime, anime.media.episodes);
+            emit requestSetNowPlayingAnimeProgress(this->anime_, this->anime_.media.episodes);
             emit requestShowStatusBarMessage(
                 QStringLiteral("Set playing anime as completed"),
                 3000

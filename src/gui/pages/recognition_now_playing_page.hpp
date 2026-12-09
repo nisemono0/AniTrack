@@ -39,9 +39,7 @@ public:
 
 signals:
     void requestShowAnimeInfoEditDialog(const AnilistAnime &anime, AnimeInfoEditDialog::Page page);
-    void requestAddMedia(const QList<AnilistMedia> &media_list, AnilistEntry::Status status);
 
-    void requestAddNowPlayingMedia(const AnilistMedia &media, int progress);
     void requestSetNowPlayingAnimeProgress(const AnilistAnime &anime, int progress);
 
     void requestShowStatusBarMessage(const QString &message, int timeout);
@@ -66,14 +64,11 @@ private:
     QPointer<NowPlayingPopupDialog> popup_dialog_;
 
     QString playing_title_;
+    QString recognized_title_;
     int playing_episode_;
     QString release_group_;
 
-    std::optional<AnilistEntry> entry_;
-    AnilistMedia media_;
-
-    void showEdit();
-    void showAdd();
+    AnilistAnime anime_;
 
     void initPage();
     void setupPage();

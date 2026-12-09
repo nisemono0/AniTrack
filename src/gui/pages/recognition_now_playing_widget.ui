@@ -104,14 +104,6 @@
           <bool>true</bool>
          </property>
          <widget class="QWidget" name="scrollAreaWidgetContents">
-          <property name="geometry">
-           <rect>
-            <x>0</x>
-            <y>0</y>
-            <width>677</width>
-            <height>593</height>
-           </rect>
-          </property>
           <layout class="QVBoxLayout" name="verticalLayout_4">
            <property name="spacing">
             <number>0</number>
@@ -1107,13 +1099,6 @@
       </spacer>
      </item>
      <item>
-      <widget class="AnimeStatusComboBox" name="comboBoxAnimeStatus">
-       <property name="placeholderText">
-        <string>Add anime to list</string>
-       </property>
-      </widget>
-     </item>
-     <item>
       <widget class="QPushButton" name="pushButtonEdit">
        <property name="focusPolicy">
         <enum>Qt::FocusPolicy::NoFocus</enum>
@@ -1127,13 +1112,6 @@
    </item>
   </layout>
  </widget>
- <customwidgets>
-  <customwidget>
-   <class>AnimeStatusComboBox</class>
-   <extends>QComboBox</extends>
-   <header>gui/widgets/anime_status_combo_box.hpp</header>
-  </customwidget>
- </customwidgets>
  <resources/>
  <connections/>
 </ui>
