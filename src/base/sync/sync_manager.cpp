@@ -154,9 +154,9 @@ void SyncManager::processNextEntry() {
 }
 
 void SyncManager::resolveLocalToRemote(const QList<AnilistAnime> &local_anime,
-                          const QList<AnilistAnime> &remote_anime,
-                          QList<AnilistAnime> &upserts,
-                          QList<int> &deletions) {
+                                       const QList<AnilistAnime> &remote_anime,
+                                       QList<AnilistAnime> &upserts,
+                                       QList<int> &deletions) {
 
     // anilist media_id -> index in anime
     QHash<int, int> idx_by_media_id;
@@ -187,8 +187,8 @@ void SyncManager::resolveLocalToRemote(const QList<AnilistAnime> &local_anime,
 }
 
 void SyncManager::resolveRemoteToLocal(const QList<AnilistAnime> &local_anime,
-                          const QList<AnilistAnime> &remote_anime,
-                          QList<AnilistAnime> &upserts) {
+                                       const QList<AnilistAnime> &remote_anime,
+                                       QList<AnilistAnime> &upserts) {
 
     // local media_id -> index in local anime
     QHash<int, int> idx_by_media_id;
