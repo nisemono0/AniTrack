@@ -8,6 +8,13 @@ void LineEdit::keyPressEvent(QKeyEvent *event) {
         this->clearFocus();
         return;
     }
+
+    if (event->key() == Qt::Key_E &&
+        event->modifiers() == Qt::ControlModifier) {
+        this->clear();
+        return;
+    }
+
     QLineEdit::keyPressEvent(event);
 }
 

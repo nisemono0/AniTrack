@@ -101,3 +101,7 @@ void ToolBarQuickActions::selectSearchText() {
     this->filter_line_edit_->selectAll();
 }
 
+void ToolBarQuickActions::clearSearchInputText() {
+    this->filter_line_edit_->clear();
+}
+

@@ -184,6 +184,12 @@ void MainWindow::setupQuickActionsToolBar() {
 
         this->ui_->toolBarQuickActions->clearSearchInputFocus();
     });
+
+    auto *clear_search_text = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_E), this);
+    clear_search_text->setContext(Qt::WindowShortcut);
+    connect(clear_search_text, &QShortcut::activated, this, [this] {
+        this->ui_->toolBarQuickActions->clearSearchInputText();
+    });
 }
 
 void MainWindow::setupNavigationListWidget() {

@@ -24,6 +24,7 @@ public:
     void clearSearchInputFocus();
     void insertSearchText(const QString &text);
     void selectSearchText();
+    void clearSearchInputText();
 
 signals:
     void filterTextChanged(const QString &text);
