@@ -39,8 +39,8 @@ AnimeInfoEditDialog::AnimeInfoEditDialog(QWidget *parent) :
         this->new_state_.notes = this->ui_->plainTextEditNotes->toPlainText();
     });
 
-    connect(this->ui_->pushButtonClose, &QPushButton::clicked, this, &AnimeInfoEditDialog::rejectDialog);
-    connect(this->ui_->pushButtonSave, &QPushButton::clicked, this, &AnimeInfoEditDialog::updateAnime);
+    connect(this->ui_->buttonBox, &QDialogButtonBox::accepted, this, &AnimeInfoEditDialog::updateAnime);
+    connect(this->ui_->buttonBox, &QDialogButtonBox::rejected, this, &AnimeInfoEditDialog::rejectDialog);
     connect(this->ui_->comboBoxAddStatus, &AnimeStatusComboBox::animeStatusActivated, this, &AnimeInfoEditDialog::addAnime);
 }
 
@@ -167,7 +167,7 @@ void AnimeInfoEditDialog::enableInfoEdit() {
 
     this->ui_->tabWidgetInfoEdit->setTabVisible(edit_tab, true);
 
-    this->ui_->pushButtonSave->show();
+    this->ui_->buttonBox->button(QDialogButtonBox::Save)->show();
     this->ui_->comboBoxAddStatus->hide();
 }
 
@@ -178,7 +178,7 @@ void AnimeInfoEditDialog::enableAdd() {
 
     this->ui_->tabWidgetInfoEdit->setTabVisible(edit_tab, false);
 
-    this->ui_->pushButtonSave->hide();
+    this->ui_->buttonBox->button(QDialogButtonBox::Save)->hide();
     this->ui_->comboBoxAddStatus->show();
 }
 
