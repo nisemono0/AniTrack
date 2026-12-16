@@ -668,6 +668,9 @@ void DatabaseController::requestSetAnimeStatus(const QList<AnilistAnime> &anime_
             }
             case AnilistEntry::Status::COMPLETED: {
                 new_state.completed_at = DateUtils::currentDate();
+                if (anime.media.episodes > 0) {
+                    new_state.progress = anime.media.episodes;
+                }
                 break;
             }
             case AnilistEntry::Status::REPEATING:
