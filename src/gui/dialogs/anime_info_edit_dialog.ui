@@ -132,6 +132,10 @@
               <number>0</number>
              </property>
              <widget class="QWidget" name="infoPage">
+              <attribute name="icon">
+               <iconset resource="../../res/resources.qrc">
+                <normaloff>:/icons/info</normaloff>:/icons/info</iconset>
+              </attribute>
               <attribute name="title">
                <string>Info</string>
               </attribute>
@@ -1051,6 +1055,10 @@
               </layout>
              </widget>
              <widget class="QWidget" name="editPage">
+              <attribute name="icon">
+               <iconset resource="../../res/resources.qrc">
+                <normaloff>:/icons/edit</normaloff>:/icons/edit</iconset>
+              </attribute>
               <attribute name="title">
                <string>Edit</string>
               </attribute>
@@ -1260,6 +1268,8 @@
    <container>1</container>
   </customwidget>
  </customwidgets>
- <resources/>
+ <resources>
+  <include location="../../res/resources.qrc"/>
+ </resources>
  <connections/>
 </ui>
