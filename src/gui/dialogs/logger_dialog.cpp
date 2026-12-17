@@ -3,6 +3,7 @@
 #include "utils/dialog.hpp"
 #include "utils/log.hpp"
 
+#include <QStyle>
 #include <QFile>
 #include <QTextStream>
 
@@ -14,7 +15,18 @@ LoggerDialog::LoggerDialog(QWidget *parent) :
     // Ui setup
     this->ui_->setupUi(this);
 
-    // Event filters for buttosn
+    // Set standard icons for buttons
+    this->ui_->pushButtonSaveLogs->setIcon(
+        this->style()->standardIcon(QStyle::SP_DialogSaveButton)
+    );
+    this->ui_->pushButtonClearLogs->setIcon(
+        this->style()->standardIcon(QStyle::SP_DialogResetButton)
+    );
+    this->ui_->pushButtonClose->setIcon(
+        this->style()->standardIcon(QStyle::SP_DialogCloseButton)
+    );
+
+    // Event filters for buttons
     this->ui_->pushButtonSaveLogs->installEventFilter(this);
     this->ui_->pushButtonClearLogs->installEventFilter(this);
     this->ui_->pushButtonClose->installEventFilter(this);
