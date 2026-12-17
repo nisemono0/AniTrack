@@ -25,6 +25,8 @@ public:
     void registerRunningPlayers();
 
 public slots:
+    void onSyncFinished();
+
     void onAnimeAddFinished(const QList<AnilistAnime> &anime_list);
     void onRecognizedAnimeSelected(const AnilistAnime &selected_anime);
 

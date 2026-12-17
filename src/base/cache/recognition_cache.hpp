@@ -26,6 +26,8 @@ public:
     void addMedia(const AnilistMedia &media);
     void add(const QString &title, int media_id);
 
+    void recreateCache(const QList<AnilistMedia> &media_list);
+
     void remove(int media_id);
 
     QList<TitleMatch> findMatches(const QString &title,

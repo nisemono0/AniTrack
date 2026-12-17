@@ -27,6 +27,21 @@ void RecognitionManager::registerRunningPlayers() {
     this->mpris_watcher_->registerRunningPlayers();
 }
 
+void RecognitionManager::onSyncFinished() {
+    const auto media_list = this->database_->selectAllMedia();
+    if (!media_list) {
+        Log::warning(
+            CONTEXT_CLASS,
+            QStringLiteral("Failed to recreate recognition cache: %1").arg(
+                media_list.error()
+            )
+        );
+        return;
+    }
+
+    this->recognition_cache_->recreateCache(media_list.value());
+}
+
 void RecognitionManager::onAnimeAddFinished(const QList<AnilistAnime> &anime_list) {
     for (const auto &anime : anime_list) {
         this->recognition_cache_->addMedia(anime.media);

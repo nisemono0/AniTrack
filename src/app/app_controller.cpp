@@ -161,6 +161,8 @@ void AppController::setupSearchConnections() {
 }
 
 void AppController::setupRecognitionConnections() {
+    connect(this->sync_manager_, &SyncManager::syncFinished, this->recognition_manager_, &RecognitionManager::onSyncFinished);
+
     connect(this->recognition_manager_, &RecognitionManager::requestShowNoMatchPage, this, &AppController::requestShowNoMatchPage);
     connect(this->recognition_manager_, &RecognitionManager::requestShowIdlePage, this, &AppController::requestShowIdlePage);
     connect(this->recognition_manager_, &RecognitionManager::requestShowSelectAnimePage, this, &AppController::requestShowSelectAnimePage);

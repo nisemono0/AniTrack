@@ -21,6 +21,9 @@ public slots:
     void requestMediaSync();
 
 signals:
+    // TODO: Some day add signals to add/remove/update recognition cache
+    //       while syncing instead of recreating it on syncFinished
+
     void syncFinished();
 
     void syncProgressStarted(const QString &title, const QString &message, int minimum, int maximum);

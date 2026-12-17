@@ -73,6 +73,23 @@ void RecognitionCache::add(const QString &title, int media_id) {
     this->cacheTitle(media_id, title);
 }
 
+void RecognitionCache::recreateCache(const QList<AnilistMedia> &media_list) {
+    this->media_id_to_normalized_titles_.clear();
+    this->normalized_title_to_media_ids_.clear();
+    this->trigrams_to_media_ids_.clear();
+
+    this->media_id_to_normalized_titles_.reserve(media_list.size());
+
+    for (const auto &media : media_list) {
+        this->addMedia(media);
+    }
+
+    Log::info(
+        CONTEXT_CLASS,
+        QStringLiteral("Cache recreated with %1 media entries").arg(media_list.size())
+    );
+}
+
 void RecognitionCache::remove(int media_id) {
     const auto titles = this->media_id_to_normalized_titles_.take(media_id);
 
