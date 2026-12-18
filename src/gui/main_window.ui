@@ -119,14 +119,6 @@
   </widget>
   <widget class="StatusBar" name="statusBar"/>
   <widget class="QMenuBar" name="menuBar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>1100</width>
-     <height>22</height>
-    </rect>
-   </property>
    <property name="focusPolicy">
     <enum>Qt::FocusPolicy::NoFocus</enum>
    </property>
@@ -191,6 +183,8 @@
      <addaction name="separator"/>
      <addaction name="actionGotoAnichart"/>
      <addaction name="actionGotoLivechart"/>
+     <addaction name="separator"/>
+     <addaction name="actionGotoSyoboi"/>
     </widget>
     <addaction name="menuExternalLinks"/>
     <addaction name="separator"/>
@@ -471,6 +465,15 @@
    </property>
    <property name="menuRole">
     <enum>QAction::MenuRole::NoRole</enum>
+   </property>
+  </action>
+  <action name="actionGotoSyoboi">
+   <property name="icon">
+    <iconset resource="../res/resources.qrc">
+     <normaloff>:/icons/link</normaloff>:/icons/link</iconset>
+   </property>
+   <property name="text">
+    <string>Syoboi</string>
    </property>
   </action>
  </widget>

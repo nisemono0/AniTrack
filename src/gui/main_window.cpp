@@ -135,6 +135,9 @@ void MainWindow::setupToolsMenu() {
     connect(this->ui_->actionGotoLivechart, &QAction::triggered, this, [this] {
         this->openUrl(LinksUtils::ExternalLinks::LiveChart);
     });
+    connect(this->ui_->actionGotoSyoboi, &QAction::triggered, this, [this] {
+        this->openUrl(LinksUtils::ExternalLinks::Syoboi);
+    });
 
     connect(this->ui_->actionCleanupDatabase, &QAction::triggered, this->app_controller_, &AppController::requestCleanupUnusedMedia);
     connect(this->ui_->actionVacuumDatabase, &QAction::triggered, this->app_controller_, &AppController::requestVacuumDatabase);
