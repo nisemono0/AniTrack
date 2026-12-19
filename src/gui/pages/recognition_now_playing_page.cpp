@@ -209,7 +209,13 @@ void RecognitionNowPlayingPage::openPopupDialog(const QString &header_text,
     // create a new dialog if it doesnt exist and
     // connect to its accepted signal once
     if (!this->popup_dialog_) {
-        this->popup_dialog_ = new NowPlayingPopupDialog(header_text, body_text, popup_type, this);
+        this->popup_dialog_ = new NowPlayingPopupDialog(
+            header_text,
+            body_text,
+            this->anime_.media.cover_url,
+            popup_type,
+            this
+        );
 
         connect(this->popup_dialog_, &NowPlayingPopupDialog::popupAccepted, this, &RecognitionNowPlayingPage::onPopupAccepted);
 
@@ -220,6 +226,7 @@ void RecognitionNowPlayingPage::openPopupDialog(const QString &header_text,
     // set text and display existing one
     this->popup_dialog_->setHeadertext(header_text);
     this->popup_dialog_->setBodyText(body_text);
+    this->popup_dialog_->setCoverUrl(this->anime_.media.cover_url);
     this->popup_dialog_->setPopupType(popup_type);
     this->popup_dialog_->open();
 }
