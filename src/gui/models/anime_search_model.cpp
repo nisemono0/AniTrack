@@ -61,6 +61,8 @@ QVariant AnimeSearchModel::data(const QModelIndex &index, int role) const {
             return media.in_list;
         case UserRoles::Title:
             return QVariant::fromValue(media.title);
+        case UserRoles::Synonyms:
+            return media.synonyms;
         // Role used to sort the columns
         case UserRoles::Sort: {
             switch (column) {

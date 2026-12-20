@@ -44,6 +44,7 @@ public:
         InList,
         // For proxy
         Title,
+        Synonyms,
         Sort
     };
     Q_ENUM(UserRoles);

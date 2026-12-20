@@ -87,6 +87,8 @@ QVariant AnimeListModel::data(const QModelIndex &index, int role) const {
             return anime.entry.isPrivate();
         case UserRoles::MediaTitle:
             return QVariant::fromValue(anime.media.title);
+        case UserRoles::MediaSynonyms:
+            return anime.media.synonyms;
         case UserRoles::EntryStatus:
             return QVariant::fromValue(anime.entry.state().status);
         // Tooltip data

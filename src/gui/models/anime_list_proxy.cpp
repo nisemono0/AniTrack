@@ -1,6 +1,8 @@
 #include "gui/models/anime_list_proxy.hpp"
 #include "gui/models/anime_list_model.hpp"
 
+#include <algorithm>
+
 
 AnimeListProxy::AnimeListProxy(QObject *parent) : QSortFilterProxyModel(parent) {
     this->setDynamicSortFilter(true);
@@ -108,9 +110,17 @@ bool AnimeListProxy::filterAcceptsRow(int source_row, const QModelIndex &source_
     }
 
     const AnilistMedia::Title title = index.data(AnimeListModel::UserRoles::MediaTitle).value<AnilistMedia::Title>();
+    const bool title_match =  title.romaji.contains(this->filter_text_, Qt::CaseInsensitive) ||
+                              title.english.contains(this->filter_text_, Qt::CaseInsensitive) ||
+                              title.native.contains(this->filter_text_, Qt::CaseInsensitive);
 
-    return title.romaji.contains(this->filter_text_, Qt::CaseInsensitive) ||
-           title.english.contains(this->filter_text_, Qt::CaseInsensitive) ||
-           title.native.contains(this->filter_text_, Qt::CaseInsensitive);
+    const bool synonym_match = std::ranges::any_of(
+        index.data(AnimeListModel::UserRoles::MediaSynonyms).toStringList(),
+        [this] (const QString &synonym) {
+            return synonym.contains(this->filter_text_, Qt::CaseInsensitive);
+        }
+    );
+
+    return title_match || synonym_match;
 }
 

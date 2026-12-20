@@ -58,6 +58,7 @@ public:
         IsPrivate,
         // For proxy
         MediaTitle,
+        MediaSynonyms,
         EntryStatus,
         Sort,
     };
