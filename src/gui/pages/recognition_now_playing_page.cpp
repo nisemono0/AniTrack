@@ -134,20 +134,20 @@ void RecognitionNowPlayingPage::updateNowPlayingInfo() {
     const auto &entry = this->anime_.entry;
 
 
+    this->ui_->labelProgressTitle->setVisible(true);
     this->ui_->labelProgress->setVisible(true);
-    this->ui_->labelProgressText->setVisible(true);
     if (media.episodes <= 0) {
-        this->ui_->labelProgressText->setText(
+        this->ui_->labelProgress->setText(
             QStringLiteral("%1/?").arg(entry.state().progress)
         );
     } else {
-        this->ui_->labelProgressText->setText(
+        this->ui_->labelProgress->setText(
             QStringLiteral("%1/%2").arg(entry.state().progress).arg(media.episodes)
         );
     }
 
     // Now playing episode
-    this->ui_->labelPlayingTitle->setText(
+    this->ui_->labelNowPlaying->setText(
         QStringLiteral("Episode %1 by %2").arg(this->playing_episode_)
                                           .arg(this->release_group_)
     );

@@ -26,12 +26,12 @@ AboutDialog::AboutDialog(QWidget *parent) :
             "anime-relations: %5\n"
             "utf8proc: %6"
         ).arg(
-            this->ui_->labelAppNameVer->text(),
-            this->ui_->labelQtVer->text(),
-            this->ui_->labelTablerIconsVer->text(),
-            this->ui_->labelAnitomyVer->text(),
-            this->ui_->labelAnimeRelationsVer->text(),
-            this->ui_->labelUtf8procVer->text()
+            this->ui_->labelAppNameVersion->text(),
+            this->ui_->labelQt->text(),
+            this->ui_->labelTablerIcons->text(),
+            this->ui_->labelAnitomy->text(),
+            this->ui_->labelAnimeRelations->text(),
+            this->ui_->labelUtf8proc->text()
         );
 
         clipboard->setText(info);
@@ -52,18 +52,18 @@ void AboutDialog::showOrFocus() {
 }
 
 void AboutDialog::setupDialog() {
-    this->ui_->labelAppNameVer->setText(
+    this->ui_->labelAppNameVersion->setText(
         QStringLiteral("%1 v%2").arg(
             QApplication::applicationName(),
             QApplication::applicationVersion()
         )
     );
 
-    this->ui_->labelQtVer->setText(qVersion());
-    this->ui_->labelTablerIconsVer->setText(TABLER_ICONS_VERSION);
-    this->ui_->labelAnitomyVer->setText(ANITOMY_VERSION);
-    this->ui_->labelAnimeRelationsVer->setText(ANIME_RELATIONS_VERSION);
-    this->ui_->labelUtf8procVer->setText(UTF8PROC_VERSION);
+    this->ui_->labelQt->setText(qVersion());
+    this->ui_->labelTablerIcons->setText(TABLER_ICONS_VERSION);
+    this->ui_->labelAnitomy->setText(ANITOMY_VERSION);
+    this->ui_->labelAnimeRelations->setText(ANIME_RELATIONS_VERSION);
+    this->ui_->labelUtf8proc->setText(UTF8PROC_VERSION);
 
 }
 

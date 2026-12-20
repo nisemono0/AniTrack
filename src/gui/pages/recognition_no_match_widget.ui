@@ -39,7 +39,7 @@
     </widget>
    </item>
    <item>
-    <widget class="Line" name="line">
+    <widget class="Line" name="linePageTitle">
      <property name="orientation">
       <enum>Qt::Orientation::Horizontal</enum>
      </property>
@@ -61,7 +61,7 @@
     </widget>
    </item>
    <item>
-    <spacer name="verticalSpacer">
+    <spacer name="verticalSpacerBottom">
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
      </property>

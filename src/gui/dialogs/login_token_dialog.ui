@@ -30,7 +30,7 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
-    <widget class="QLabel" name="labelDialogInfo">
+    <widget class="QLabel" name="labelDialogTile">
      <property name="text">
       <string>Paste the authentication key and press Ok/Enter</string>
      </property>

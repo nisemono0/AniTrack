@@ -33,7 +33,7 @@ void RecognitionSelectAnimePage::setPlayingAnime(const QString &title, int episo
     this->ui_->lineEditSearchText->clear();
     this->ui_->lineEditSearchText->setPlaceholderText(title);
 
-    this->ui_->labelPlayingTitle->setText(
+    this->ui_->labelPlaying->setText(
         QStringLiteral("%1 [Episode %2 by %3]").arg(title)
                                                .arg(episode)
                                                .arg(release_group)

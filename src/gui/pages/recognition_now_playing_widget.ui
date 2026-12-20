@@ -27,9 +27,9 @@
     <number>0</number>
    </property>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout">
+    <layout class="QHBoxLayout" name="horizontalLayoutMain">
      <item>
-      <layout class="QVBoxLayout" name="verticalLayout">
+      <layout class="QVBoxLayout" name="verticalLayoutCoverImage">
        <property name="spacing">
         <number>0</number>
        </property>
@@ -64,7 +64,7 @@
       </layout>
      </item>
      <item>
-      <layout class="QVBoxLayout" name="verticalLayout_2">
+      <layout class="QVBoxLayout" name="verticalLayoutInfo">
        <property name="spacing">
         <number>0</number>
        </property>
@@ -90,7 +90,7 @@
         </widget>
        </item>
        <item>
-        <widget class="QScrollArea" name="scrollArea">
+        <widget class="QScrollArea" name="scrollAreaInfo">
          <property name="frameShape">
           <enum>QFrame::Shape::NoFrame</enum>
          </property>
@@ -121,14 +121,14 @@
             <number>0</number>
            </property>
            <item>
-            <widget class="Line" name="line">
+            <widget class="Line" name="lineTitleHeader">
              <property name="orientation">
               <enum>Qt::Orientation::Horizontal</enum>
              </property>
             </widget>
            </item>
            <item>
-            <layout class="QGridLayout" name="gridLayout">
+            <layout class="QGridLayout" name="gridLayoutNowPlaying">
              <property name="leftMargin">
               <number>15</number>
              </property>
@@ -136,7 +136,7 @@
               <number>0</number>
              </property>
              <item row="0" column="1">
-              <widget class="QLabel" name="labelPlayingTitle">
+              <widget class="QLabel" name="labelNowPlaying">
                <property name="font">
                 <font>
                  <pointsize>9</pointsize>
@@ -146,7 +146,7 @@
                 <cursorShape>IBeamCursor</cursorShape>
                </property>
                <property name="text">
-                <string>PlayingTitle</string>
+                <string>NowPlaying</string>
                </property>
                <property name="wordWrap">
                 <bool>true</bool>
@@ -157,7 +157,7 @@
               </widget>
              </item>
              <item row="0" column="0">
-              <widget class="QLabel" name="label_18">
+              <widget class="QLabel" name="labelNowPlayingTitle">
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
                  <horstretch>0</horstretch>
@@ -187,12 +187,12 @@
               </widget>
              </item>
              <item row="1" column="1">
-              <widget class="QLabel" name="labelProgressText">
+              <widget class="QLabel" name="labelProgress">
                <property name="cursor">
                 <cursorShape>IBeamCursor</cursorShape>
                </property>
                <property name="text">
-                <string>AnimeProgress</string>
+                <string>Progress</string>
                </property>
                <property name="wordWrap">
                 <bool>true</bool>
@@ -203,7 +203,7 @@
               </widget>
              </item>
              <item row="1" column="0">
-              <widget class="QLabel" name="labelProgress">
+              <widget class="QLabel" name="labelProgressTitle">
                <property name="text">
                 <string>Progress:</string>
                </property>
@@ -218,7 +218,7 @@
             </layout>
            </item>
            <item>
-            <widget class="QLabel" name="label_13">
+            <widget class="QLabel" name="labelAlternativeTitlesTitle">
              <property name="sizePolicy">
               <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
                <horstretch>0</horstretch>
@@ -246,14 +246,14 @@
             </widget>
            </item>
            <item>
-            <widget class="Line" name="line_2">
+            <widget class="Line" name="lineAlternativeTitles">
              <property name="orientation">
               <enum>Qt::Orientation::Horizontal</enum>
              </property>
             </widget>
            </item>
            <item>
-            <layout class="QGridLayout" name="gridLayout_3">
+            <layout class="QGridLayout" name="gridLayoutAlternativeTitles">
              <property name="sizeConstraint">
               <enum>QLayout::SizeConstraint::SetDefaultConstraint</enum>
              </property>
@@ -312,7 +312,7 @@
               </widget>
              </item>
              <item row="0" column="0">
-              <widget class="QLabel" name="label_10">
+              <widget class="QLabel" name="labelTitleRomajiTitle">
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
                  <horstretch>0</horstretch>
@@ -337,7 +337,7 @@
               </widget>
              </item>
              <item row="2" column="0">
-              <widget class="QLabel" name="label_12">
+              <widget class="QLabel" name="labelTitleNativeTitle">
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
                  <horstretch>0</horstretch>
@@ -362,7 +362,7 @@
               </widget>
              </item>
              <item row="1" column="0">
-              <widget class="QLabel" name="label_11">
+              <widget class="QLabel" name="labelTitleEnglishTitle">
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
                  <horstretch>0</horstretch>
@@ -389,7 +389,7 @@
             </layout>
            </item>
            <item>
-            <widget class="QLabel" name="label_9">
+            <widget class="QLabel" name="labelDetailsTitle">
              <property name="sizePolicy">
               <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
                <horstretch>0</horstretch>
@@ -417,19 +417,19 @@
             </widget>
            </item>
            <item>
-            <widget class="Line" name="line_3">
+            <widget class="Line" name="lineDetails">
              <property name="orientation">
               <enum>Qt::Orientation::Horizontal</enum>
              </property>
             </widget>
            </item>
            <item>
-            <layout class="QVBoxLayout" name="verticalLayout_5">
+            <layout class="QVBoxLayout" name="verticalLayoutDetails">
              <property name="spacing">
               <number>0</number>
              </property>
              <item>
-              <layout class="QGridLayout" name="gridLayout_2">
+              <layout class="QGridLayout" name="gridLayoutDetails">
                <property name="leftMargin">
                 <number>15</number>
                </property>
@@ -437,7 +437,7 @@
                 <number>0</number>
                </property>
                <item row="9" column="0">
-                <widget class="QLabel" name="label_16">
+                <widget class="QLabel" name="labelEndedTitle">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
                    <horstretch>0</horstretch>
@@ -462,7 +462,7 @@
                 </widget>
                </item>
                <item row="8" column="0">
-                <widget class="QLabel" name="label_15">
+                <widget class="QLabel" name="labelStartedTitle">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
                    <horstretch>0</horstretch>
@@ -531,7 +531,7 @@
                 </widget>
                </item>
                <item row="6" column="0">
-                <widget class="QLabel" name="label_6">
+                <widget class="QLabel" name="labelStudiosTitle">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
                    <horstretch>0</horstretch>
@@ -556,7 +556,7 @@
                 </widget>
                </item>
                <item row="1" column="0">
-                <widget class="QLabel" name="label_2">
+                <widget class="QLabel" name="labelEpisodesTitle">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
                    <horstretch>0</horstretch>
@@ -650,7 +650,7 @@
                 </widget>
                </item>
                <item row="0" column="0">
-                <widget class="QLabel" name="label">
+                <widget class="QLabel" name="labelFormatTitle">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
                    <horstretch>0</horstretch>
@@ -675,7 +675,7 @@
                 </widget>
                </item>
                <item row="11" column="0">
-                <widget class="QLabel" name="label_8">
+                <widget class="QLabel" name="labelScoreTitle">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
                    <horstretch>0</horstretch>
@@ -725,7 +725,7 @@
                 </widget>
                </item>
                <item row="10" column="0">
-                <widget class="QLabel" name="label_17">
+                <widget class="QLabel" name="labelOriginTitle">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
                    <horstretch>0</horstretch>
@@ -772,7 +772,7 @@
                 </widget>
                </item>
                <item row="4" column="0">
-                <widget class="QLabel" name="label_4">
+                <widget class="QLabel" name="labelSeasonTitle">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
                    <horstretch>0</horstretch>
@@ -797,7 +797,7 @@
                 </widget>
                </item>
                <item row="3" column="0">
-                <widget class="QLabel" name="label_3">
+                <widget class="QLabel" name="labelStatusTitle">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
                    <horstretch>0</horstretch>
@@ -822,7 +822,7 @@
                 </widget>
                </item>
                <item row="5" column="0">
-                <widget class="QLabel" name="label_5">
+                <widget class="QLabel" name="labelGenresTitle">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
                    <horstretch>0</horstretch>
@@ -913,7 +913,7 @@
                 </widget>
                </item>
                <item row="7" column="0">
-                <widget class="QLabel" name="label_7">
+                <widget class="QLabel" name="labelProducersTitle">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
                    <horstretch>0</horstretch>
@@ -960,7 +960,7 @@
                 </widget>
                </item>
                <item row="2" column="0">
-                <widget class="QLabel" name="label_19">
+                <widget class="QLabel" name="labelAiringNextTitle">
                  <property name="text">
                   <string>Airing next:</string>
                  </property>
@@ -991,7 +991,7 @@
               </layout>
              </item>
              <item>
-              <widget class="QLabel" name="label_14">
+              <widget class="QLabel" name="labelSynopsisTitle">
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
                  <horstretch>0</horstretch>
@@ -1019,14 +1019,14 @@
               </widget>
              </item>
              <item>
-              <widget class="Line" name="line_4">
+              <widget class="Line" name="lineSynopsis">
                <property name="orientation">
                 <enum>Qt::Orientation::Horizontal</enum>
                </property>
               </widget>
              </item>
              <item>
-              <layout class="QGridLayout" name="gridLayout_4">
+              <layout class="QGridLayout" name="gridLayoutSynopsis">
                <property name="leftMargin">
                 <number>15</number>
                </property>
@@ -1074,7 +1074,7 @@
     </layout>
    </item>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_2">
+    <layout class="QHBoxLayout" name="horizontalLayoutBottom">
      <item>
       <widget class="QPushButton" name="pushButtonManualSearch">
        <property name="focusPolicy">
@@ -1086,7 +1086,7 @@
       </widget>
      </item>
      <item>
-      <spacer name="horizontalSpacer">
+      <spacer name="horizontalSpacerButtons">
        <property name="orientation">
         <enum>Qt::Orientation::Horizontal</enum>
        </property>

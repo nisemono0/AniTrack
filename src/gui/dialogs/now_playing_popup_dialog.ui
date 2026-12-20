@@ -44,7 +44,7 @@
     </layout>
    </item>
    <item>
-    <layout class="QVBoxLayout" name="verticalLayout_2">
+    <layout class="QVBoxLayout" name="verticalLayoutInfo">
      <property name="leftMargin">
       <number>0</number>
      </property>
@@ -64,7 +64,7 @@
       </widget>
      </item>
      <item>
-      <widget class="Line" name="line">
+      <widget class="Line" name="lineTitle">
        <property name="orientation">
         <enum>Qt::Orientation::Horizontal</enum>
        </property>
@@ -86,7 +86,7 @@
       </widget>
      </item>
      <item>
-      <spacer name="verticalSpacer">
+      <spacer name="verticalSpacerBottomInfo">
        <property name="orientation">
         <enum>Qt::Orientation::Vertical</enum>
        </property>

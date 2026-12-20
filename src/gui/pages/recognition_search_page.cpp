@@ -19,7 +19,7 @@ void RecognitionSearchPage::setPlayingAnime(const QString &title, int episode) {
     this->ui_->lineEditSearchText->clear();
     this->ui_->lineEditSearchText->setPlaceholderText(title);
 
-    this->ui_->labelPlayingTitle->setText(
+    this->ui_->labelPlaying->setText(
         QStringLiteral("%1 [Episode %2]").arg(title).arg(episode)
     );
 }

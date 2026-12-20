@@ -24,7 +24,7 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
-    <widget class="QLabel" name="label">
+    <widget class="QLabel" name="labelDialogTitle">
      <property name="text">
       <string>Set score for</string>
      </property>
@@ -75,9 +75,9 @@
     </widget>
    </item>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout">
+    <layout class="QHBoxLayout" name="horizontalLayoutScoreButtons">
      <item>
-      <widget class="QLabel" name="label_2">
+      <widget class="QLabel" name="labelScoreTitle">
        <property name="text">
         <string>Score:</string>
        </property>
