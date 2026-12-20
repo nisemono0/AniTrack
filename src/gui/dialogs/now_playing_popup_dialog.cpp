@@ -40,7 +40,7 @@ NowPlayingPopupDialog::~NowPlayingPopupDialog() {
 }
 
 void NowPlayingPopupDialog::setHeadertext(const QString &header_text) {
-    this->ui_->labelPlayingTitle->setText(header_text);
+    this->ui_->labelPlaying->setText(header_text);
 }
 
 void NowPlayingPopupDialog::setBodyText(const QString &body_text) {
