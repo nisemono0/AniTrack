@@ -56,10 +56,13 @@ void RecognitionSelectAnimePage::updateSelection() {
         const auto &recognized = this->recognized_anime_.at(i);
         Label *label = new Label(
             // hack to make the label look like a hyperlink
-            QStringLiteral("<a href=#>• %1</a>").arg(
+            QStringLiteral("• <a href=%1>%2</a>").arg(
+                recognized.media.site_url,
                 AnilistUtils::animeTitleToPrettyString(recognized.media.title, this->title_language_)
             )
         );
+
+        label->setOpenExternalLinks(false);
 
         connect(label, &Label::clicked, this, [this, i] {
             emit recognizedAnimeSelected(
