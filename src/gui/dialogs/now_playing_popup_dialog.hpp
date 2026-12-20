@@ -28,7 +28,7 @@ public:
     );
     ~NowPlayingPopupDialog();
 
-    void setHeadertext(const QString &header_text);
+    void setHeaderText(const QString &header_text);
     void setBodyText(const QString &body_text);
     void setCoverUrl(const QString &cover_url);
     void setPopupType(PopupType popup_type);

@@ -17,7 +17,7 @@ NowPlayingPopupDialog::NowPlayingPopupDialog(
 
     this->ui_->setupUi(this);
 
-    this->setHeadertext(header_text);
+    this->setHeaderText(header_text);
     this->setBodyText(body_text);
     this->setCoverUrl(cover_url);
     this->setPopupType(popup_type);
@@ -39,7 +39,7 @@ NowPlayingPopupDialog::~NowPlayingPopupDialog() {
     delete this->ui_;
 }
 
-void NowPlayingPopupDialog::setHeadertext(const QString &header_text) {
+void NowPlayingPopupDialog::setHeaderText(const QString &header_text) {
     this->ui_->labelPlaying->setText(header_text);
 }
 

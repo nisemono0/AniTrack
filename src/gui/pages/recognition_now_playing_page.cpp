@@ -224,7 +224,7 @@ void RecognitionNowPlayingPage::openPopupDialog(const QString &header_text,
     }
 
     // set text and display existing one
-    this->popup_dialog_->setHeadertext(header_text);
+    this->popup_dialog_->setHeaderText(header_text);
     this->popup_dialog_->setBodyText(body_text);
     this->popup_dialog_->setCoverUrl(this->anime_.media.cover_url);
     this->popup_dialog_->setPopupType(popup_type);
