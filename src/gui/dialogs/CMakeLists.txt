@@ -1,0 +1,19 @@
+target_sources(${APP_TARGET}
+    PRIVATE
+        about_dialog.cpp
+        about_dialog.hpp
+        anime_info_edit_dialog.cpp
+        anime_info_edit_dialog.hpp
+        logger_dialog.cpp
+        logger_dialog.hpp
+        login_token_dialog.cpp
+        login_token_dialog.hpp
+        now_playing_popup_dialog.cpp
+        now_playing_popup_dialog.hpp
+        set_episode_dialog.cpp
+        set_episode_dialog.hpp
+        set_score_dialog.cpp
+        set_score_dialog.hpp
+        settings_dialog.cpp
+        settings_dialog.hpp
+)

@@ -1,0 +1,33 @@
+target_sources(${APP_TARGET}
+    PRIVATE
+        anime_list_adult_delegate.cpp
+        anime_list_adult_delegate.hpp
+        anime_list_completed_date_delegate.cpp
+        anime_list_completed_date_delegate.hpp
+        anime_list_completed_date_editor.cpp
+        anime_list_completed_date_editor.hpp
+        anime_list_pending_delegate.cpp
+        anime_list_pending_delegate.hpp
+        anime_list_private_delegate.cpp
+        anime_list_private_delegate.hpp
+        anime_list_progress_delegate.cpp
+        anime_list_progress_delegate.hpp
+        anime_list_progress_editor.cpp
+        anime_list_progress_editor.hpp
+        anime_list_score_delegate.cpp
+        anime_list_score_delegate.hpp
+        anime_list_score_editor.cpp
+        anime_list_score_editor.hpp
+        anime_list_started_date_delegate.cpp
+        anime_list_started_date_delegate.hpp
+        anime_list_started_date_editor.cpp
+        anime_list_started_date_editor.hpp
+        anime_list_status_delegate.cpp
+        anime_list_status_delegate.hpp
+        anime_list_status_editor.cpp
+        anime_list_status_editor.hpp
+        anime_search_adult_delegate.cpp
+        anime_search_adult_delegate.hpp
+        anime_search_in_list_delegate.cpp
+        anime_search_in_list_delegate.hpp
+)

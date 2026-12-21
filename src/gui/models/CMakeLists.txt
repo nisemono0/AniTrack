@@ -1,0 +1,11 @@
+target_sources(${APP_TARGET}
+    PRIVATE
+        anime_list_model.cpp
+        anime_list_model.hpp
+        anime_list_proxy.cpp
+        anime_list_proxy.hpp
+        anime_search_model.cpp
+        anime_search_model.hpp
+        anime_search_proxy.cpp
+        anime_search_proxy.hpp
+)

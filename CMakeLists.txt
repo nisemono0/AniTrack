@@ -1,72 +1,57 @@
-cmake_minimum_required(VERSION 3.22)
+cmake_minimum_required(VERSION 3.25)
 
 project(AniTrack
     VERSION 2.6.0
     LANGUAGES CXX
 )
 
+# Set target name
+set(APP_TARGET "${CMAKE_PROJECT_NAME}")
+
+# Function to store git version of source_dir in output_var
+function(get_git_version output_var source_dir)
+    execute_process(
+        COMMAND git -C "${source_dir}" describe --tags --exact-match
+        OUTPUT_VARIABLE version
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+        ERROR_QUIET
+    )
+
+    if (NOT version)
+        execute_process(
+            COMMAND git -C "${source_dir}" rev-parse --short HEAD
+            OUTPUT_VARIABLE version
+            OUTPUT_STRIP_TRAILING_WHITESPACE
+            ERROR_QUIET
+        )
+    endif()
+
+    if (NOT version)
+        set(version "unknown")
+    endif()
+
+    set(${output_var} "${version}" PARENT_SCOPE)
+
+endfunction()
+
 # Set tabler-icons version used
 set(TABLER_ICONS_VERSION "3.49.0")
 
-# Set anitomy version to git tag or fallback to short commit
-execute_process(
-    COMMAND git -C "${CMAKE_SOURCE_DIR}/deps/anitomy" describe --tags --exact-match
-    OUTPUT_VARIABLE ANITOMY_VERSION
-    OUTPUT_STRIP_TRAILING_WHITESPACE
-    ERROR_QUIET
-)
+# Set anitomy version
+get_git_version(ANITOMY_VERSION "${CMAKE_SOURCE_DIR}/deps/anitomy")
 
-if (NOT ANITOMY_VERSION)
-    execute_process(
-        COMMAND git -C "${CMAKE_SOURCE_DIR}/deps/anitomy" rev-parse --short HEAD
-        OUTPUT_VARIABLE ANITOMY_VERSION
-        OUTPUT_STRIP_TRAILING_WHITESPACE
-        ERROR_QUIET
-    )
-endif()
+# Set anime-relations version
+get_git_version(ANIME_RELATIONS_VERSION "${CMAKE_SOURCE_DIR}/deps/anime-relations")
 
-if (NOT ANITOMY_VERSION)
-    set(ANITOMY_VERSION "unknown")
-endif()
-
-# Set anime-relations version to short commit
-execute_process(
-    COMMAND git -C "${CMAKE_SOURCE_DIR}/deps/anime-relations" rev-parse --short HEAD
-    OUTPUT_VARIABLE ANIME_RELATIONS_VERSION
-    OUTPUT_STRIP_TRAILING_WHITESPACE
-    ERROR_QUIET
-)
-
-if (NOT ANIME_RELATIONS_VERSION)
-    set(ANIME_RELATIONS_VERSION "unknown")
-endif()
-
-# Set utf8proc version to git tag or fallback to short commit
-execute_process(
-    COMMAND git -C "${CMAKE_SOURCE_DIR}/deps/utf8proc" describe --tags --exact-match
-    OUTPUT_VARIABLE UTF8PROC_VERSION
-    OUTPUT_STRIP_TRAILING_WHITESPACE
-    ERROR_QUIET
-)
-
-if (NOT UTF8PROC_VERSION)
-    execute_process(
-        COMMAND git -C "${CMAKE_SOURCE_DIR}/deps/utf8proc" rev-parse --short HEAD
-        OUTPUT_VARIABLE UTF8PROC_VERSION
-        OUTPUT_STRIP_TRAILING_WHITESPACE
-        ERROR_QUIET
-    )
-endif()
-
-if (NOT UTF8PROC_VERSION)
-    set(UTF8PROC_VERSION "unknown")
-endif()
+# Set utf8proc version
+get_git_version(UTF8PROC_VERSION "${CMAKE_SOURCE_DIR}/deps/utf8proc")
 
 # Option to enable WIP features
 option(ENABLE_WIP_FEATURES "Enable WIP features" OFF)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
@@ -81,6 +66,7 @@ find_package(Qt6 REQUIRED COMPONENTS
     DBus
     Concurrent
 )
+
 qt_standard_project_setup()
 
 add_subdirectory(deps)

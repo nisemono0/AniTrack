@@ -1,0 +1,20 @@
+add_subdirectory(delegates)
+add_subdirectory(dialogs)
+add_subdirectory(models)
+add_subdirectory(pages)
+add_subdirectory(views)
+add_subdirectory(widgets)
+
+target_sources(${APP_TARGET}
+    PRIVATE
+        list_widget_navigation.cpp
+        list_widget_navigation.hpp
+        list_widget_separator_delegate.cpp
+        list_widget_separator_delegate.hpp
+        main_window.cpp
+        main_window.hpp
+        status_bar.cpp
+        status_bar.hpp
+        tool_bar_quick_actions.cpp
+        tool_bar_quick_actions.hpp
+)

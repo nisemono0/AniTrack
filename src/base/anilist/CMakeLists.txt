@@ -1,0 +1,15 @@
+target_sources(${APP_TARGET}
+    PRIVATE
+        anilist_account.cpp
+        anilist_account.hpp
+        anilist_anime.hpp
+        anilist_api.cpp
+        anilist_api.hpp
+        anilist_config.hpp
+        anilist_entry.cpp
+        anilist_entry.hpp
+        anilist_keys.hpp
+        anilist_media.cpp
+        anilist_media.hpp
+        anilist_resources.hpp
+)

@@ -1,0 +1,19 @@
+target_sources(${APP_TARGET}
+    PRIVATE
+        anime_file_parser.cpp
+        anime_file_parser.hpp
+        anime_redirection.cpp
+        anime_redirection.hpp
+        mpris_config.hpp
+        mpris_keys.hpp
+        mpris_watcher.cpp
+        mpris_watcher.hpp
+        recognition_manager.cpp
+        recognition_manager.hpp
+        recognition_resources.hpp
+        recognized_anime.hpp
+        string_similarity.cpp
+        string_similarity.hpp
+        title_normalizer.cpp
+        title_normalizer.hpp
+)

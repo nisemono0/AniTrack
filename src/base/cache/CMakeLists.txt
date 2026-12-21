@@ -1,0 +1,9 @@
+target_sources(${APP_TARGET}
+    PRIVATE
+        image_cache.cpp
+        image_cache.hpp
+        image_request.cpp
+        image_request.hpp
+        recognition_cache.cpp
+        recognition_cache.hpp
+)

@@ -1,0 +1,23 @@
+target_sources(${APP_TARGET}
+    PRIVATE
+        anime_list_page.cpp
+        anime_list_page.hpp
+        anime_list_tab_bar.cpp
+        anime_list_tab_bar.hpp
+        anime_playing_page.cpp
+        anime_playing_page.hpp
+        anime_search_page.cpp
+        anime_search_page.hpp
+        recognition_idle_page.cpp
+        recognition_idle_page.hpp
+        recognition_no_match_page.cpp
+        recognition_no_match_page.hpp
+        recognition_now_playing_page.cpp
+        recognition_now_playing_page.hpp
+        recognition_search_page.cpp
+        recognition_search_page.hpp
+        recognition_select_anime_page.cpp
+        recognition_select_anime_page.hpp
+        statistics_page.cpp
+        statistics_page.hpp
+)

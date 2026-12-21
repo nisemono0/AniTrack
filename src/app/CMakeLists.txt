@@ -1,0 +1,13 @@
+target_sources(${APP_TARGET}
+    PRIVATE
+        app.cpp
+        app.hpp
+        app_config.hpp
+        app_controller.cpp
+        app_controller.hpp
+        app_resources.hpp
+        command_line_parser.cpp
+        command_line_parser.hpp
+        system_tray_icon.cpp
+        system_tray_icon.hpp
+)

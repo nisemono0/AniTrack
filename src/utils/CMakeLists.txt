@@ -1,0 +1,27 @@
+target_sources(${APP_TARGET}
+    PRIVATE
+        anilist.cpp
+        anilist.hpp
+        cache.cpp
+        cache.hpp
+        date.cpp
+        date.hpp
+        dialog.cpp
+        dialog.hpp
+        enums.cpp
+        enums.hpp
+        file.cpp
+        file.hpp
+        json.cpp
+        json.hpp
+        links.cpp
+        links.hpp
+        log.cpp
+        log.hpp
+        settings.cpp
+        settings.hpp
+        sync.cpp
+        sync.hpp
+        web.cpp
+        web.hpp
+)

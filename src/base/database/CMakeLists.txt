@@ -1,0 +1,11 @@
+target_sources(${APP_TARGET}
+    PRIVATE
+        database.cpp
+        database.hpp
+        database_columns.hpp
+        database_config.hpp
+        database_controller.cpp
+        database_controller.hpp
+        database_keys.hpp
+        database_resources.hpp
+)

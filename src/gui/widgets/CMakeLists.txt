@@ -1,0 +1,21 @@
+target_sources(${APP_TARGET}
+    PRIVATE
+        anime_status_combo_box.cpp
+        anime_status_combo_box.hpp
+        anime_tooltip.cpp
+        anime_tooltip.hpp
+        date_picker.cpp
+        date_picker.hpp
+        header_view.cpp
+        header_view.hpp
+        infinite_progress_dialog.cpp
+        infinite_progress_dialog.hpp
+        label.cpp
+        label.hpp
+        line_edit.cpp
+        line_edit.hpp
+        progress_dialog.cpp
+        progress_dialog.hpp
+        spin_box.cpp
+        spin_box.hpp
+)
