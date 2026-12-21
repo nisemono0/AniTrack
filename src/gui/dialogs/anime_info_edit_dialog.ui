@@ -1017,7 +1017,7 @@
                <item>
                 <layout class="QGridLayout" name="gridLayoutSynopsis">
                  <property name="leftMargin">
-                  <number>15</number>
+                  <number>11</number>
                  </property>
                  <property name="bottomMargin">
                   <number>0</number>
