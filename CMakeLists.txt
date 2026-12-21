@@ -12,20 +12,11 @@ set(APP_ORG_NAME "${CMAKE_PROJECT_NAME}" CACHE STRING "Application organization 
 # Function to store git version of source_dir in output_var
 function(get_git_version output_var source_dir)
     execute_process(
-        COMMAND git -C "${source_dir}" describe --tags --exact-match
+        COMMAND git -C "${source_dir}" describe --tags --always
         OUTPUT_VARIABLE version
         OUTPUT_STRIP_TRAILING_WHITESPACE
         ERROR_QUIET
     )
-
-    if (NOT version)
-        execute_process(
-            COMMAND git -C "${source_dir}" rev-parse --short HEAD
-            OUTPUT_VARIABLE version
-            OUTPUT_STRIP_TRAILING_WHITESPACE
-            ERROR_QUIET
-        )
-    endif()
 
     if (NOT version)
         set(version "unknown")
