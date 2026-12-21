@@ -3,8 +3,8 @@
 #include <QString>
 #include <QSet>
 
-
-namespace MprisConfig {
+namespace DBusConfig {
+namespace MPRIS {
 inline const QString Service                 = QStringLiteral("org.mpris.MediaPlayer2*");
 inline const QString ObjectPath              = QStringLiteral("/org/mpris/MediaPlayer2");
 inline const QString PropertiesInterface     = QStringLiteral("org.freedesktop.DBus.Properties");
@@ -17,5 +17,5 @@ inline const QSet<QString> AllowedServices{
     QStringLiteral("org.mpris.MediaPlayer2.vlc"),
     QStringLiteral("org.mpris.MediaPlayer2.haruna")
 };
-} // namespace MprisConfig
-
+} // namespace MPRIS
+} // namespace DBusConfig

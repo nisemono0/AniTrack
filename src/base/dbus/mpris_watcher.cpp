@@ -1,6 +1,6 @@
-#include "base/recognition/mpris_watcher.hpp"
-#include "base/recognition/mpris_config.hpp"
-#include "base/recognition/mpris_keys.hpp"
+#include "base/dbus/mpris_watcher.hpp"
+#include "base/dbus/dbus_config.hpp"
+#include "base/dbus/dbus_keys.hpp"
 
 #include "utils/log.hpp"
 #include "utils/file.hpp"
@@ -12,7 +12,7 @@
 
 MprisWatcher::MprisWatcher(QObject *parent) : QObject(parent) {
     this->dbus_watcher_ = new QDBusServiceWatcher(
-        MprisConfig::Service,
+        DBusConfig::MPRIS::Service,
         this->session_bus_,
         QDBusServiceWatcher::WatchForRegistration | QDBusServiceWatcher::WatchForUnregistration,
         this
@@ -60,9 +60,9 @@ void MprisWatcher::reset() {
     for (const auto &service : std::as_const(this->active_services_)) {
         const bool disconnected = this->session_bus_.disconnect(
             service,
-            MprisConfig::ObjectPath,
-            MprisConfig::PropertiesInterface,
-            MprisConfig::PropertiesChangedSignal,
+            DBusConfig::MPRIS::ObjectPath,
+            DBusConfig::MPRIS::PropertiesInterface,
+            DBusConfig::MPRIS::PropertiesChangedSignal,
             this,
             SLOT(onPropertiesChanged(QString,QVariantMap,QStringList))
         );
@@ -90,15 +90,15 @@ void MprisWatcher::processMetadataAndNotify(const QVariantMap &metadata_vmap) {
         return;
     }
 
-    if (!metadata_vmap.contains(MprisKeys::Url)) {
+    if (!metadata_vmap.contains(DBusKeys::MPRIS::Url)) {
         Log::warning(
             CONTEXT_CLASS,
-            QStringLiteral("Metadata does not contain: %1").arg(MprisKeys::Url)
+            QStringLiteral("Metadata does not contain: %1").arg(DBusKeys::MPRIS::Url)
         );
         return;
     }
 
-    const QString file_url = metadata_vmap.value(MprisKeys::Url).toString().trimmed();
+    const QString file_url = metadata_vmap.value(DBusKeys::MPRIS::Url).toString().trimmed();
     if (file_url == this->current_file_url_ || file_url.isEmpty()) {
         return;
     }
@@ -115,7 +115,7 @@ void MprisWatcher::processMetadataAndNotify(const QVariantMap &metadata_vmap) {
 }
 
 bool MprisWatcher::isAllowedService(const QString &service) {
-    for (const auto &allowed : MprisConfig::AllowedServices) {
+    for (const auto &allowed : DBusConfig::MPRIS::AllowedServices) {
         if (service == allowed || service.startsWith(allowed)) {
             return true;
         }
@@ -126,13 +126,13 @@ bool MprisWatcher::isAllowedService(const QString &service) {
 void MprisWatcher::readRunningPlayersMetadata(const QString &service_name) {
     QDBusMessage metadata_method = QDBusMessage::createMethodCall(
         service_name,
-        MprisConfig::ObjectPath,
-        MprisConfig::PropertiesInterface,
-        MprisConfig::PropertiesGet
+        DBusConfig::MPRIS::ObjectPath,
+        DBusConfig::MPRIS::PropertiesInterface,
+        DBusConfig::MPRIS::PropertiesGet
     );
     metadata_method.setArguments({
-        MprisConfig::PlayerInterface,
-        MprisKeys::Metadata
+        DBusConfig::MPRIS::PlayerInterface,
+        DBusKeys::MPRIS::Metadata
     });
 
     const auto reply = this->session_bus_.call(metadata_method);
@@ -179,9 +179,9 @@ void MprisWatcher::onServiceRegistered(const QString &service_name) {
 
     const bool connected = this->session_bus_.connect(
         service_name,
-        MprisConfig::ObjectPath,
-        MprisConfig::PropertiesInterface,
-        MprisConfig::PropertiesChangedSignal,
+        DBusConfig::MPRIS::ObjectPath,
+        DBusConfig::MPRIS::PropertiesInterface,
+        DBusConfig::MPRIS::PropertiesChangedSignal,
         this,
         SLOT(onPropertiesChanged(QString,QVariantMap,QStringList))
     );
@@ -215,9 +215,9 @@ void MprisWatcher::onServiceUnregistered(const QString &service_name) {
 
     const bool disconnected = this->session_bus_.disconnect(
         service_name,
-        MprisConfig::ObjectPath,
-        MprisConfig::PropertiesInterface,
-        MprisConfig::PropertiesChangedSignal,
+        DBusConfig::MPRIS::ObjectPath,
+        DBusConfig::MPRIS::PropertiesInterface,
+        DBusConfig::MPRIS::PropertiesChangedSignal,
         this,
         SLOT(onPropertiesChanged(QString,QVariantMap,QStringList))
     );
@@ -242,20 +242,20 @@ void MprisWatcher::onPropertiesChanged(const QString &interface_name,
                                        const QVariantMap &changed_properties,
                                        const QStringList &invalidated_properties) {
 
-    if (interface_name != MprisConfig::PlayerInterface) {
+    if (interface_name != DBusConfig::MPRIS::PlayerInterface) {
         Log::warning(
             CONTEXT_CLASS,
-            QStringLiteral("Interface is not %1: %2").arg(MprisConfig::PlayerInterface, interface_name)
+            QStringLiteral("Interface is not %1: %2").arg(DBusConfig::MPRIS::PlayerInterface, interface_name)
         );
         return;
     }
 
-    if (!changed_properties.contains(MprisKeys::Metadata)) {
+    if (!changed_properties.contains(DBusKeys::MPRIS::Metadata)) {
         return;
     }
 
     QVariantMap metadata;
-    changed_properties.value(MprisKeys::Metadata).value<QDBusArgument>() >> metadata;
+    changed_properties.value(DBusKeys::MPRIS::Metadata).value<QDBusArgument>() >> metadata;
 
     this->processMetadataAndNotify(metadata);
 }

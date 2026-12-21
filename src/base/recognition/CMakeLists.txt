@@ -4,10 +4,6 @@ target_sources(${APP_TARGET}
         anime_file_parser.hpp
         anime_redirection.cpp
         anime_redirection.hpp
-        mpris_config.hpp
-        mpris_keys.hpp
-        mpris_watcher.cpp
-        mpris_watcher.hpp
         recognition_manager.cpp
         recognition_manager.hpp
         recognition_resources.hpp

@@ -2,9 +2,10 @@
 
 #include "base/database/database.hpp"
 
+#include "base/dbus/mpris_watcher.hpp"
+
 #include "base/cache/recognition_cache.hpp"
 
-#include "base/recognition/mpris_watcher.hpp"
 #include "base/recognition/anime_redirection.hpp"
 
 #include "base/recognition/recognized_anime.hpp"
