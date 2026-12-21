@@ -131,7 +131,7 @@ void App::setupAppInfo() {
     this->setApplicationName(AppConfig::Name);
     this->setOrganizationName(AppConfig::OrgName);
 
-    this->setApplicationVersion(ANITRACK_VERSION);
+    this->setApplicationVersion(AppConfig::Version);
 }
 
 void App::setupAppConfig() {
