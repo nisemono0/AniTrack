@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ui_about_dialog.h"
+#include "gui/dialogs/ui_about_dialog.h"
 
 #include <QDialog>
 #include <QWidget>

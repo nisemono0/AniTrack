@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ui_login_token_dialog.h"
+#include "gui/dialogs/ui_login_token_dialog.h"
 
 #include <QDialog>
 #include <QWidget>

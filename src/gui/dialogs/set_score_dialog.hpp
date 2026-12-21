@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ui_set_score_dialog.h"
+#include "gui/dialogs/ui_set_score_dialog.h"
 
 #include "base/anilist/anilist_account.hpp"
 #include "base/anilist/anilist_anime.hpp"

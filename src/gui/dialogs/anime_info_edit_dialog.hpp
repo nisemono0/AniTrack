@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ui_anime_info_edit_dialog.h"
+#include "gui/dialogs/ui_anime_info_edit_dialog.h"
 
 #include "app/app_resources.hpp"
 

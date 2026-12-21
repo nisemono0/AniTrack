@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ui_recognition_now_playing_widget.h"
+#include "gui/pages/ui_recognition_now_playing_widget.h"
 
 #include "app/app_resources.hpp"
 

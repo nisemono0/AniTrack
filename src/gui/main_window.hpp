@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ui_main_window.h"
+#include "gui/ui_main_window.h"
 
 #include "app/app_controller.hpp"
 

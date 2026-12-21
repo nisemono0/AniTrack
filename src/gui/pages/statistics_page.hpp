@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ui_statistics_widget.h"
+#include "gui/pages/ui_statistics_widget.h"
 
 #include "base/anilist/anilist_account.hpp"
 

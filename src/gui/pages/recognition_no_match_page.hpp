@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ui_recognition_no_match_widget.h"
+#include "gui/pages/ui_recognition_no_match_widget.h"
 
 #include <QWidget>
 

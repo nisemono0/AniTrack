@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ui_now_playing_popup_dialog.h"
+#include "gui/dialogs/ui_now_playing_popup_dialog.h"
 
 #include <QDialog>
 #include <QWidget>

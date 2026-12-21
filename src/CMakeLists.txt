@@ -8,6 +8,7 @@ add_subdirectory(gui)
 add_subdirectory(utils)
 
 qt_add_ui(${APP_TARGET}
+    INCLUDE_PREFIX "gui/dialogs"
     SOURCES
         gui/dialogs/about_dialog.ui
         gui/dialogs/anime_info_edit_dialog.ui
@@ -17,9 +18,17 @@ qt_add_ui(${APP_TARGET}
         gui/dialogs/set_episode_dialog.ui
         gui/dialogs/set_score_dialog.ui
         gui/dialogs/settings_dialog.ui
+)
 
+qt_add_ui(${APP_TARGET}
+    INCLUDE_PREFIX "gui"
+    SOURCES
         gui/main_window.ui
+)
 
+qt_add_ui(${APP_TARGET}
+    INCLUDE_PREFIX "gui/pages"
+    SOURCES
         gui/pages/anime_list_widget.ui
         gui/pages/anime_playing_widget.ui
         gui/pages/anime_search_widget.ui

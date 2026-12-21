@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ui_anime_list_widget.h"
+#include "gui/pages/ui_anime_list_widget.h"
 
 #include "base/anilist/anilist_account.hpp"
 

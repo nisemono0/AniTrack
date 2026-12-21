@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ui_recognition_idle_widget.h"
+#include "gui/pages/ui_recognition_idle_widget.h"
 
 #include <QWidget>
 
