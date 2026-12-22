@@ -1,21 +1,34 @@
 #pragma once
 
-#include <QString>
 #include <QSet>
+#include <QString>
 
-namespace DBusConfig {
-namespace MPRIS {
-inline const QString Service                 = QStringLiteral("org.mpris.MediaPlayer2*");
-inline const QString ObjectPath              = QStringLiteral("/org/mpris/MediaPlayer2");
-inline const QString PropertiesInterface     = QStringLiteral("org.freedesktop.DBus.Properties");
-inline const QString PropertiesChangedSignal = QStringLiteral("PropertiesChanged");
-inline const QString PropertiesGet           = QStringLiteral("Get");
-inline const QString PlayerInterface         = QStringLiteral("org.mpris.MediaPlayer2.Player");
 
+// https://specifications.freedesktop.org/mpris/latest/
+namespace DBusConfig::MPRIS {
 inline const QSet<QString> AllowedServices{
     QStringLiteral("org.mpris.MediaPlayer2.mpv"),
     QStringLiteral("org.mpris.MediaPlayer2.vlc"),
     QStringLiteral("org.mpris.MediaPlayer2.haruna")
 };
-} // namespace MPRIS
-} // namespace DBusConfig
+
+inline const QString Service    = QStringLiteral("org.mpris.MediaPlayer2*");
+inline const QString ObjectPath = QStringLiteral("/org/mpris/MediaPlayer2");
+
+namespace Properties {
+inline const QString Interface = QStringLiteral("org.freedesktop.DBus.Properties");
+
+namespace Method {
+inline const QString Get = QStringLiteral("Get");
+}
+
+namespace Signal {
+inline const QString PropertiesChanged = QStringLiteral("PropertiesChanged");
+}
+} // namespace Properties
+
+namespace Player {
+inline const QString Interface = QStringLiteral("org.mpris.MediaPlayer2.Player");
+}
+} // namespace DBusConfig::MPRIS
+

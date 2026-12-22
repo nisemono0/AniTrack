@@ -61,8 +61,8 @@ void MprisWatcher::reset() {
         const bool disconnected = this->session_bus_.disconnect(
             service,
             DBusConfig::MPRIS::ObjectPath,
-            DBusConfig::MPRIS::PropertiesInterface,
-            DBusConfig::MPRIS::PropertiesChangedSignal,
+            DBusConfig::MPRIS::Properties::Interface,
+            DBusConfig::MPRIS::Properties::Signal::PropertiesChanged,
             this,
             SLOT(onPropertiesChanged(QString,QVariantMap,QStringList))
         );
@@ -127,11 +127,11 @@ void MprisWatcher::readRunningPlayersMetadata(const QString &service_name) {
     QDBusMessage metadata_method = QDBusMessage::createMethodCall(
         service_name,
         DBusConfig::MPRIS::ObjectPath,
-        DBusConfig::MPRIS::PropertiesInterface,
-        DBusConfig::MPRIS::PropertiesGet
+        DBusConfig::MPRIS::Properties::Interface,
+        DBusConfig::MPRIS::Properties::Method::Get
     );
     metadata_method.setArguments({
-        DBusConfig::MPRIS::PlayerInterface,
+        DBusConfig::MPRIS::Player::Interface,
         DBusKeys::MPRIS::Metadata
     });
 
@@ -180,8 +180,8 @@ void MprisWatcher::onServiceRegistered(const QString &service_name) {
     const bool connected = this->session_bus_.connect(
         service_name,
         DBusConfig::MPRIS::ObjectPath,
-        DBusConfig::MPRIS::PropertiesInterface,
-        DBusConfig::MPRIS::PropertiesChangedSignal,
+        DBusConfig::MPRIS::Properties::Interface,
+        DBusConfig::MPRIS::Properties::Signal::PropertiesChanged,
         this,
         SLOT(onPropertiesChanged(QString,QVariantMap,QStringList))
     );
@@ -216,8 +216,8 @@ void MprisWatcher::onServiceUnregistered(const QString &service_name) {
     const bool disconnected = this->session_bus_.disconnect(
         service_name,
         DBusConfig::MPRIS::ObjectPath,
-        DBusConfig::MPRIS::PropertiesInterface,
-        DBusConfig::MPRIS::PropertiesChangedSignal,
+        DBusConfig::MPRIS::Properties::Interface,
+        DBusConfig::MPRIS::Properties::Signal::PropertiesChanged,
         this,
         SLOT(onPropertiesChanged(QString,QVariantMap,QStringList))
     );
@@ -242,10 +242,10 @@ void MprisWatcher::onPropertiesChanged(const QString &interface_name,
                                        const QVariantMap &changed_properties,
                                        const QStringList &invalidated_properties) {
 
-    if (interface_name != DBusConfig::MPRIS::PlayerInterface) {
+    if (interface_name != DBusConfig::MPRIS::Player::Interface) {
         Log::warning(
             CONTEXT_CLASS,
-            QStringLiteral("Interface is not %1: %2").arg(DBusConfig::MPRIS::PlayerInterface, interface_name)
+            QStringLiteral("Interface is not %1: %2").arg(DBusConfig::MPRIS::Player::Interface, interface_name)
         );
         return;
     }
