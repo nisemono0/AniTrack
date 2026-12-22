@@ -27,6 +27,8 @@ private:
     QString current_file_url_;
     QSet<QString> active_services_;
 
+    bool ensureDBusConnection();
+
     void readRunningPlayersMetadata(const QString &service_name);
     void processMetadataAndNotify(const QVariantMap &metadata_vmap);
 

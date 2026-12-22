@@ -23,6 +23,10 @@ MprisWatcher::MprisWatcher(QObject *parent) : QObject(parent) {
 }
 
 void MprisWatcher::registerRunningPlayers() {
+    if (!this->ensureDBusConnection()) {
+        return;
+    }
+
     auto *interface = this->session_bus_.interface();
     if (!interface) {
         Log::warning(
@@ -123,7 +127,34 @@ bool MprisWatcher::isAllowedService(const QString &service) {
     return false;
 }
 
+bool MprisWatcher::ensureDBusConnection() {
+    if (this->session_bus_.isConnected()) {
+        return true;
+    }
+
+    this->session_bus_ = QDBusConnection::sessionBus();
+
+    if (!this->session_bus_.isConnected()) {
+        Log::warning(
+            CONTEXT_CLASS,
+            QStringLiteral("Failed to connect to the session DBus")
+        );
+        return false;
+    }
+
+    this->dbus_watcher_->setConnection(this->session_bus_);
+
+    this->active_services_.clear();
+    this->current_file_url_.clear();
+
+    return true;
+}
+
 void MprisWatcher::readRunningPlayersMetadata(const QString &service_name) {
+    if (!this->ensureDBusConnection()) {
+        return;
+    }
+
     QDBusMessage metadata_method = QDBusMessage::createMethodCall(
         service_name,
         DBusConfig::MPRIS::ObjectPath,
@@ -166,6 +197,10 @@ void MprisWatcher::readRunningPlayersMetadata(const QString &service_name) {
 }
 
 void MprisWatcher::onServiceRegistered(const QString &service_name) {
+    if (!this->ensureDBusConnection()) {
+        return;
+    }
+
     // Only allow whitelisted mpris services
     if (!this->isAllowedService(service_name)) {
         return;
