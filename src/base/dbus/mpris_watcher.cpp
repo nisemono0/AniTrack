@@ -140,7 +140,11 @@ void MprisWatcher::readRunningPlayersMetadata(const QString &service_name) {
     if (reply.type() == QDBusMessage::ErrorMessage) {
         Log::warning(
             CONTEXT_CLASS,
-            QStringLiteral("Metadata method call failed for %1: %2").arg(service_name, reply.errorMessage())
+            QStringLiteral("Metadata method call failed for %1: [%2] -> %3").arg(
+                service_name,
+                reply.errorName(),
+                reply.errorMessage()
+            )
         );
         return;
     }
