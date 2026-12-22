@@ -29,7 +29,9 @@ public:
 private:
     QDBusConnection session_bus_ = QDBusConnection::sessionBus();
 
-    std::uint32_t notification_id_ = 0;
+    std::uint32_t low_notification_id_ = 0;
+    std::uint32_t normal_notification_id_ = 0;
+    std::uint32_t critical_notification_id_ = 0;
 
     bool ensureDBusConnection();
 
@@ -40,7 +42,7 @@ private:
                                            std::uint32_t replace_id,
                                            const QPixmap &pixmap = {}) const;
 
-    void sendNotification(const QDBusMessage &message);
+    void sendNotification(const QDBusMessage &message, Notification::Urgency urgency);
 
 };
 
