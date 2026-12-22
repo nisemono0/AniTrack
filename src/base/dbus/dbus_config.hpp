@@ -32,3 +32,17 @@ inline const QString Interface = QStringLiteral("org.mpris.MediaPlayer2.Player")
 }
 } // namespace DBusConfig::MPRIS
 
+// https://specifications.freedesktop.org/notification/latest/
+namespace DBusConfig::Notification {
+inline const QString Service    = QStringLiteral("org.freedesktop.Notifications");
+inline const QString ObjectPath = QStringLiteral("/org/freedesktop/Notifications");
+
+namespace Notifications {
+inline const QString Interface = QStringLiteral("org.freedesktop.Notifications");
+
+namespace Method {
+inline const QString Notify = QStringLiteral("Notify");
+}
+} // namespace Notifications
+} // namespace DBusConfig::Notification
+

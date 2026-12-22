@@ -12,6 +12,7 @@
 #include "base/search/search_manager.hpp"
 #include "base/account/account_manager.hpp"
 #include "base/recognition/recognition_manager.hpp"
+#include "base/dbus/notification.hpp"
 
 #include "app/app_controller.hpp"
 
@@ -31,6 +32,7 @@ public:
     Logger* logger() const;
     AppSettings* settings() const;
     ImageCache* imageCache() const;
+    Notification* notification() const;
     AppController* controller() const;
 
     bool isDialogOptionSet() const;
@@ -56,6 +58,7 @@ private:
     SearchManager *search_manager_ = nullptr;
     AccountManager *account_manager_ = nullptr;
     RecognitionManager* recognition_manager_ = nullptr;
+    Notification *notification_ = nullptr;
     AppController *app_controller_ = nullptr;
 
     bool is_dialog_option_set_ = false;

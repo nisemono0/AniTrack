@@ -78,6 +78,8 @@ App::App(int &argc, char **argv) : QApplication(argc, argv) {
         this
     );
 
+    this->notification_ = new Notification(this);
+
     this->app_controller_ = new AppController(
         this->logger_,
         this->account_manager_,
@@ -103,6 +105,10 @@ AppSettings* App::settings() const {
 
 ImageCache* App::imageCache() const {
     return this->image_cache_;
+}
+
+Notification* App::notification() const {
+    return this->notification_;
 }
 
 AppController* App::controller() const {

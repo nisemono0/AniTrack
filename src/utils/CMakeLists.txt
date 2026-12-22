@@ -18,6 +18,8 @@ target_sources(${APP_TARGET}
         links.hpp
         log.cpp
         log.hpp
+        notif.cpp
+        notif.hpp
         settings.cpp
         settings.hpp
         sync.cpp
