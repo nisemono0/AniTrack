@@ -475,6 +475,9 @@
    <property name="text">
     <string>Syoboi</string>
    </property>
+   <property name="statusTip">
+    <string>Open Syoboi Calendar page</string>
+   </property>
   </action>
  </widget>
  <customwidgets>
