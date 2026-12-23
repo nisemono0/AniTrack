@@ -54,9 +54,13 @@ void SettingsDialog::setupDialog() {
         this->ui_->spinBoxPopupTimerDelay->setEnabled(recognition_enabled && recognition_popup_enabled);
 
         this->ui_->checkBoxRecognitionSuccessGotoNowPlaying->setEnabled(recognition_enabled);
-        this->ui_->checkBoxRecognitionSuccessMessageDialog->setEnabled(recognition_enabled);
+        this->ui_->checkBoxRecognitionSuccessMessage->setEnabled(recognition_enabled);
+        this->ui_->checkBoxRecognitionSuccessNotification->setEnabled(recognition_enabled);
+
         this->ui_->checkBoxRecognitionFailGotoNowPlaying->setEnabled(recognition_enabled);
-        this->ui_->checkBoxRecognitionFailMessageDialog->setEnabled(recognition_enabled);
+        this->ui_->checkBoxRecognitionFailMessage->setEnabled(recognition_enabled);
+        this->ui_->checkBoxRecognitionFailNotification->setEnabled(recognition_enabled);
+
         this->ui_->checkBoxDisplayPopupTimeLeft->setEnabled(recognition_enabled && recognition_popup_enabled);
         this->ui_->checkBoxAutomaticPopupAccept->setEnabled(recognition_enabled && recognition_popup_enabled);
     });
@@ -108,14 +112,20 @@ void SettingsDialog::updateRecognitionSettings() {
     this->ui_->checkBoxRecognitionSuccessGotoNowPlaying->setChecked(
         Settings::get(Settings::Recognition::RecognitionSuccessGotoNowPlaying, true)
     );
-    this->ui_->checkBoxRecognitionSuccessMessageDialog->setChecked(
-        Settings::get(Settings::Recognition::RecognitionSuccessMessageDialog, false)
+    this->ui_->checkBoxRecognitionSuccessMessage->setChecked(
+        Settings::get(Settings::Recognition::RecognitionSuccessMessage, false)
+    );
+    this->ui_->checkBoxRecognitionSuccessNotification->setChecked(
+        Settings::get(Settings::Recognition::RecognitionSuccessNotification, true)
     );
     this->ui_->checkBoxRecognitionFailGotoNowPlaying->setChecked(
         Settings::get(Settings::Recognition::RecognitionFailGotoNowPlaying, true)
     );
-    this->ui_->checkBoxRecognitionFailMessageDialog->setChecked(
-        Settings::get(Settings::Recognition::RecognitionFailMessageDialog, true)
+    this->ui_->checkBoxRecognitionFailMessage->setChecked(
+        Settings::get(Settings::Recognition::RecognitionFailMessage, true)
+    );
+    this->ui_->checkBoxRecognitionFailNotification->setChecked(
+        Settings::get(Settings::Recognition::RecognitionFailNotification, false)
     );
     this->ui_->checkBoxDisplayPopupTimeLeft->setChecked(
         Settings::get(Settings::Recognition::EnablePopupTimer, true)
@@ -181,16 +191,24 @@ void SettingsDialog::onDialogAccepted() {
         this->ui_->checkBoxRecognitionSuccessGotoNowPlaying->isChecked()
     );
     Settings::set(
-        Settings::Recognition::RecognitionSuccessMessageDialog,
-        this->ui_->checkBoxRecognitionSuccessMessageDialog->isChecked()
+        Settings::Recognition::RecognitionSuccessMessage,
+        this->ui_->checkBoxRecognitionSuccessMessage->isChecked()
+    );
+    Settings::set(
+        Settings::Recognition::RecognitionSuccessNotification,
+        this->ui_->checkBoxRecognitionSuccessNotification->isChecked()
     );
     Settings::set(
         Settings::Recognition::RecognitionFailGotoNowPlaying,
         this->ui_->checkBoxRecognitionFailGotoNowPlaying->isChecked()
     );
     Settings::set(
-        Settings::Recognition::RecognitionFailMessageDialog,
-        this->ui_->checkBoxRecognitionFailMessageDialog->isChecked()
+        Settings::Recognition::RecognitionFailMessage,
+        this->ui_->checkBoxRecognitionFailMessage->isChecked()
+    );
+    Settings::set(
+        Settings::Recognition::RecognitionFailNotification,
+        this->ui_->checkBoxRecognitionFailNotification->isChecked()
     );
     Settings::set(
         Settings::Recognition::EnablePopupTimer,
@@ -237,9 +255,11 @@ void SettingsDialog::onResetClicked() {
     this->ui_->doubleSpinBoxMatchScore->setValue(0.6);
     this->ui_->spinBoxPopupTimerDelay->setValue(120);
     this->ui_->checkBoxRecognitionSuccessGotoNowPlaying->setChecked(true);
-    this->ui_->checkBoxRecognitionSuccessMessageDialog->setChecked(false);
+    this->ui_->checkBoxRecognitionSuccessMessage->setChecked(false);
+    this->ui_->checkBoxRecognitionSuccessNotification->setChecked(true);
     this->ui_->checkBoxRecognitionFailGotoNowPlaying->setChecked(true);
-    this->ui_->checkBoxRecognitionFailMessageDialog->setChecked(true);
+    this->ui_->checkBoxRecognitionFailMessage->setChecked(true);
+    this->ui_->checkBoxRecognitionFailNotification->setChecked(false);
     this->ui_->checkBoxDisplayPopupTimeLeft->setChecked(true);
     this->ui_->checkBoxAutomaticPopupAccept->setChecked(false);
 

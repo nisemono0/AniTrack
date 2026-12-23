@@ -604,13 +604,13 @@ void MainWindow::applySettings() {
     const bool recognition_enabled = Settings::get(Settings::Recognition::EnableAnimeRecognition, true);
 
     const bool recognition_success_now_playing = Settings::get(Settings::Recognition::RecognitionSuccessGotoNowPlaying, true);
-    const bool recognition_success_message_dialog = Settings::get(Settings::Recognition::RecognitionSuccessMessageDialog, false);
+    const bool recognition_success_message_dialog = Settings::get(Settings::Recognition::RecognitionSuccessMessage, false);
 
     this->recognition_success_goto_now_playing_ = recognition_success_now_playing && recognition_enabled;
     this->recognition_success_message_dialog_ = recognition_success_message_dialog && recognition_enabled;
 
     const bool recognition_fail_now_playing = Settings::get(Settings::Recognition::RecognitionFailGotoNowPlaying, true);
-    const bool recognition_fail_message_dialog = Settings::get(Settings::Recognition::RecognitionFailMessageDialog, true);
+    const bool recognition_fail_message_dialog = Settings::get(Settings::Recognition::RecognitionFailMessage, true);
 
     this->recognition_fail_goto_now_playing_ = recognition_fail_now_playing && recognition_enabled;
     this->recognition_fail_message_dialog_ = recognition_fail_message_dialog && recognition_enabled;

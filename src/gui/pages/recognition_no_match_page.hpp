@@ -20,6 +20,11 @@ public:
 private:
     Ui::RecognitionNoMatchWidget *ui_;
 
+    bool is_notification_enabled_ = false;
+
     void initPage();
+
+private slots:
+    void applySettings();
 };
 

@@ -142,6 +142,9 @@
    </item>
    <item>
     <layout class="QFormLayout" name="formLayoutRecognitionMainSettings">
+     <property name="horizontalSpacing">
+      <number>7</number>
+     </property>
      <item row="1" column="0">
       <widget class="QLabel" name="labelMaxMatchesTitle">
        <property name="text">
@@ -227,7 +230,7 @@
    <item>
     <layout class="QFormLayout" name="formLayoutRecognitionSuccessFailSettings">
      <property name="horizontalSpacing">
-      <number>42</number>
+      <number>34</number>
      </property>
      <property name="verticalSpacing">
       <number>3</number>
@@ -235,14 +238,14 @@
      <item row="0" column="0">
       <widget class="QLabel" name="labelRecognitionSuccessTitle">
        <property name="text">
-        <string>On recognition success:</string>
+        <string>On successeful recognition:</string>
        </property>
       </widget>
      </item>
      <item row="0" column="1">
       <widget class="QLabel" name="labelRecognitionFailTitle">
        <property name="text">
-        <string>On recognition fail:</string>
+        <string>On failed recognition:</string>
        </property>
       </widget>
      </item>
@@ -252,7 +255,7 @@
         <enum>Qt::FocusPolicy::ClickFocus</enum>
        </property>
        <property name="text">
-        <string>Go to now playing</string>
+        <string>Go to Now Playing</string>
        </property>
        <property name="checked">
         <bool>true</bool>
@@ -265,7 +268,7 @@
         <enum>Qt::FocusPolicy::ClickFocus</enum>
        </property>
        <property name="text">
-        <string>Go to now playing</string>
+        <string>Go to Now Playing</string>
        </property>
        <property name="checked">
         <bool>true</bool>
@@ -273,25 +276,42 @@
       </widget>
      </item>
      <item row="2" column="0">
-      <widget class="QCheckBox" name="checkBoxRecognitionSuccessMessageDialog">
+      <widget class="QCheckBox" name="checkBoxRecognitionSuccessMessage">
        <property name="focusPolicy">
         <enum>Qt::FocusPolicy::ClickFocus</enum>
        </property>
        <property name="text">
-        <string>Show message dialog</string>
+        <string>Show a message</string>
        </property>
       </widget>
      </item>
      <item row="2" column="1">
-      <widget class="QCheckBox" name="checkBoxRecognitionFailMessageDialog">
+      <widget class="QCheckBox" name="checkBoxRecognitionFailMessage">
        <property name="focusPolicy">
         <enum>Qt::FocusPolicy::ClickFocus</enum>
        </property>
        <property name="text">
-        <string>Show message dialog</string>
+        <string>Show a message</string>
        </property>
        <property name="checked">
         <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QCheckBox" name="checkBoxRecognitionSuccessNotification">
+       <property name="text">
+        <string>Show a notification</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QCheckBox" name="checkBoxRecognitionFailNotification">
+       <property name="text">
+        <string>Show a notification</string>
        </property>
       </widget>
      </item>

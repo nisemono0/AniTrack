@@ -69,9 +69,11 @@ inline const QString MaxCacheMatches                  = QStringLiteral("Recognit
 inline const QString MinMatchScore                    = QStringLiteral("Recognition/MinMatchScore");
 inline const QString RecognitionPopupDelay            = QStringLiteral("Recognition/RecognitionPopupDelay");
 inline const QString RecognitionSuccessGotoNowPlaying = QStringLiteral("Recognition/RecognitionSuccessGotoNowPlaying");
-inline const QString RecognitionSuccessMessageDialog  = QStringLiteral("Recognition/RecognitionSuccessMessageDialog");
+inline const QString RecognitionSuccessMessage        = QStringLiteral("Recognition/RecognitionSuccessMessage");
+inline const QString RecognitionSuccessNotification   = QStringLiteral("Recognition/RecognitionSuccessNotification");
 inline const QString RecognitionFailGotoNowPlaying    = QStringLiteral("Recognition/RecognitionFailGotoNowPlaying");
-inline const QString RecognitionFailMessageDialog     = QStringLiteral("Recognition/RecognitionFailMessageDialog");
+inline const QString RecognitionFailMessage           = QStringLiteral("Recognition/RecognitionFailMessage");
+inline const QString RecognitionFailNotification      = QStringLiteral("Recognition/RecognitionFailNotification");
 inline const QString EnablePopupTimer                 = QStringLiteral("Recognition/EnablePopupTimer");
 inline const QString EnableAutomaticPopupAccept       = QStringLiteral("Recognition/EnableAutomaticPopupAccept");
 } // namespace Settings::Recognition

@@ -23,6 +23,8 @@ signals:
 private:
     Ui::RecognitionSearchWidget *ui_;
 
+    bool is_notification_enabled_ = false;
+
     QString playing_title_;
 
     void initPage();
@@ -30,5 +32,6 @@ private:
 
 private slots:
     void searchAnime();
+    void applySettings();
 
 };

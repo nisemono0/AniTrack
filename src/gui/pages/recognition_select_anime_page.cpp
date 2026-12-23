@@ -3,6 +3,8 @@
 #include "gui/widgets/label.hpp"
 
 #include "utils/anilist.hpp"
+#include "utils/settings.hpp"
+#include "utils/notif.hpp"
 
 
 RecognitionSelectAnimePage::RecognitionSelectAnimePage(QWidget *parent) :
@@ -11,6 +13,9 @@ RecognitionSelectAnimePage::RecognitionSelectAnimePage(QWidget *parent) :
 
     this->initPage();
     this->setupPage();
+
+    this->applySettings();
+    connect(App::instance()->settings(), &AppSettings::settingsChanged, this, &RecognitionSelectAnimePage::applySettings);
 }
 
 RecognitionSelectAnimePage::~RecognitionSelectAnimePage() {
@@ -38,6 +43,13 @@ void RecognitionSelectAnimePage::setPlayingAnime(const QString &title, int episo
                                                .arg(episode)
                                                .arg(release_group)
     );
+
+    if (this->is_notification_enabled_) {
+        Notif::normal(
+            QStringLiteral("Select playing anime"),
+            this->playing_title_
+        );
+    }
 }
 
 void RecognitionSelectAnimePage::clearSelection() {
@@ -94,5 +106,9 @@ void RecognitionSelectAnimePage::searchAnime() {
 
     emit requestQuietAnimeSearch(search_text);
     this->ui_->lineEditSearchText->clear();
+}
+
+void RecognitionSelectAnimePage::applySettings() {
+    this->is_notification_enabled_ = Settings::get(Settings::Recognition::RecognitionFailNotification, false);
 }
 

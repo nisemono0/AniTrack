@@ -31,6 +31,8 @@ signals:
 private:
     Ui::RecognitionSelectAnimeWidget *ui_;
 
+    bool is_notification_enabled_ = false;
+
     AnilistAccount::TitleLanguage title_language_;
     QString playing_title_;
 
@@ -44,5 +46,7 @@ private:
 
 private slots:
     void searchAnime();
+
+    void applySettings();
 
 };

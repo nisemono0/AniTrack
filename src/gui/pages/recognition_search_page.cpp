@@ -1,5 +1,8 @@
 #include "gui/pages/recognition_search_page.hpp"
 
+#include "utils/settings.hpp"
+#include "utils/notif.hpp"
+
 
 RecognitionSearchPage::RecognitionSearchPage(QWidget *parent) :
     QWidget(parent),
@@ -7,6 +10,9 @@ RecognitionSearchPage::RecognitionSearchPage(QWidget *parent) :
 
     this->initPage();
     this->setupPage();
+
+    this->applySettings();
+    connect(App::instance()->settings(), &AppSettings::settingsChanged, this, &RecognitionSearchPage::applySettings);
 }
 
 RecognitionSearchPage::~RecognitionSearchPage() {
@@ -22,6 +28,13 @@ void RecognitionSearchPage::setPlayingAnime(const QString &title, int episode) {
     this->ui_->labelPlaying->setText(
         QStringLiteral("%1 [Episode %2]").arg(title).arg(episode)
     );
+
+    if (this->is_notification_enabled_) {
+        Notif::normal(
+            QStringLiteral("Search on AniList"),
+            this->playing_title_
+        );
+    }
 }
 
 void RecognitionSearchPage::initPage() {
@@ -43,5 +56,9 @@ void RecognitionSearchPage::searchAnime() {
 
     emit requestQuietAnimeSearch(search_text);
     this->ui_->lineEditSearchText->clear();
+}
+
+void RecognitionSearchPage::applySettings() {
+    this->is_notification_enabled_ = Settings::get(Settings::Recognition::RecognitionFailNotification, false);
 }
 

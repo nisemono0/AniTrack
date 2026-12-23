@@ -59,6 +59,7 @@ private:
     QTimer *display_timer_;
 
     bool is_popup_enabled_ = true;
+    bool is_notification_enabled_ = true;
     bool is_popup_timer_enabled_ = true;
     bool is_popup_auto_accept_enabled_ = false;
     QPointer<NowPlayingPopupDialog> popup_dialog_;

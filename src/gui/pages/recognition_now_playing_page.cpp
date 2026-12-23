@@ -5,6 +5,7 @@
 #include "utils/cache.hpp"
 #include "utils/log.hpp"
 #include "utils/settings.hpp"
+#include "utils/notif.hpp"
 
 
 RecognitionNowPlayingPage::RecognitionNowPlayingPage(QWidget *parent) :
@@ -117,15 +118,44 @@ void RecognitionNowPlayingPage::setupPage() {
 
 void RecognitionNowPlayingPage::updateCoverImage() {
     auto *request = Cache::requestPixmap(this->anime_.media.cover_url);
-    connect(request, &ImageRequest::finished, this->ui_->labelCoverImage, &QLabel::setPixmap);
+    connect(request, &ImageRequest::finished, this, [this] (QPixmap pixmap) {
+        this->ui_->labelCoverImage->setPixmap(pixmap);
+
+        if (this->is_notification_enabled_) {
+            Notif::normal(
+                QStringLiteral("Now playing"),
+                QStringLiteral(
+                    "<big><b><u>%1</u></b></big>\n"
+                    "Episode %2 by <i>%3</i>"
+                ).arg(this->playing_title_)
+                 .arg(this->playing_episode_)
+                 .arg(this->release_group_),
+                pixmap
+            );
+        }
+    });
     connect(request, &ImageRequest::failed, this, [this] {
         Log::warning(
             CONTEXT_CLASS,
             QStringLiteral("Cache request failed, using default image")
         );
+
         this->ui_->labelCoverImage->setPixmap(
             this->no_image_
         );
+
+        if (this->is_notification_enabled_) {
+            Notif::normal(
+                QStringLiteral("Now playing"),
+                QStringLiteral(
+                    "<big><b><u>%1</u></b></big>\n"
+                    "Episode %2 by <i>%3</i>"
+                ).arg(this->playing_title_)
+                 .arg(this->playing_episode_)
+                 .arg(this->release_group_),
+                this->no_image_
+            );
+        }
     });
 }
 
@@ -291,6 +321,7 @@ void RecognitionNowPlayingPage::onPopupAccepted(NowPlayingPopupDialog::PopupType
 
 void RecognitionNowPlayingPage::applySettings() {
     this->is_popup_enabled_ = Settings::get(Settings::Recognition::EnableRecognitionPopup, true);
+    this->is_notification_enabled_ = Settings::get(Settings::Recognition::RecognitionSuccessNotification, true);
     this->is_popup_timer_enabled_ = Settings::get(Settings::Recognition::EnablePopupTimer, true);
     this->is_popup_auto_accept_enabled_ = Settings::get(Settings::Recognition::EnableAutomaticPopupAccept, false);
 
