@@ -118,7 +118,7 @@ void RecognitionNowPlayingPage::setupPage() {
 
 void RecognitionNowPlayingPage::updateCoverImage() {
     auto *request = Cache::requestPixmap(this->anime_.media.cover_url);
-    connect(request, &ImageRequest::finished, this, [this] (QPixmap pixmap) {
+    connect(request, &ImageRequest::finished, this, [this] (const QPixmap &pixmap) {
         this->ui_->labelCoverImage->setPixmap(pixmap);
 
         if (this->is_notification_enabled_) {
