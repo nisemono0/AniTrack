@@ -10,7 +10,7 @@ public:
     explicit ImageRequest(QObject *parent = nullptr);
     ~ImageRequest() = default;
 
-    void sendFinish(QPixmap pixmap);
+    void sendFinish(const QPixmap &pixmap);
     void sendFail();
 
 signals:

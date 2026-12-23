@@ -3,7 +3,7 @@
 
 ImageRequest::ImageRequest(QObject *parent) : QObject(parent) {}
 
-void ImageRequest::sendFinish(QPixmap pixmap) {
+void ImageRequest::sendFinish(const QPixmap &pixmap) {
     emit finished(pixmap);
     this->deleteLater();
 }
