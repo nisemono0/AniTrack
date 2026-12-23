@@ -30,12 +30,28 @@ public:
     Q_ENUM(Status);
 
     // The enums names MUST be exactly as the ones the anilist api returns
+    enum class ExternalLinkType {
+        INVALID = 0,
+        INFO,
+        STREAMING,
+        SOCIAL
+    };
+    Q_ENUM(ExternalLinkType);
+
+    struct ExternalLinks final {
+        QString icon;
+        bool is_disabled = false;
+        QString language;
+        QString site;
+        ExternalLinkType type;
+        QString url;
+    };
+
     struct Title final {
         QString english;
         QString native;
         QString romaji;
     };
-    Q_ENUM(Title);
 
     // The enums names MUST be exactly as the ones the anilist api returns
     enum class Season {
@@ -60,7 +76,7 @@ public:
     };
     Q_ENUM(Format);
 
-    struct NextAiringEpisode {
+    struct NextAiringEpisode final {
         qint64 airing_at = InvalidNextEp;
         int episode = InvalidNextEp;
     };
@@ -82,6 +98,7 @@ public:
     int season_year = 0;
     int weighted_score = 0;
     QString site_url;
+    QList<ExternalLinks> external_links;
     Title title;
     QStringList synonyms;
     Format format = Format::INVALID;

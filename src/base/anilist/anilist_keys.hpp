@@ -111,6 +111,7 @@ inline const QString Status            = QStringLiteral("status");
 inline const QString Season            = QStringLiteral("season");
 inline const QString SeasonYear        = QStringLiteral("seasonYear");
 inline const QString SiteUrl           = QStringLiteral("siteUrl");
+inline const QString ExternalLinks     = QStringLiteral("externalLinks");
 inline const QString Title             = QStringLiteral("title");
 inline const QString Synonyms          = QStringLiteral("synonyms");
 inline const QString Format            = QStringLiteral("format");
@@ -136,6 +137,15 @@ inline const QString English = QStringLiteral("english");
 inline const QString Native  = QStringLiteral("native");
 inline const QString Romaji  = QStringLiteral("romaji");
 }; // namespace MediaTitle
+
+namespace ExternalLinks {
+inline const QString Icon       = QStringLiteral("icon");
+inline const QString IsDisabled = QStringLiteral("isDisabled");
+inline const QString Language   = QStringLiteral("language");
+inline const QString Site       = QStringLiteral("site");
+inline const QString Type       = QStringLiteral("type");
+inline const QString Url        = QStringLiteral("url");
+} // namespace ExternalLinks
 
 namespace AiringSchedule {
 inline const QString AiringAt = QStringLiteral("airingAt");

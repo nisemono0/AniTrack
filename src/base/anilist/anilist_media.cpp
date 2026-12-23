@@ -26,6 +26,10 @@ AnilistMedia AnilistMedia::fromResponseJson(const QJsonObject &json_obj) {
     media.weighted_score = json_obj.value(AnilistKeys::Media::WeightedScore).toInt();
     media.site_url = json_obj.value(AnilistKeys::Media::SiteUrl).toString();
 
+    media.external_links = AnilistUtils::externalLinksFromJsonArray(
+        json_obj.value(AnilistKeys::Media::ExternalLinks).toArray()
+    );
+
     const QJsonObject titles_obj = json_obj.value(AnilistKeys::Media::Title).toObject();
     media.title = AnilistMedia::Title{
         titles_obj.value(AnilistKeys::MediaTitle::English).toString(),
@@ -84,6 +88,9 @@ AnilistMedia AnilistMedia::fromDatabaseQuery(const QSqlQuery &query) {
     media.season_year = query.value(DatabaseColumns::Media::SeasonYear).toInt();
     media.weighted_score = query.value(DatabaseColumns::Media::WeightedScore).toInt();
     media.site_url = query.value(DatabaseColumns::Media::SiteUrl).toString();
+    media.external_links = AnilistUtils::externalLinksFromJsonString(
+        query.value(DatabaseColumns::Media::ExternalLinks).toString()
+    );
     media.title = AnilistMedia::Title{
         query.value(DatabaseColumns::Media::TitleEnglish).toString(),
         query.value(DatabaseColumns::Media::TitleNative).toString(),

@@ -23,6 +23,13 @@ QString jsonStringFromNextAiringEpisode(const AnilistMedia::NextAiringEpisode ne
 // Returns a NextAiringEpisode from a json string
 AnilistMedia::NextAiringEpisode nextAiringEpisodeFromJsonString(const QString &json_string);
 
+// Return a QList of ExternalLinks from a ExternalLinks json array
+QList<AnilistMedia::ExternalLinks> externalLinksFromJsonArray(const QJsonArray &json_array);
+// Return a QList of ExternalLinks from a json array string
+QList<AnilistMedia::ExternalLinks> externalLinksFromJsonString(const QString &json_string);
+// Returns a QString representing a json array of objects from a QList<ExternalLinks>
+QString jsonStringFromExternalLinks(const QList<AnilistMedia::ExternalLinks> &external_links);
+
 // Return a QList of Producers from an Edges json_array
 QList<AnilistMedia::Producer> producersFromJsonArray(const QJsonArray &edges_array);
 // Return a QList of Studios from an Edges json_array

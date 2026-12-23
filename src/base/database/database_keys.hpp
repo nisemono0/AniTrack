@@ -11,6 +11,7 @@ inline const QString Season            = QStringLiteral(":season");
 inline const QString SeasonYear        = QStringLiteral(":season_year");
 inline const QString WeightedScore     = QStringLiteral(":weighted_score");
 inline const QString SiteUrl           = QStringLiteral(":site_url");
+inline const QString ExternalLinks     = QStringLiteral(":external_links");
 inline const QString TitleEnglish      = QStringLiteral(":title_english");
 inline const QString TitleNative       = QStringLiteral(":title_native");
 inline const QString TitleRomaji       = QStringLiteral(":title_romaji");

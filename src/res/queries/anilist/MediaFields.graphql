@@ -6,6 +6,14 @@ fragment MediaFields on Media {
   seasonYear
   weightedScore
   siteUrl
+  externalLinks {
+    icon
+    isDisabled
+    language
+    site
+    type
+    url
+  }
   title {
     english
     native

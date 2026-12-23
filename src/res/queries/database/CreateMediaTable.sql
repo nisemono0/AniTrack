@@ -7,6 +7,19 @@ CREATE TABLE IF NOT EXISTS media (
     season_year INTEGER NOT NULL DEFAULT 0,
     weighted_score INTEGER NOT NULL DEFAULT 0,
     site_url TEXT,
+    -- JSON array of objects
+    -- Example:
+    -- [
+    --   {
+    --     "icon": null,
+    --     "isDisabled": false,
+    --     "language": "Japanese",
+    --     "site": "Official Site",
+    --     "type": "INFO",
+    --     "url": "https://nama-anaru.com/"
+    --   }
+    -- ]
+    external_links TEXT,
     title_english TEXT,
     title_native TEXT,
     title_romaji TEXT,
