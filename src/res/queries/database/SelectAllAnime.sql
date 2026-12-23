@@ -20,6 +20,7 @@ SELECT
     m.season_year AS media_season_year,
     m.weighted_score AS media_weighted_score,
     m.site_url AS media_site_url,
+    m.external_links as media_external_links,
     m.title_english AS media_title_english,
     m.title_native AS media_title_native,
     m.title_romaji AS media_title_romaji,

@@ -28,6 +28,7 @@ inline const QString Season            = QStringLiteral("media_season");
 inline const QString SeasonYear        = QStringLiteral("media_season_year");
 inline const QString WeightedScore     = QStringLiteral("media_weighted_score");
 inline const QString SiteUrl           = QStringLiteral("media_site_url");
+inline const QString ExternalLinks     = QStringLiteral("media_external_links");
 inline const QString TitleEnglish      = QStringLiteral("media_title_english");
 inline const QString TitleNative       = QStringLiteral("media_title_native");
 inline const QString TitleRomaji       = QStringLiteral("media_title_romaji");

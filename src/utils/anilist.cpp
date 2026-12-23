@@ -1,5 +1,7 @@
 #include "utils/anilist.hpp"
 
+#include "utils/enums.hpp"
+
 #include "base/anilist/anilist_keys.hpp"
 
 
@@ -58,6 +60,72 @@ AnilistMedia::NextAiringEpisode AnilistUtils::nextAiringEpisodeFromJsonString(co
     next_airing_episode.episode = json_obj.value(AnilistKeys::AiringSchedule::Episode).toInt(AnilistMedia::InvalidNextEp);
 
     return next_airing_episode;
+}
+
+QList<AnilistMedia::ExternalLinks> AnilistUtils::externalLinksFromJsonArray(const QJsonArray &json_array) {
+    QList<AnilistMedia::ExternalLinks> external_links;
+
+    if (json_array.isEmpty()) {
+        return external_links;
+    }
+
+    for (const auto &link : json_array) {
+        if (!link.isObject()) {
+            continue;
+        }
+
+        const QJsonObject json_obj = link.toObject();
+
+        AnilistMedia::ExternalLinks external_link;
+        external_link.icon = json_obj.value(AnilistKeys::ExternalLinks::Icon).toString();
+        external_link.is_disabled = json_obj.value(AnilistKeys::ExternalLinks::IsDisabled).toBool();
+        external_link.language = json_obj.value(AnilistKeys::ExternalLinks::Language).toString();
+        external_link.site = json_obj.value(AnilistKeys::ExternalLinks::Site).toString();
+        external_link.type = EnumsUtils::enumFromString(
+            json_obj.value(AnilistKeys::ExternalLinks::Type).toString(),
+            AnilistMedia::ExternalLinkType::INVALID
+        );
+        external_link.url = json_obj.value(AnilistKeys::ExternalLinks::Url).toString();
+
+        external_links.append(external_link);
+    }
+
+    return external_links;
+}
+
+QList<AnilistMedia::ExternalLinks> AnilistUtils::externalLinksFromJsonString(const QString &json_string) {
+    QList<AnilistMedia::ExternalLinks> external_links;
+
+    const QJsonDocument json_doc = QJsonDocument::fromJson(json_string.toUtf8());
+    if (!json_doc.isArray()) {
+        return external_links;
+    }
+
+    return AnilistUtils::externalLinksFromJsonArray(json_doc.array());
+}
+
+QString AnilistUtils::jsonStringFromExternalLinks(const QList<AnilistMedia::ExternalLinks> &external_links) {
+    if (external_links.isEmpty()) {
+        return QString();
+    }
+
+    QJsonArray json_array;
+
+    for (const auto &link : external_links) {
+        QJsonObject json_obj;
+        json_obj[AnilistKeys::ExternalLinks::Icon] =  link.icon;
+        json_obj[AnilistKeys::ExternalLinks::IsDisabled] = link.is_disabled;
+        json_obj[AnilistKeys::ExternalLinks::Language] = link.language;
+        json_obj[AnilistKeys::ExternalLinks::Site] = link.site;
+        json_obj[AnilistKeys::ExternalLinks::Type] = EnumsUtils::stringFromEnum(link.type, QStringLiteral("INVALID"));
+        json_obj[AnilistKeys::ExternalLinks::Url] = link.url;
+
+        json_array.append(json_obj);
+    }
+
+    return QString::fromUtf8(
+        QJsonDocument(json_array).toJson(QJsonDocument::Compact)
+    );
 }
 
 QList<AnilistMedia::Producer> AnilistUtils::producersFromJsonArray(const QJsonArray &edges_array) {
