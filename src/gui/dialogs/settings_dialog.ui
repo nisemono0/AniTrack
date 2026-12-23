@@ -130,6 +130,9 @@
      </item>
      <item>
       <widget class="QCheckBox" name="checkBoxDisplayPopupTimeLeft">
+       <property name="focusPolicy">
+        <enum>Qt::FocusPolicy::ClickFocus</enum>
+       </property>
        <property name="text">
         <string>Display popup time left</string>
        </property>
@@ -215,6 +218,9 @@
    </item>
    <item>
     <widget class="QCheckBox" name="checkBoxAutomaticPopupAccept">
+     <property name="focusPolicy">
+      <enum>Qt::FocusPolicy::ClickFocus</enum>
+     </property>
      <property name="text">
       <string>Automatically accept the recognition popup</string>
      </property>
@@ -300,6 +306,9 @@
      </item>
      <item row="3" column="0">
       <widget class="QCheckBox" name="checkBoxRecognitionSuccessNotification">
+       <property name="focusPolicy">
+        <enum>Qt::FocusPolicy::ClickFocus</enum>
+       </property>
        <property name="text">
         <string>Show a notification</string>
        </property>
@@ -310,6 +319,9 @@
      </item>
      <item row="3" column="1">
       <widget class="QCheckBox" name="checkBoxRecognitionFailNotification">
+       <property name="focusPolicy">
+        <enum>Qt::FocusPolicy::ClickFocus</enum>
+       </property>
        <property name="text">
         <string>Show a notification</string>
        </property>
