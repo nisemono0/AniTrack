@@ -10,10 +10,6 @@ AboutDialog::AboutDialog(QWidget *parent) :
 
     this->ui_->setupUi(this);
 
-    for (auto &button : this->ui_->buttonBox->buttons()) {
-        button->setFocusPolicy(Qt::NoFocus);
-    }
-
     this->setupDialog();
 
     connect(this->ui_->pushButtonCopyToClipboard, &QPushButton::clicked, this, [this] {

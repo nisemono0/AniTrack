@@ -22,10 +22,6 @@ NowPlayingPopupDialog::NowPlayingPopupDialog(
     this->setCoverUrl(cover_url);
     this->setPopupType(popup_type);
 
-    for (auto &button : this->ui_->buttonBox->buttons()) {
-        button->setFocusPolicy(Qt::NoFocus);
-    }
-
     this->setAttribute(Qt::WA_DeleteOnClose);
 
     connect(this, &QDialog::rejected, this, &NowPlayingPopupDialog::popupRejected);

@@ -6,10 +6,6 @@ LoginTokenDialog::LoginTokenDialog(QWidget *parent) :
     ui_(new Ui::LoginTokenDialog) {
     this->ui_->setupUi(this);
 
-    for (auto &button : this->ui_->buttonBox->buttons()) {
-        button->setFocusPolicy(Qt::NoFocus);
-    }
-
     connect(this, &QDialog::accepted, this, [this] {
         const QString auth_token = this->ui_->lineEditAccessToken->text();
         emit authTokenAccepted(auth_token);

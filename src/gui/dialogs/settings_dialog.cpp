@@ -13,10 +13,6 @@ SettingsDialog::SettingsDialog(QWidget *parent) :
     this->setupDialog();
     this->updateDialog();
 
-    for (auto &button : this->ui_->buttonBox->buttons()) {
-        button->setFocusPolicy(Qt::NoFocus);
-    }
-
     connect(this, &QDialog::accepted, this, &SettingsDialog::onDialogAccepted);
 
     auto *restore_button = this->ui_->buttonBox->button(QDialogButtonBox::RestoreDefaults);
