@@ -184,14 +184,26 @@ void AnimeInfoEditDialog::enableAdd() {
 
 void AnimeInfoEditDialog::updateCoverImage() {
     auto *request = Cache::requestPixmap(this->media_.cover_url);
-    connect(request, &ImageRequest::finished, this->ui_->labelCoverImage, &QLabel::setPixmap);
+    connect(request, &ImageRequest::finished, this, [this] (const QPixmap &pixmap) {
+        this->ui_->labelCoverImage->setPixmap(
+            pixmap.scaled(
+                this->ui_->labelCoverImage->maximumSize(),
+                Qt::KeepAspectRatio,
+                Qt::SmoothTransformation
+            )
+        );
+    });
     connect(request, &ImageRequest::failed, this, [this] {
         Log::warning(
             CONTEXT_CLASS,
             QStringLiteral("Cache request failed, using default image")
         );
         this->ui_->labelCoverImage->setPixmap(
-            this->no_image_
+            this->no_image_.scaled(
+                this->ui_->labelCoverImage->maximumSize(),
+                Qt::KeepAspectRatio,
+                Qt::SmoothTransformation
+            )
         );
     });
 }
