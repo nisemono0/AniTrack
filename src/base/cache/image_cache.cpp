@@ -104,6 +104,19 @@ qsizetype ImageCache::cacheCount() const {
 }
 
 ImageRequest* ImageCache::requestPixmap(const QString &url) {
+    if (url.isEmpty() || url.isNull()) {
+        Log::warning(
+            CONTEXT_CLASS,
+            QStringLiteral("No image request url given")
+        );
+
+        ImageRequest *image_request = new ImageRequest(this);
+        QTimer::singleShot(0, this, [image_request] {
+            image_request->sendFail();
+        });
+        return image_request;
+    }
+
     const QString key = this->urlToKey(url);
 
     // Try to get the cached pixmap from memory first
