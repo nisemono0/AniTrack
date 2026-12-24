@@ -305,7 +305,7 @@
   <action name="actionGotoProfile">
    <property name="icon">
     <iconset resource="../res/resources.qrc">
-     <normaloff>:/icons/link</normaloff>:/icons/link</iconset>
+     <normaloff>:/icons/external-link</normaloff>:/icons/external-link</iconset>
    </property>
    <property name="text">
     <string>Go to profile</string>
@@ -317,7 +317,7 @@
   <action name="actionGotoStats">
    <property name="icon">
     <iconset resource="../res/resources.qrc">
-     <normaloff>:/icons/link</normaloff>:/icons/link</iconset>
+     <normaloff>:/icons/external-link</normaloff>:/icons/external-link</iconset>
    </property>
    <property name="text">
     <string>Go to stats</string>
@@ -329,7 +329,7 @@
   <action name="actionGotoList">
    <property name="icon">
     <iconset resource="../res/resources.qrc">
-     <normaloff>:/icons/link</normaloff>:/icons/link</iconset>
+     <normaloff>:/icons/external-link</normaloff>:/icons/external-link</iconset>
    </property>
    <property name="text">
     <string>Go to list</string>
@@ -356,7 +356,7 @@
   <action name="actionGotoAnilist">
    <property name="icon">
     <iconset resource="../res/resources.qrc">
-     <normaloff>:/icons/link</normaloff>:/icons/link</iconset>
+     <normaloff>:/icons/external-link</normaloff>:/icons/external-link</iconset>
    </property>
    <property name="text">
     <string>Anilist</string>
@@ -368,7 +368,7 @@
   <action name="actionGotoAnichart">
    <property name="icon">
     <iconset resource="../res/resources.qrc">
-     <normaloff>:/icons/link</normaloff>:/icons/link</iconset>
+     <normaloff>:/icons/external-link</normaloff>:/icons/external-link</iconset>
    </property>
    <property name="text">
     <string>AniChart</string>
@@ -380,7 +380,7 @@
   <action name="actionGotoLivechart">
    <property name="icon">
     <iconset resource="../res/resources.qrc">
-     <normaloff>:/icons/link</normaloff>:/icons/link</iconset>
+     <normaloff>:/icons/external-link</normaloff>:/icons/external-link</iconset>
    </property>
    <property name="text">
     <string>LiveChart</string>
@@ -470,7 +470,7 @@
   <action name="actionGotoSyoboi">
    <property name="icon">
     <iconset resource="../res/resources.qrc">
-     <normaloff>:/icons/link</normaloff>:/icons/link</iconset>
+     <normaloff>:/icons/external-link</normaloff>:/icons/external-link</iconset>
    </property>
    <property name="text">
     <string>Syoboi</string>
