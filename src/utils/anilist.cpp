@@ -79,7 +79,10 @@ QList<AnilistMedia::ExternalLinks> AnilistUtils::externalLinksFromJsonArray(cons
         AnilistMedia::ExternalLinks external_link;
         external_link.icon = json_obj.value(AnilistKeys::ExternalLinks::Icon).toString();
         external_link.is_disabled = json_obj.value(AnilistKeys::ExternalLinks::IsDisabled).toBool();
-        external_link.language = json_obj.value(AnilistKeys::ExternalLinks::Language).toString();
+        external_link.language = EnumsUtils::enumFromString(
+            json_obj.value(AnilistKeys::ExternalLinks::Language).toString(),
+            AnilistMedia::ExternalLinkLanguage::Other
+        );
         external_link.site = json_obj.value(AnilistKeys::ExternalLinks::Site).toString();
         external_link.type = EnumsUtils::enumFromString(
             json_obj.value(AnilistKeys::ExternalLinks::Type).toString(),
@@ -115,7 +118,7 @@ QString AnilistUtils::jsonStringFromExternalLinks(const QList<AnilistMedia::Exte
         QJsonObject json_obj;
         json_obj[AnilistKeys::ExternalLinks::Icon] =  link.icon;
         json_obj[AnilistKeys::ExternalLinks::IsDisabled] = link.is_disabled;
-        json_obj[AnilistKeys::ExternalLinks::Language] = link.language;
+        json_obj[AnilistKeys::ExternalLinks::Language] = EnumsUtils::stringFromEnum(link.language, QStringLiteral("Other"));
         json_obj[AnilistKeys::ExternalLinks::Site] = link.site;
         json_obj[AnilistKeys::ExternalLinks::Type] = EnumsUtils::stringFromEnum(link.type, QStringLiteral("INVALID"));
         json_obj[AnilistKeys::ExternalLinks::Url] = link.url;
