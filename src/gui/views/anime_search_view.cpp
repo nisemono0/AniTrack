@@ -347,7 +347,7 @@ void AnimeSearchView::addCopyActions(QMenu &menu, const AnilistMedia &selected_m
 
 void AnimeSearchView::addLinkActions(QMenu &menu, const QList<AnilistMedia> &selected_media) {
     QAction *open_url_action = menu.addAction(
-        QIcon(AppResources::Icons::Link),
+        QIcon(AppResources::Icons::ExternalLink),
         QStringLiteral("Goto AniList page")
     );
 
