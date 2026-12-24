@@ -38,10 +38,18 @@ public:
     };
     Q_ENUM(ExternalLinkType);
 
+    // The enums names MUST be exactly as the ones the anilist api returns
+    enum class ExternalLinkLanguage {
+        Other = 0,
+        Japanese,
+        English
+    };
+    Q_ENUM(ExternalLinkLanguage);
+
     struct ExternalLinks final {
         QString icon;
         bool is_disabled = false;
-        QString language;
+        ExternalLinkLanguage language;
         QString site;
         ExternalLinkType type;
         QString url;
