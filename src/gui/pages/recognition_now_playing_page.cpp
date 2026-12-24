@@ -180,22 +180,29 @@ void RecognitionNowPlayingPage::updateExternalLinks() {
 
         QLabel *site_name = new QLabel();
         site_name->setDisabled(external_link.is_disabled);
+        site_name->setOpenExternalLinks(!external_link.is_disabled);
         site_name->setWordWrap(true);
 
         switch (external_link.language) {
             case AnilistMedia::ExternalLinkLanguage::Other: {
-                site_name->setText(external_link.site);
+                site_name->setText(
+                    LinksUtils::createTextLink(external_link.url, external_link.site)
+                );
                 break;
             }
             case AnilistMedia::ExternalLinkLanguage::Japanese: {
                 site_name->setText(
-                    QStringLiteral("%1 (JP)").arg(external_link.site)
+                    QStringLiteral("%1 <small>(JP)</small>").arg(
+                        LinksUtils::createTextLink(external_link.url, external_link.site)
+                    )
                 );
                 break;
             }
             case AnilistMedia::ExternalLinkLanguage::English: {
                 site_name->setText(
-                    QStringLiteral("%1 (EN)").arg(external_link.site)
+                    QStringLiteral("%1 <small>(EN)</small>").arg(
+                        LinksUtils::createTextLink(external_link.url, external_link.site)
+                    )
                 );
                 break;
             }
