@@ -116,6 +116,115 @@ void RecognitionNowPlayingPage::setupPage() {
     });
 }
 
+void RecognitionNowPlayingPage::clearLayout(QLayout *layout) {
+    if (!layout) {
+        return;
+    }
+
+    QLayoutItem *item;
+    while ((item = layout->takeAt(0)) != nullptr) {
+        if (QLayout *item_layout = item->layout()) {
+            this->clearLayout(item_layout);
+        } else if (QWidget *item_widget = item->widget()) {
+            delete item_widget;
+        }
+
+        delete item;
+    }
+}
+
+void RecognitionNowPlayingPage::updateExternalLinks() {
+    this->clearLayout(this->ui_->verticalLayoutExternalLinksInfo);
+    this->clearLayout(this->ui_->verticalLayoutExternalLinksSocial);
+    this->clearLayout(this->ui_->verticalLayoutExternalLinksStreaming);
+
+    for (const auto &external_link : std::as_const(this->anime_.media.external_links)) {
+        if (external_link.type == AnilistMedia::ExternalLinkType::INVALID) {
+            continue;
+        }
+
+        auto *h_layout = new QHBoxLayout();
+
+        QLabel *site_icon = new QLabel();
+        site_icon->setFixedSize(
+            RecognitionNowPlayingPage::ExternalLinkIconSize,
+            RecognitionNowPlayingPage::ExternalLinkIconSize
+        );
+
+        if (external_link.icon.isEmpty() || external_link.icon.isNull()) {
+            Log::info(
+                CONTEXT_CLASS,
+                QStringLiteral("External link has no icon for %1").arg(external_link.url)
+            );
+        }
+
+        auto *request = Cache::requestPixmap(external_link.icon);
+        connect(request, &ImageRequest::finished, this, [this, site_icon] (const QPixmap &pixmap) {
+            site_icon->setPixmap(
+                pixmap.scaled(
+                    site_icon->size(),
+                    Qt::KeepAspectRatio,
+                    Qt::SmoothTransformation
+                )
+            );
+        });
+        connect(request, &ImageRequest::failed, this, [this, site_icon] {
+            site_icon->setPixmap(
+                this->no_external_link_icon_.scaled(
+                    site_icon->size(),
+                    Qt::KeepAspectRatio,
+                    Qt::SmoothTransformation
+                )
+            );
+        });
+
+        QLabel *site_name = new QLabel();
+        site_name->setDisabled(external_link.is_disabled);
+        site_name->setWordWrap(true);
+
+        switch (external_link.language) {
+            case AnilistMedia::ExternalLinkLanguage::Other: {
+                site_name->setText(external_link.site);
+                break;
+            }
+            case AnilistMedia::ExternalLinkLanguage::Japanese: {
+                site_name->setText(
+                    QStringLiteral("%1 (JP)").arg(external_link.site)
+                );
+                break;
+            }
+            case AnilistMedia::ExternalLinkLanguage::English: {
+                site_name->setText(
+                    QStringLiteral("%1 (EN)").arg(external_link.site)
+                );
+                break;
+            }
+            default:
+                break;
+        }
+
+        h_layout->addWidget(site_icon);
+        h_layout->addWidget(site_name);
+
+        switch (external_link.type) {
+            case AnilistMedia::ExternalLinkType::INFO: {
+                this->ui_->verticalLayoutExternalLinksInfo->addLayout(h_layout);
+                break;
+            }
+            case AnilistMedia::ExternalLinkType::STREAMING: {
+                this->ui_->verticalLayoutExternalLinksStreaming->addLayout(h_layout);
+                break;
+            }
+            case AnilistMedia::ExternalLinkType::SOCIAL: {
+                this->ui_->verticalLayoutExternalLinksSocial->addLayout(h_layout);
+                break;
+            }
+            default:
+                break;
+        }
+    }
+}
+
 void RecognitionNowPlayingPage::updateCoverImage() {
     auto *request = Cache::requestPixmap(this->anime_.media.cover_url);
     connect(request, &ImageRequest::finished, this, [this] (const QPixmap &pixmap) {
@@ -191,6 +300,9 @@ void RecognitionNowPlayingPage::updateNowPlayingInfo() {
         QStringLiteral("Episode %1 by %2").arg(this->playing_episode_)
                                           .arg(this->release_group_)
     );
+
+    // External links
+    this->updateExternalLinks();
 
     // Top title
     this->ui_->labelTitleHeader->setText(

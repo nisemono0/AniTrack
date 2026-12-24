@@ -49,7 +49,9 @@ signals:
 private:
     Ui::RecognitionNowPlayingWidget *ui_;
 
+    static constexpr int ExternalLinkIconSize = 16;
     const QPixmap no_image_ = QPixmap(AppResources::Images::NoImage);
+    const QPixmap no_external_link_icon_ = QPixmap(AppResources::Icons::Link);
 
     AnilistAccount::TitleLanguage title_language_;
 
@@ -73,6 +75,9 @@ private:
 
     void initPage();
     void setupPage();
+
+    void clearLayout(QLayout *layout);
+    void updateExternalLinks();
 
     void updateCoverImage();
     void updateNowPlayingInfo();
