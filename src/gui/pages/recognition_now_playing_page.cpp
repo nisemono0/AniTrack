@@ -240,8 +240,8 @@ void RecognitionNowPlayingPage::updateCoverImage() {
             Notif::normal(
                 QStringLiteral("Now playing"),
                 QStringLiteral(
-                    "<big><b><u>%1</u></b></big>\n"
-                    "Episode %2 by <i>%3</i>"
+                    "<big><b>%1</b></big>\n"
+                    "<small>Episode %2 by <i>%3</i></small>"
                 ).arg(this->playing_title_)
                  .arg(this->playing_episode_)
                  .arg(this->release_group_),
@@ -267,8 +267,8 @@ void RecognitionNowPlayingPage::updateCoverImage() {
             Notif::normal(
                 QStringLiteral("Now playing"),
                 QStringLiteral(
-                    "<big><b><u>%1</u></b></big>\n"
-                    "Episode %2 by <i>%3</i>"
+                    "<big><b>%1</b></big>\n"
+                    "<small>Episode %2 by <i>%3</i></small>"
                 ).arg(this->playing_title_)
                  .arg(this->playing_episode_)
                  .arg(this->release_group_),
