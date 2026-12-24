@@ -6,6 +6,7 @@
     <file alias="anime-relations">../../deps/anime-relations/anime-relations.txt</file>
   </qresource>
   <qresource prefix="icons">
+    <file alias="link">icons/link.svg</file>
     <file alias="external-link">icons/external-link.svg</file>
     <file alias="clock-question">icons/clock-question.svg</file>
     <file alias="circle-asterisk">icons/circle-asterisk.svg</file>

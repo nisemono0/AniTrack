@@ -9,6 +9,8 @@
 
 #include <QDialog>
 #include <QWidget>
+#include <QPixmap>
+#include <QLayout>
 
 
 namespace Ui {
@@ -46,7 +48,9 @@ private:
 
     Ui::AnimeInfoEditDialog *ui_;
 
+    static constexpr int ExternalLinkIconSize = 16;
     const QPixmap no_image_ = QPixmap(AppResources::Images::NoImage);
+    const QPixmap no_external_link_icon_ = QPixmap(AppResources::Icons::Link);
 
     AnilistAccount::ScoreFormat score_format_;
     AnilistAccount::TitleLanguage title_language_;
@@ -63,6 +67,9 @@ private:
 
     void enableInfoEdit();
     void enableAdd();
+
+    void clearLayout(QLayout *layout);
+    void updateExternalLinks();
 
     void updateCoverImage();
     void updateInfoTab();
