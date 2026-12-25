@@ -204,6 +204,14 @@ QPalette App::darkPalette() const {
     fusion_palette.setBrush(QPalette::Shadow, shadow);
     fusion_palette.setBrush(QPalette::HighlightedText, hightlighted_text);
 
+    fusion_palette.setBrush(QPalette::Active, QPalette::ToolTipBase, background);
+    fusion_palette.setBrush(QPalette::Inactive, QPalette::ToolTipBase, background);
+    fusion_palette.setBrush(QPalette::Disabled, QPalette::ToolTipBase, background);
+
+    fusion_palette.setBrush(QPalette::Active, QPalette::ToolTipText, text);
+    fusion_palette.setBrush(QPalette::Inactive, QPalette::ToolTipText, text);
+    fusion_palette.setBrush(QPalette::Disabled, QPalette::ToolTipText, text);
+
     fusion_palette.setBrush(QPalette::Disabled, QPalette::Text, disabled_text);
     fusion_palette.setBrush(QPalette::Disabled, QPalette::WindowText, disabled_text);
     fusion_palette.setBrush(QPalette::Disabled, QPalette::ButtonText, disabled_text);
