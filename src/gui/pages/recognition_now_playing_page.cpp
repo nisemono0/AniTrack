@@ -393,13 +393,16 @@ void RecognitionNowPlayingPage::openPopupDialog(const QString &header_text,
 void RecognitionNowPlayingPage::onPopupTimerTimeout() {
     this->display_timer_->stop();
 
-    const bool is_last_episode = this->anime_.media.episodes > 0 && this->playing_episode_ >= this->anime_.media.episodes;
 
+    const bool is_last_episode = this->anime_.media.episodes > 0 &&
+                                 this->playing_episode_ >= this->anime_.media.episodes;
+    const bool is_same_progress = this->anime_.media.episodes > 0 &&
+                                  this->playing_episode_ == this->anime_.entry.state().progress;
     // update anime
     // ask to set it as completed if current episode >= total episodes
     // and anime has a known number of episodes media.episodes > 0
     // don't show the popup if current episode == entry progress
-    if (is_last_episode) {
+    if (is_last_episode && !is_same_progress) {
         if (this->is_popup_auto_accept_enabled_) {
             this->onPopupAccepted(NowPlayingPopupDialog::PopupType::Complete);
         } else {
