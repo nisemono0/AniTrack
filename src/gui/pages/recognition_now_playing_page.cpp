@@ -419,7 +419,7 @@ void RecognitionNowPlayingPage::onPopupTimerTimeout() {
         } else {
             this->openPopupDialog(
                 this->playing_title_,
-                QStringLiteral("Set as watching and progress to: %1").arg(this->playing_episode_),
+                QStringLiteral("Set as watching and update progress: %1").arg(this->playing_episode_),
                 NowPlayingPopupDialog::PopupType::Update
             );
         }
@@ -431,7 +431,7 @@ void RecognitionNowPlayingPage::onPopupAccepted(NowPlayingPopupDialog::PopupType
         case NowPlayingPopupDialog::PopupType::Update: {
             emit requestSetNowPlayingAnimeProgress(this->anime_, this->playing_episode_);
             emit requestShowStatusBarMessage(
-                QStringLiteral("Update playing anime to watching and set progress: %1").arg(this->playing_episode_),
+                QStringLiteral("Set playing anime as watching and update progress: %1").arg(this->playing_episode_),
                 3000
             );
             break;
