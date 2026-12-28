@@ -221,6 +221,35 @@ std::optional<std::chrono::seconds> processRateLimit(QNetworkReply *network_repl
     // fallback to the default 1 minute timeout mentioned in anilist api docs
     return std::chrono::seconds(60);
 }
+
+struct RateLimitInfo {
+    int limit = 0;
+    int remaining = 0;
+};
+// Return a RateLimitInfo struct with api request limit and remaining api calls
+std::optional<RateLimitInfo> processRateLimitInfo(QNetworkReply *network_reply) {
+    const auto reply_headers = network_reply->headers();
+
+    bool ok_limit = false;
+    bool ok_remaining = false;
+
+    const int limit = reply_headers.value(
+        AnilistConfig::HttpHeader::XRateLimitLimit
+    ).toInt(&ok_limit);
+
+    const int remaining = reply_headers.value(
+        AnilistConfig::HttpHeader::XRateLimitRemaining
+    ).toInt(&ok_remaining);
+
+    if (!ok_limit || !ok_remaining) {
+        return std::nullopt;
+    }
+
+    return RateLimitInfo{
+        .limit = limit,
+        .remaining = remaining
+    };
+}
 } // namespace
 
 
@@ -279,6 +308,15 @@ void AnilistApi::fetchUser() {
 
             network_reply->deleteLater();
             return;
+        }
+
+        const auto rate_limit_info = processRateLimitInfo(network_reply);
+        if (rate_limit_info) {
+            Log::info(
+                CONTEXT_CLASS,
+                QStringLiteral("Anilist api requests remaining: %1/%2").arg(rate_limit_info->remaining)
+                                                                       .arg(rate_limit_info->limit)
+            );
         }
 
         const auto response = readJsonResponse(network_reply);
@@ -360,6 +398,15 @@ void AnilistApi::fetchList() {
 
             network_reply->deleteLater();
             return;
+        }
+
+        const auto rate_limit_info = processRateLimitInfo(network_reply);
+        if (rate_limit_info) {
+            Log::info(
+                CONTEXT_CLASS,
+                QStringLiteral("Anilist api requests remaining: %1/%2").arg(rate_limit_info->remaining)
+                                                                       .arg(rate_limit_info->limit)
+            );
         }
 
         const auto response = readJsonResponse(network_reply);
@@ -464,6 +511,15 @@ void AnilistApi::addAnime(const AnilistAnime &anime) {
             return;
         }
 
+        const auto rate_limit_info = processRateLimitInfo(network_reply);
+        if (rate_limit_info) {
+            Log::info(
+                CONTEXT_CLASS,
+                QStringLiteral("Anilist api requests remaining: %1/%2").arg(rate_limit_info->remaining)
+                                                                       .arg(rate_limit_info->limit)
+            );
+        }
+
         const auto response = readJsonResponse(network_reply);
         network_reply->deleteLater();
 
@@ -557,6 +613,15 @@ void AnilistApi::updateAnime(const AnilistAnime &anime) {
             return;
         }
 
+        const auto rate_limit_info = processRateLimitInfo(network_reply);
+        if (rate_limit_info) {
+            Log::info(
+                CONTEXT_CLASS,
+                QStringLiteral("Anilist api requests remaining: %1/%2").arg(rate_limit_info->remaining)
+                                                                       .arg(rate_limit_info->limit)
+            );
+        }
+
         const auto response = readJsonResponse(network_reply);
         network_reply->deleteLater();
 
@@ -640,6 +705,15 @@ void AnilistApi::deleteAnime(const AnilistAnime &anime) {
 
             network_reply->deleteLater();
             return;
+        }
+
+        const auto rate_limit_info = processRateLimitInfo(network_reply);
+        if (rate_limit_info) {
+            Log::info(
+                CONTEXT_CLASS,
+                QStringLiteral("Anilist api requests remaining: %1/%2").arg(rate_limit_info->remaining)
+                                                                       .arg(rate_limit_info->limit)
+            );
         }
 
         const auto response = readJsonResponse(network_reply);
@@ -731,6 +805,15 @@ void AnilistApi::searchAnime(const QString &title) {
 
             network_reply->deleteLater();
             return;
+        }
+
+        const auto rate_limit_info = processRateLimitInfo(network_reply);
+        if (rate_limit_info) {
+            Log::info(
+                CONTEXT_CLASS,
+                QStringLiteral("Anilist api requests remaining: %1/%2").arg(rate_limit_info->remaining)
+                                                                       .arg(rate_limit_info->limit)
+            );
         }
 
         const auto response = readJsonResponse(network_reply);

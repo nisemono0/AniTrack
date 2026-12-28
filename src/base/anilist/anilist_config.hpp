@@ -13,8 +13,10 @@ inline constexpr int TooManyRequests = 429;
 }
 
 namespace HttpHeader {
-inline const QString XRateLimitReset = QStringLiteral("X-RateLimit-Reset");
-}
+inline const QString XRateLimitReset     = QStringLiteral("X-RateLimit-Reset");
+inline const QString XRateLimitLimit     = QStringLiteral("X-RateLimit-Limit");
+inline const QString XRateLimitRemaining = QStringLiteral("X-RateLimit-Remaining");
+} // namespace HttpHeader
 
 } // namespace AnilistConfig
 
