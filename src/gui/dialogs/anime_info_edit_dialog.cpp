@@ -57,8 +57,10 @@ void AnimeInfoEditDialog::onUserUpdated(const AnilistAccount::User &user) {
     this->score_format_ = user.score_format;
     this->title_language_ = user.title_language;
 
-    this->updateInfoTab();
-    this->updateEditTab();
+    if (this->isVisible()) {
+        this->updateInfoTab();
+        this->updateEditTab();
+    }
 }
 
 void AnimeInfoEditDialog::handleAnimeLoadAddUpdateFinished(const QList<AnilistAnime> &anime_list) {

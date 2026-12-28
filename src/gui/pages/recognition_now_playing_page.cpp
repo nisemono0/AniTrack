@@ -25,7 +25,10 @@ RecognitionNowPlayingPage::~RecognitionNowPlayingPage() {
 
 void RecognitionNowPlayingPage::updateUserPreferences(const AnilistAccount::User &user) {
     this->title_language_ = user.title_language;
-    this->updateNowPlayingInfo();
+
+    if (this->anime_recognized_) {
+        this->updateNowPlayingInfo();
+    }
 }
 
 void RecognitionNowPlayingPage::handleAnimeLoadAddUpdateFinished(const QList<AnilistAnime> &anime_list) {
