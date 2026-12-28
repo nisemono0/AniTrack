@@ -6,6 +6,7 @@
 #include "base/network/network.hpp"
 
 #include <QObject>
+#include <QTimer>
 
 
 class AnilistApi final : public QObject {
@@ -51,6 +52,10 @@ signals:
 private:
     Network *network_;
     AnilistAccount *anilist_account_;
+
+    QTimer *rate_limit_timer_;
+
+    bool isRateLimited() const;
 };
 
 

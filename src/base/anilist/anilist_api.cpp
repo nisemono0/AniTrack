@@ -7,13 +7,17 @@
 #include "utils/log.hpp"
 #include "utils/enums.hpp"
 #include "utils/anilist.hpp"
+#include "utils/date.hpp"
 
 #include <expected>
+#include <optional>
+#include <chrono>
 
 #include <QByteArray>
 #include <QRestReply>
 #include <QJsonObject>
 #include <QJsonArray>
+#include <QHttpHeaders>
 
 
 namespace {
@@ -171,6 +175,52 @@ std::expected<QJsonObject, QString> extractDataObject(const QJsonObject &json_ob
     return data_value.toObject();
 }
 
+// Checks if the network_reply is rate limited and returns the remaining
+// rate limit time in std::chrono::seconds duration
+std::optional<std::chrono::seconds> processRateLimit(QNetworkReply *network_reply) {
+    const auto status_code = network_reply->attribute(
+        QNetworkRequest::HttpStatusCodeAttribute
+    ).toInt();
+
+    // check if TooManyRequests status code first
+    if (status_code != AnilistConfig::HttpStatusCode::TooManyRequests) {
+        return std::nullopt;
+    }
+
+    const auto reply_headers = network_reply->headers();
+
+    // try to get the RetryAfter header for remaining time in seconds
+    const auto retry_after_header = reply_headers.value(
+        QHttpHeaders::WellKnownHeader::RetryAfter
+    );
+
+    bool ok = false;
+    const int retry_seconds = retry_after_header.toInt(&ok);
+
+    if (ok && retry_seconds > 0) {
+        return std::chrono::seconds(retry_seconds);
+    }
+
+    // fallback to X-RateLimit-Reset header and calculate remaining time
+    const auto rate_limit_reset_header = reply_headers.value(
+        AnilistConfig::HttpHeader::XRateLimitReset
+    );
+
+    const qint64 reset_timestamp = rate_limit_reset_header.toLongLong(&ok);
+
+    if (ok) {
+        const qint64 current_timestamp = DateUtils::currentEpochTime();
+        const qint64 remaining_seconds = reset_timestamp - current_timestamp;
+
+        return std::chrono::seconds(
+            qMax(0 ,remaining_seconds)
+        );
+    }
+
+    // if status code was TooManyRequests but couldn't get a remaining time
+    // fallback to the default 1 minute timeout mentioned in anilist api docs
+    return std::chrono::seconds(60);
+}
 } // namespace
 
 
@@ -180,16 +230,30 @@ AnilistApi::AnilistApi(
     QObject *parent
 ) : QObject(parent),
     anilist_account_(anilist_account),
-    network_(network) {}
+    network_(network) {
+
+    this->rate_limit_timer_ = new QTimer(this);
+    this->rate_limit_timer_->setSingleShot(true);
+}
 
 void AnilistApi::fetchUser() {
+    if (this->isRateLimited()) {
+        const QString message = QStringLiteral("AniList rate limited. Try after: %1s").arg(
+            std::chrono::ceil<std::chrono::seconds>(
+                this->rate_limit_timer_->remainingTimeAsDuration()
+            ).count()
+        );
+        Log::warning(CONTEXT_CLASS, message);
+        emit userFetchFailed(message);
+        return;
+    }
+
     Log::info(
         CONTEXT_CLASS,
         QStringLiteral("Fetching anilist user...")
     );
 
     const auto query = createQuery(QueryType::Viewer);
-
     if (!query) {
         emit userFetchFailed(query.error());
         return;
@@ -200,8 +264,23 @@ void AnilistApi::fetchUser() {
         query.value(),
         this->anilist_account_->authToken()
     );
-
     connect(network_reply, &QNetworkReply::finished, this, [this, network_reply] {
+        const auto rate_limit = processRateLimit(network_reply);
+        if (rate_limit) {
+            this->rate_limit_timer_->start(
+                rate_limit.value()
+            );
+
+            const QString message = QStringLiteral("Anilist rate limited for %1s").arg(
+                rate_limit.value().count()
+            );
+            Log::warning(CONTEXT_CLASS, message);
+            emit userFetchFailed(message);
+
+            network_reply->deleteLater();
+            return;
+        }
+
         const auto response = readJsonResponse(network_reply);
         network_reply->deleteLater();
 
@@ -231,6 +310,17 @@ void AnilistApi::fetchUser() {
 }
 
 void AnilistApi::fetchList() {
+    if (this->isRateLimited()) {
+        const QString message = QStringLiteral("AniList rate limited. Try after: %1s").arg(
+            std::chrono::ceil<std::chrono::seconds>(
+                this->rate_limit_timer_->remainingTimeAsDuration()
+            ).count()
+        );
+        Log::warning(CONTEXT_CLASS, message);
+        emit fetchListFailed(message);
+        return;
+    }
+
     Log::info(
         CONTEXT_CLASS,
         QStringLiteral("Fetching anilist anime list...")
@@ -256,6 +346,22 @@ void AnilistApi::fetchList() {
     );
 
     connect(network_reply, &QNetworkReply::finished, this, [this, network_reply] {
+        const auto rate_limit = processRateLimit(network_reply);
+        if (rate_limit) {
+            this->rate_limit_timer_->start(
+                rate_limit.value()
+            );
+
+            const QString message = QStringLiteral("Anilist rate limited for %1s").arg(
+                rate_limit.value().count()
+            );
+            Log::warning(CONTEXT_CLASS, message);
+            emit fetchListFailed(message);
+
+            network_reply->deleteLater();
+            return;
+        }
+
         const auto response = readJsonResponse(network_reply);
         network_reply->deleteLater();
 
@@ -299,6 +405,17 @@ void AnilistApi::fetchList() {
 }
 
 void AnilistApi::addAnime(const AnilistAnime &anime) {
+    if (this->isRateLimited()) {
+        const QString message = QStringLiteral("AniList rate limited. Try after: %1s").arg(
+            std::chrono::ceil<std::chrono::seconds>(
+                this->rate_limit_timer_->remainingTimeAsDuration()
+            ).count()
+        );
+        Log::warning(CONTEXT_CLASS, message);
+        emit addAnimeFailed(message);
+        return;
+    }
+
     Log::info(
         CONTEXT_CLASS,
         QStringLiteral("Adding anime to list...")
@@ -331,6 +448,22 @@ void AnilistApi::addAnime(const AnilistAnime &anime) {
     );
 
     connect(network_reply, &QNetworkReply::finished, this, [this, network_reply, anime] {
+        const auto rate_limit = processRateLimit(network_reply);
+        if (rate_limit) {
+            this->rate_limit_timer_->start(
+                rate_limit.value()
+            );
+
+            const QString message = QStringLiteral("Anilist rate limited for %1s").arg(
+                rate_limit.value().count()
+            );
+            Log::warning(CONTEXT_CLASS, message);
+            emit addAnimeFailed(message);
+
+            network_reply->deleteLater();
+            return;
+        }
+
         const auto response = readJsonResponse(network_reply);
         network_reply->deleteLater();
 
@@ -364,6 +497,17 @@ void AnilistApi::addAnime(const AnilistAnime &anime) {
 }
 
 void AnilistApi::updateAnime(const AnilistAnime &anime) {
+    if (this->isRateLimited()) {
+        const QString message = QStringLiteral("AniList rate limited. Try after: %1s").arg(
+            std::chrono::ceil<std::chrono::seconds>(
+                this->rate_limit_timer_->remainingTimeAsDuration()
+            ).count()
+        );
+        Log::warning(CONTEXT_CLASS, message);
+        emit updateAnimeFailed(message);
+        return;
+    }
+
     Log::info(
         CONTEXT_CLASS,
         QStringLiteral("Update anime on anilist...")
@@ -397,6 +541,22 @@ void AnilistApi::updateAnime(const AnilistAnime &anime) {
     );
 
     connect(network_reply, &QNetworkReply::finished, this, [this, network_reply, anime] {
+        const auto rate_limit = processRateLimit(network_reply);
+        if (rate_limit) {
+            this->rate_limit_timer_->start(
+                rate_limit.value()
+            );
+
+            const QString message = QStringLiteral("Anilist rate limited for %1s").arg(
+                rate_limit.value().count()
+            );
+            Log::warning(CONTEXT_CLASS, message);
+            emit updateAnimeFailed(message);
+
+            network_reply->deleteLater();
+            return;
+        }
+
         const auto response = readJsonResponse(network_reply);
         network_reply->deleteLater();
 
@@ -430,6 +590,17 @@ void AnilistApi::updateAnime(const AnilistAnime &anime) {
 }
 
 void AnilistApi::deleteAnime(const AnilistAnime &anime) {
+    if (this->isRateLimited()) {
+        const QString message = QStringLiteral("AniList rate limited. Try after: %1s").arg(
+            std::chrono::ceil<std::chrono::seconds>(
+                this->rate_limit_timer_->remainingTimeAsDuration()
+            ).count()
+        );
+        Log::warning(CONTEXT_CLASS, message);
+        emit deleteAnimeFailed(message);
+        return;
+    }
+
     Log::info(
         CONTEXT_CLASS,
         QStringLiteral("Removing anime from anilist...")
@@ -455,6 +626,22 @@ void AnilistApi::deleteAnime(const AnilistAnime &anime) {
     );
 
     connect(network_reply, &QNetworkReply::finished, this, [this, network_reply, anime] {
+        const auto rate_limit = processRateLimit(network_reply);
+        if (rate_limit) {
+            this->rate_limit_timer_->start(
+                rate_limit.value()
+            );
+
+            const QString message = QStringLiteral("Anilist rate limited for %1s").arg(
+                rate_limit.value().count()
+            );
+            Log::warning(CONTEXT_CLASS, message);
+            emit deleteAnimeFailed(message);
+
+            network_reply->deleteLater();
+            return;
+        }
+
         const auto response = readJsonResponse(network_reply);
         network_reply->deleteLater();
 
@@ -494,6 +681,17 @@ void AnilistApi::deleteAnime(const AnilistAnime &anime) {
 }
 
 void AnilistApi::searchAnime(const QString &title) {
+    if (this->isRateLimited()) {
+        const QString message = QStringLiteral("AniList rate limited. Try after: %1s").arg(
+            std::chrono::ceil<std::chrono::seconds>(
+                this->rate_limit_timer_->remainingTimeAsDuration()
+            ).count()
+        );
+        Log::warning(CONTEXT_CLASS, message);
+        emit searchAnimeFailed(message);
+        return;
+    }
+
     Log::info(
         CONTEXT_CLASS,
         QStringLiteral("Searching anime...")
@@ -519,6 +717,22 @@ void AnilistApi::searchAnime(const QString &title) {
     );
 
     connect(network_reply, &QNetworkReply::finished, this, [this, network_reply, title] {
+        const auto rate_limit = processRateLimit(network_reply);
+        if (rate_limit) {
+            this->rate_limit_timer_->start(
+                rate_limit.value()
+            );
+
+            const QString message = QStringLiteral("Anilist rate limited for %1s").arg(
+                rate_limit.value().count()
+            );
+            Log::warning(CONTEXT_CLASS, message);
+            emit searchAnimeFailed(message);
+
+            network_reply->deleteLater();
+            return;
+        }
+
         const auto response = readJsonResponse(network_reply);
         network_reply->deleteLater();
 
@@ -615,5 +829,9 @@ void AnilistApi::searchAnimeIds(const QList<int> &media_ids) {
 
         emit searchAnimeFinished(anime_search_results);
     });
+}
+
+bool AnilistApi::isRateLimited() const {
+    return this->rate_limit_timer_->isActive();
 }
 
