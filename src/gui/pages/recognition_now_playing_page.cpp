@@ -107,7 +107,7 @@ void RecognitionNowPlayingPage::setupPage() {
     connect(this->display_timer_, &QTimer::timeout, this, [this] {
         emit requestShowStatusBarMessage(
             QStringLiteral("Time until popup: %1s").arg(
-                std::chrono::duration_cast<std::chrono::seconds>(
+                std::chrono::ceil<std::chrono::seconds>(
                     this->popup_timer_->remainingTimeAsDuration()
                 ).count()
             ),
