@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
 
 project(AniTrack
-    VERSION 3.2.2
+    VERSION 3.2.3
     LANGUAGES CXX
 )
 
