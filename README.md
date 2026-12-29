@@ -1,6 +1,7 @@
 # AniTrack
 
-Personal program for tracking watched anime on Linux and syncing with [AniList](https://anilist.co/).
+Anime tracker for Linux that automatically detects anime playback and tracks your progress using [AniList](https://anilist.co/).<br>
+Progress is stored locally and only synced with [AniList](https://anilist.co/) when requested.
 
 Greatly inspired by [Taiga](https://github.com/erengy/taiga).
 
