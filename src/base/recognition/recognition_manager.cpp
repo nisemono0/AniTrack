@@ -1,11 +1,10 @@
 #include "base/recognition/recognition_manager.hpp"
+#include "base/recognition/title_normalizer.hpp"
 
 #include "base/settings/app_settings.hpp"
 
 #include "utils/log.hpp"
 #include "utils/settings.hpp"
-
-#include "base/recognition/title_normalizer.hpp"
 
 
 RecognitionManager::RecognitionManager(
@@ -52,15 +51,13 @@ void RecognitionManager::onAnimeAddFinished(const QList<AnilistAnime> &anime_lis
 
 void RecognitionManager::onRecognizedAnimeSelected(const AnilistAnime &selected_anime) {
     // cache the selected anime then handle its id as a single match
-    this->recognition_cache_->add(this->recognized_title_, selected_anime.media.id);
+    this->recognition_cache_->add(this->recognized_file_info_.title, selected_anime.media.id);
 
     this->handleSingleMatch(selected_anime.media.id);
 }
 
 void RecognitionManager::resetRecognition() {
-    this->recognized_title_.clear();
-    this->recognized_release_group_.clear();
-    this->recognized_episode_ = AnimeFileParser::InvalidEpisode;
+    this->recognized_file_info_ = {};
 }
 
 void RecognitionManager::initCache() {
@@ -93,7 +90,7 @@ void RecognitionManager::failRecognition(const QString &message) {
 }
 
 void RecognitionManager::handleSingleMatch(const int media_id) {
-    const auto redirection = this->anime_redirection_->redirect(media_id, this->recognized_episode_);
+    const auto redirection = this->anime_redirection_->redirect(media_id, this->recognized_file_info_.episode);
 
     // select the recognized anime using redirected media id
     const auto local_anime = this->database_->selectAnimeByMediaIds({redirection.media_id});
@@ -106,7 +103,7 @@ void RecognitionManager::handleSingleMatch(const int media_id) {
 
     // redirected anime not in db; show the search page
     if (local_anime->isEmpty()) {
-        emit requestShowSearchPage(this->recognized_title_, this->recognized_episode_);
+        emit requestShowSearchPage(this->recognized_file_info_.title, this->recognized_file_info_.episode);
         return;
     }
 
@@ -115,17 +112,17 @@ void RecognitionManager::handleSingleMatch(const int media_id) {
     const auto &anime = local_anime->constFirst();
 
     if (redirection.episode > anime.media.episodes && anime.media.episodes != 0) {
-        emit requestShowSearchPage(this->recognized_title_, this->recognized_episode_);
+        emit requestShowSearchPage(this->recognized_file_info_.title, this->recognized_file_info_.episode);
         return;
     }
 
     RecognizedAnime recognized;
     recognized.anime = anime;
-    recognized.release_group = this->recognized_release_group_;
+    recognized.release_group = this->recognized_file_info_.release_group;
     recognized.episode = redirection.episode;
 
     // recognized item in database, show it as now playing
-    emit requestShowNowPlayingPage(recognized, this->recognized_title_);
+    emit requestShowNowPlayingPage(recognized, this->recognized_file_info_.title);
 }
 
 void RecognitionManager::handlePartialMatches(const QList<int> &media_ids) {
@@ -146,16 +143,16 @@ void RecognitionManager::handlePartialMatches(const QList<int> &media_ids) {
 
     // no local anime with recognized ids; show the search page
     if (local_anime->isEmpty()) {
-        emit requestShowSearchPage(this->recognized_title_, this->recognized_episode_);
+        emit requestShowSearchPage(this->recognized_file_info_.title, this->recognized_file_info_.episode);
         return;
     }
 
     // show the select anime page on loaded local_anime
     emit requestShowSelectAnimePage(
         local_anime.value(),
-        this->recognized_title_,
-        this->recognized_episode_,
-        this->recognized_release_group_
+        this->recognized_file_info_.title,
+        this->recognized_file_info_.episode,
+        this->recognized_file_info_.release_group
     );
 }
 
@@ -175,26 +172,25 @@ void RecognitionManager::onMediaFileChanged(const QString &filename) {
     }
 
     const auto file_info = AnimeFileParser::parse(filename);
-    if (file_info.title.isEmpty() || file_info.episode == AnimeFileParser::InvalidEpisode) {
-        this->failRecognition(
-            QStringLiteral("Failed to retrieve filename title: %1").arg(filename)
-        );
+    if (!file_info) {
+        this->failRecognition(file_info.error());
         return;
     }
 
-    this->recognized_title_ = file_info.title;
-    this->recognized_episode_ = file_info.episode;
-    this->recognized_release_group_ = file_info.release_group;
+    this->recognized_file_info_ = file_info.value();
 
     const auto matches = this->recognition_cache_->findMatches(
-        file_info.title,
+        this->recognized_file_info_.title,
         this->min_score_,
         this->max_matches_
     );
 
     // no recognition matches, show search page
     if (matches.isEmpty()) {
-        emit requestShowSearchPage(file_info.title, file_info.episode);
+        emit requestShowSearchPage(
+            this->recognized_file_info_.title,
+            this->recognized_file_info_.episode
+        );
         return;
     }
 

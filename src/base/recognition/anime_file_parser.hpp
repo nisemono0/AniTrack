@@ -1,15 +1,18 @@
 #pragma once
 
+#include <expected>
+
 #include <QString>
 
 
 namespace AnimeFileParser {
-static constexpr int InvalidEpisode = -1;
+inline constexpr int DefaultEpisode = 1;
 struct AnimeFileInfo {
     QString title;
     QString release_group = QStringLiteral("Unknown");
-    int episode = InvalidEpisode;
+    int episode = DefaultEpisode;
 };
 
-AnimeFileInfo parse(const QString &filename);
+std::expected<AnimeFileInfo, QString> parse(const QString &filename);
 } // namespace AnimeFileParser
+

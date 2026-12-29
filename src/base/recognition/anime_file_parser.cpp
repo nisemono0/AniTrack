@@ -8,21 +8,27 @@
 #include <anitomy.hpp>
 
 
-AnimeFileParser::AnimeFileInfo AnimeFileParser::parse(const QString &filename) {
+std::expected<AnimeFileParser::AnimeFileInfo, QString> AnimeFileParser::parse(const QString &filename) {
+    if (filename.isEmpty()) {
+        return std::unexpected(QStringLiteral("No anime filename given"));
+    }
+
     const std::string utf8_filename = filename.normalized(QString::NormalizationForm_KC).toUtf8().toStdString();
     std::vector<anitomy::Element> elements = anitomy::parse(utf8_filename);
 
     AnimeFileParser::AnimeFileInfo parsed_anime_file;
 
-    // Get the parse anime title
+    // Get the parsed anime title
     const auto title_element = std::ranges::find_if(elements, [] (const anitomy::Element &element) {
         return element.kind == anitomy::ElementKind::Title;
     });
     if (title_element != elements.end()) {
         parsed_anime_file.title = QString::fromStdString(title_element->value);
+    } else {
+        return std::unexpected(QStringLiteral("Failed to retrieve filename title: %1").arg(filename));
     }
 
-    // Get the parse episode number
+    // Get the parsed episode number
     const auto episode_element = std::ranges::find_if(elements, [] (const anitomy::Element &element) {
         return element.kind == anitomy::ElementKind::Episode;
     });
@@ -33,6 +39,11 @@ AnimeFileParser::AnimeFileInfo AnimeFileParser::parse(const QString &filename) {
             parsed_anime_file.episode,
             10
         );
+
+        // If parsing fails or the parsed episode <= 0, use DefaultEpisode
+        if (result.ec != std::errc{} || parsed_anime_file.episode <= 0) {
+            parsed_anime_file.episode = DefaultEpisode;
+        }
     }
 
     // Get the parsed season text and append it to the title

@@ -7,7 +7,7 @@
 #include "base/cache/recognition_cache.hpp"
 
 #include "base/recognition/anime_redirection.hpp"
-
+#include "base/recognition/anime_file_parser.hpp"
 #include "base/recognition/recognized_anime.hpp"
 
 #include <QObject>
@@ -44,9 +44,7 @@ signals:
 private:
     Database *database_;
 
-    QString recognized_title_;
-    QString recognized_release_group_;
-    int recognized_episode_;
+    AnimeFileParser::AnimeFileInfo recognized_file_info_;
 
     bool recognition_enabled_ = true;
     double min_score_ = 0.6;

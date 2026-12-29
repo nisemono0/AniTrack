@@ -2,13 +2,11 @@
 
 #include "base/anilist/anilist_anime.hpp"
 
-#include "base/recognition/anime_file_parser.hpp"
-
 #include <QString>
 
 
 struct RecognizedAnime {
-    int episode = AnimeFileParser::InvalidEpisode;
+    int episode;
     QString release_group;
     AnilistAnime anime;
 };
