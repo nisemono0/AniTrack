@@ -1,5 +1,8 @@
 #pragma once
 
+#include <QSet>
+#include <QString>
+#include <QStringList>
 #include <QObject>
 #include <QDBusServiceWatcher>
 #include <QDBusConnection>
@@ -16,11 +19,16 @@ public:
     // Reset the mpris watcher
     void reset();
 
+    // Set allowed mpris services
+    void setAllowedServices(const QStringList &mpris_services);
+
 signals:
     void mediaFileChanged(const QString &file_name);
     void mprisServicesCleared();
 
 private:
+    QSet<QString> allowed_services_;
+
     QDBusServiceWatcher *dbus_watcher_;
     QDBusConnection session_bus_ = QDBusConnection::sessionBus();
 

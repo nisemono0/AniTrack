@@ -5,6 +5,7 @@
 #include "utils/settings.hpp"
 
 #include <QPushButton>
+#include <QStringList>
 
 
 SettingsDialog::SettingsDialog(QWidget *parent) :
@@ -19,6 +20,23 @@ SettingsDialog::SettingsDialog(QWidget *parent) :
 
     auto *restore_button = this->ui_->buttonBox->button(QDialogButtonBox::RestoreDefaults);
     connect(restore_button, &QPushButton::clicked, this, &SettingsDialog::onResetClicked);
+
+    connect(this->ui_->pushButtonAddMPRISService, &QPushButton::clicked, this, [this] {
+        const QString mpris_service = this->ui_->lineEditMPRISServiceName->text();
+        const bool item_exists = this->ui_->comboBoxAllowedMPRISService->findText(mpris_service) != -1;
+
+        if (!mpris_service.isEmpty() && !item_exists) {
+            this->ui_->comboBoxAllowedMPRISService->addItem(mpris_service);
+        }
+    });
+
+    connect(this->ui_->pushButtonRemoveMPRISService, &QPushButton::clicked, this, [this] {
+        const int item_index = this->ui_->comboBoxAllowedMPRISService->currentIndex();
+
+        if (item_index >= 0) {
+            this->ui_->comboBoxAllowedMPRISService->removeItem(item_index);
+        }
+    });
 }
 
 SettingsDialog::~SettingsDialog() {
@@ -46,6 +64,13 @@ void SettingsDialog::setupDialog() {
         const bool recognition_popup_enabled = this->ui_->checkBoxEnableRecognitionPopup->checkState() == Qt::Checked;
 
         this->ui_->checkBoxEnableRecognitionPopup->setEnabled(recognition_enabled);
+
+        this->ui_->lineEditMPRISServiceName->setEnabled(recognition_enabled);
+        this->ui_->pushButtonAddMPRISService->setEnabled(recognition_enabled);
+
+        this->ui_->comboBoxAllowedMPRISService->setEnabled(recognition_enabled);
+        this->ui_->pushButtonRemoveMPRISService->setEnabled(recognition_enabled);
+
         this->ui_->spinBoxMaxMatches->setEnabled(recognition_enabled);
         this->ui_->doubleSpinBoxMatchScore->setEnabled(recognition_enabled);
 
@@ -101,6 +126,18 @@ void SettingsDialog::updateSyncSettings() {
 }
 
 void SettingsDialog::updateRecognitionSettings() {
+    this->ui_->lineEditMPRISServiceName->clear();
+
+    this->ui_->comboBoxAllowedMPRISService->clear();
+    const QStringList allowed_services = Settings::get(
+        Settings::Keys::Recognition::AllowedMPRISServices,
+        Settings::Defaults::Recognition::AllowedMPRISServices
+    );
+    for (const auto &service : allowed_services) {
+        this->ui_->comboBoxAllowedMPRISService->addItem(service);
+    }
+    this->ui_->comboBoxAllowedMPRISService->setCurrentIndex(-1);
+
     this->ui_->checkBoxEnableRecognition->setChecked(
         Settings::get(
             Settings::Keys::Recognition::EnableAnimeRecognition,
@@ -224,6 +261,17 @@ void SettingsDialog::onDialogAccepted() {
     );
 
     // Save recognition settings
+    QStringList allowed_services;
+    for (int i = 0; i < this->ui_->comboBoxAllowedMPRISService->count(); i++) {
+        allowed_services.append(
+            this->ui_->comboBoxAllowedMPRISService->itemText(i)
+        );
+    }
+    Settings::set(
+        Settings::Keys::Recognition::AllowedMPRISServices,
+        allowed_services
+    );
+
     Settings::set(
         Settings::Keys::Recognition::EnableAnimeRecognition,
         this->ui_->checkBoxEnableRecognition->isChecked()
@@ -302,29 +350,37 @@ void SettingsDialog::onDialogAccepted() {
 
 void SettingsDialog::onResetClicked() {
     // Reset sync settings
-    this->ui_->checkBoxUpdateUserInfo->setChecked(false);
-    this->ui_->checkBoxUpdateAnimeInfo->setChecked(false);
-    this->ui_->checkBoxSyncAnime->setChecked(false);
+    this->ui_->checkBoxUpdateUserInfo->setChecked(Settings::Defaults::Sync::UpdateUserInfoOnStart);
+    this->ui_->checkBoxUpdateAnimeInfo->setChecked(Settings::Defaults::Sync::UpdateAnimeInfoOnStart);
+    this->ui_->checkBoxSyncAnime->setChecked(Settings::Defaults::Sync::SyncAnimeOnStart);
 
     // Reset recognition settings
-    this->ui_->checkBoxEnableRecognition->setChecked(true);
-    this->ui_->checkBoxEnableRecognitionPopup->setChecked(true);
-    this->ui_->spinBoxMaxMatches->setValue(10);
-    this->ui_->doubleSpinBoxMatchScore->setValue(0.6);
-    this->ui_->spinBoxPopupTimerDelay->setValue(120);
-    this->ui_->checkBoxRecognitionSuccessGotoNowPlaying->setChecked(true);
-    this->ui_->checkBoxRecognitionSuccessMessage->setChecked(false);
-    this->ui_->checkBoxRecognitionSuccessNotification->setChecked(true);
-    this->ui_->checkBoxRecognitionFailGotoNowPlaying->setChecked(true);
-    this->ui_->checkBoxRecognitionFailMessage->setChecked(true);
-    this->ui_->checkBoxRecognitionFailNotification->setChecked(false);
-    this->ui_->checkBoxDisplayPopupTimeLeft->setChecked(true);
-    this->ui_->checkBoxAutomaticPopupAccept->setChecked(false);
+    this->ui_->lineEditMPRISServiceName->clear();
+
+    this->ui_->comboBoxAllowedMPRISService->clear();
+    for (const auto &service : Settings::Defaults::Recognition::AllowedMPRISServices) {
+        this->ui_->comboBoxAllowedMPRISService->addItem(service);
+    }
+    this->ui_->comboBoxAllowedMPRISService->setCurrentIndex(-1);
+
+    this->ui_->checkBoxEnableRecognition->setChecked(Settings::Defaults::Recognition::EnableAnimeRecognition);
+    this->ui_->checkBoxEnableRecognitionPopup->setChecked(Settings::Defaults::Recognition::EnableRecognitionPopup);
+    this->ui_->spinBoxMaxMatches->setValue(Settings::Defaults::Recognition::MaxCacheMatches);
+    this->ui_->doubleSpinBoxMatchScore->setValue(Settings::Defaults::Recognition::MinMatchScore);
+    this->ui_->spinBoxPopupTimerDelay->setValue(Settings::Defaults::Recognition::RecognitionPopupDelay);
+    this->ui_->checkBoxRecognitionSuccessGotoNowPlaying->setChecked(Settings::Defaults::Recognition::RecognitionSuccessGotoNowPlaying);
+    this->ui_->checkBoxRecognitionSuccessMessage->setChecked(Settings::Defaults::Recognition::RecognitionSuccessMessage);
+    this->ui_->checkBoxRecognitionSuccessNotification->setChecked(Settings::Defaults::Recognition::RecognitionSuccessNotification);
+    this->ui_->checkBoxRecognitionFailGotoNowPlaying->setChecked(Settings::Defaults::Recognition::RecognitionFailGotoNowPlaying);
+    this->ui_->checkBoxRecognitionFailMessage->setChecked(Settings::Defaults::Recognition::RecognitionFailMessage);
+    this->ui_->checkBoxRecognitionFailNotification->setChecked(Settings::Defaults::Recognition::RecognitionFailNotification);
+    this->ui_->checkBoxDisplayPopupTimeLeft->setChecked(Settings::Defaults::Recognition::EnablePopupTimer);
+    this->ui_->checkBoxAutomaticPopupAccept->setChecked(Settings::Defaults::Recognition::EnableAutomaticPopupAccept);
 
     // Reset ui settings
-    this->ui_->checkBoxStartMinimized->setChecked(false);
-    this->ui_->checkBoxSaveWindowState->setChecked(false);
-    this->ui_->checkBoxSaveAnimeHeaderState->setChecked(false);
-    this->ui_->checkBoxSaveSearchHeaderState->setChecked(false);
+    this->ui_->checkBoxStartMinimized->setChecked(Settings::Defaults::Ui::StartMinimized);
+    this->ui_->checkBoxSaveWindowState->setChecked(Settings::Defaults::Ui::SaveLoadWindowState);
+    this->ui_->checkBoxSaveAnimeHeaderState->setChecked(Settings::Defaults::Ui::SaveLoadAnimeHeaderState);
+    this->ui_->checkBoxSaveSearchHeaderState->setChecked(Settings::Defaults::Ui::SaveLoadSearchHeaderState);
 }
 

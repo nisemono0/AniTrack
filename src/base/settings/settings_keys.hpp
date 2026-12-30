@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QString>
+#include <QStringList>
 
 
 // Settings keys
@@ -34,6 +35,7 @@ inline const QString SyncAnimeOnStart       = QStringLiteral("Sync/SyncAnimeOnSt
 namespace Recognition {
 inline const QString EnableAnimeRecognition           = QStringLiteral("Recognition/EnableAnimeRecognition");
 inline const QString EnableRecognitionPopup           = QStringLiteral("Recognition/EnableRecognitionPopup");
+inline const QString AllowedMPRISServices             = QStringLiteral("Recognition/AllowedMPRISServices");
 inline const QString MaxCacheMatches                  = QStringLiteral("Recognition/MaxCacheMatches");
 inline const QString MinMatchScore                    = QStringLiteral("Recognition/MinMatchScore");
 inline const QString RecognitionPopupDelay            = QStringLiteral("Recognition/RecognitionPopupDelay");
@@ -76,6 +78,11 @@ inline constexpr bool SyncAnimeOnStart       = false;
 } // namespace Sync
 
 namespace Recognition {
+inline const QStringList AllowedMPRISServices{
+    QStringLiteral("org.mpris.MediaPlayer2.mpv"),
+    QStringLiteral("org.mpris.MediaPlayer2.vlc"),
+    QStringLiteral("org.mpris.MediaPlayer2.haruna")
+};
 inline constexpr bool EnableAnimeRecognition           = true;
 inline constexpr bool EnableRecognitionPopup           = true;
 inline constexpr bool EnablePopupTimer                 = true;

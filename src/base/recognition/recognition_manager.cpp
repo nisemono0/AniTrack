@@ -229,9 +229,19 @@ void RecognitionManager::applySettings() {
         Settings::Defaults::Recognition::MaxCacheMatches
     );
 
+    this->mpris_watcher_->setAllowedServices(
+        Settings::get(
+            Settings::Keys::Recognition::AllowedMPRISServices,
+            Settings::Defaults::Recognition::AllowedMPRISServices
+        )
+    );
+
     if (!this->recognition_enabled_) {
         this->resetRecognition();
         emit requestShowIdlePage();
+    } else {
+        this->mpris_watcher_->reset();
+        this->mpris_watcher_->registerRunningPlayers();
     }
 }
 

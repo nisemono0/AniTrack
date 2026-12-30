@@ -85,6 +85,13 @@ void MprisWatcher::reset() {
     emit mprisServicesCleared();
 }
 
+void MprisWatcher::setAllowedServices(const QStringList &allowed_services) {
+    this->allowed_services_ = QSet<QString>(
+        allowed_services.begin(),
+        allowed_services.end()
+    );
+}
+
 void MprisWatcher::processMetadataAndNotify(const QVariantMap &metadata_vmap) {
     if (metadata_vmap.isEmpty()) {
         Log::warning(
@@ -119,7 +126,7 @@ void MprisWatcher::processMetadataAndNotify(const QVariantMap &metadata_vmap) {
 }
 
 bool MprisWatcher::isAllowedService(const QString &service) {
-    for (const auto &allowed : DBusConfig::MPRIS::AllowedServices) {
+    for (const auto &allowed : std::as_const(this->allowed_services_)) {
         if (service == allowed || service.startsWith(allowed)) {
             return true;
         }

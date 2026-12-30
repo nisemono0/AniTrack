@@ -7,19 +7,19 @@
     <x>0</x>
     <y>0</y>
     <width>590</width>
-    <height>605</height>
+    <height>716</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
     <width>590</width>
-    <height>605</height>
+    <height>716</height>
    </size>
   </property>
   <property name="maximumSize">
    <size>
-    <width>590</width>
-    <height>605</height>
+    <width>16777215</width>
+    <height>716</height>
    </size>
   </property>
   <property name="focusPolicy">
@@ -138,6 +138,72 @@
        </property>
        <property name="checked">
         <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="label">
+     <property name="font">
+      <font>
+       <pointsize>9</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>Allowed media players</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayoutAddMPRISService">
+     <item>
+      <widget class="QLineEdit" name="lineEditMPRISServiceName">
+       <property name="focusPolicy">
+        <enum>Qt::FocusPolicy::ClickFocus</enum>
+       </property>
+       <property name="placeholderText">
+        <string>MPRIS Service name to allow</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButtonAddMPRISService">
+       <property name="focusPolicy">
+        <enum>Qt::FocusPolicy::ClickFocus</enum>
+       </property>
+       <property name="text">
+        <string>Add</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayoutRemoveMPRISService">
+     <item>
+      <widget class="QComboBox" name="comboBoxAllowedMPRISService">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="focusPolicy">
+        <enum>Qt::FocusPolicy::ClickFocus</enum>
+       </property>
+       <property name="placeholderText">
+        <string>Allowed MPRIS Service</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButtonRemoveMPRISService">
+       <property name="focusPolicy">
+        <enum>Qt::FocusPolicy::ClickFocus</enum>
+       </property>
+       <property name="text">
+        <string>Remove</string>
        </property>
       </widget>
      </item>
