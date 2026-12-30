@@ -1,5 +1,7 @@
 #include "app/app_controller.hpp"
 
+#include "base/settings/settings_keys.hpp"
+
 #include "utils/settings.hpp"
 
 
@@ -32,12 +34,21 @@ void AppController::init() {
     this->database_controller_->initialLoad();
     this->recognition_manager_->registerRunningPlayers();
 
-    if (Settings::get(Settings::Sync::UpdateUseInfoOnStart, false)) {
+    if (Settings::get(
+        Settings::Keys::Sync::UpdateUserInfoOnStart,
+        Settings::Defaults::Sync::UpdateUserInfoOnStart
+    )) {
         this->account_manager_->requestUserUpdate();
     }
 
-    const bool anime_update = Settings::get(Settings::Sync::UpdateAnimeInfoOnStart, false);
-    const bool anime_sync = Settings::get(Settings::Sync::SyncAnimeOnStart, false);
+    const bool anime_update = Settings::get(
+        Settings::Keys::Sync::UpdateAnimeInfoOnStart,
+        Settings::Defaults::Sync::UpdateAnimeInfoOnStart
+    );
+    const bool anime_sync = Settings::get(
+        Settings::Keys::Sync::SyncAnimeOnStart,
+        Settings::Defaults::Sync::SyncAnimeOnStart
+    );
 
     if (anime_sync) {
         this->sync_manager_->requestSync();

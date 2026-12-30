@@ -1,5 +1,7 @@
 #include "gui/pages/recognition_no_match_page.hpp"
 
+#include "base/settings/settings_keys.hpp"
+
 #include "utils/settings.hpp"
 #include "utils/notif.hpp"
 
@@ -34,6 +36,9 @@ void RecognitionNoMatchPage::initPage() {
 }
 
 void RecognitionNoMatchPage::applySettings() {
-    this->is_notification_enabled_ = Settings::get(Settings::Recognition::RecognitionFailNotification, false);
+    this->is_notification_enabled_ = Settings::get(
+        Settings::Keys::Recognition::RecognitionFailNotification,
+        Settings::Defaults::Recognition::RecognitionFailNotification
+    );
 }
 

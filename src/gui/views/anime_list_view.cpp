@@ -5,6 +5,8 @@
 
 #include "app/app_resources.hpp"
 
+#include "base/settings/settings_keys.hpp"
+
 #include "utils/settings.hpp"
 #include "utils/web.hpp"
 #include "utils/dialog.hpp"
@@ -100,7 +102,7 @@ AnimeListView::AnimeListView(QWidget *parent) : QTreeView(parent) {
 AnimeListView::~AnimeListView() {
     if (this->save_load_header_state_) {
         Settings::set(
-            Settings::Ui::Window::AnimeList::HeaderState,
+            Settings::Keys::Window::AnimeList::HeaderState,
             this->anime_list_header_->saveState()
         );
     }
@@ -430,7 +432,7 @@ void AnimeListView::setupHeader() {
     // load the saved header state if option is set
     if (this->save_load_header_state_) {
         const QByteArray saved_header_state = Settings::get(
-            Settings::Ui::Window::AnimeList::HeaderState,
+            Settings::Keys::Window::AnimeList::HeaderState,
             QByteArray()
         );
 
@@ -892,6 +894,9 @@ void AnimeListView::onCustomContextMenuRequested(const QPoint &pos) {
 }
 
 void AnimeListView::applySettings() {
-    this->save_load_header_state_ = Settings::get(Settings::Ui::Window::SaveLoadAnimeHeaderState, false);
+    this->save_load_header_state_ = Settings::get(
+        Settings::Keys::Ui::SaveLoadAnimeHeaderState,
+        Settings::Defaults::Ui::SaveLoadAnimeHeaderState
+    );
 }
 

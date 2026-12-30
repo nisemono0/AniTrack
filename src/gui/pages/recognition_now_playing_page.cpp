@@ -1,5 +1,7 @@
 #include "gui/pages/recognition_now_playing_page.hpp"
 
+#include "base/settings/settings_keys.hpp"
+
 #include "utils/anilist.hpp"
 #include "utils/links.hpp"
 #include "utils/cache.hpp"
@@ -455,10 +457,22 @@ void RecognitionNowPlayingPage::onPopupAccepted(NowPlayingPopupDialog::PopupType
 }
 
 void RecognitionNowPlayingPage::applySettings() {
-    this->is_popup_enabled_ = Settings::get(Settings::Recognition::EnableRecognitionPopup, true);
-    this->is_notification_enabled_ = Settings::get(Settings::Recognition::RecognitionSuccessNotification, true);
-    this->is_popup_timer_enabled_ = Settings::get(Settings::Recognition::EnablePopupTimer, true);
-    this->is_popup_auto_accept_enabled_ = Settings::get(Settings::Recognition::EnableAutomaticPopupAccept, false);
+    this->is_popup_enabled_ = Settings::get(
+        Settings::Keys::Recognition::EnableRecognitionPopup,
+        Settings::Defaults::Recognition::EnableRecognitionPopup
+    );
+    this->is_notification_enabled_ = Settings::get(
+        Settings::Keys::Recognition::RecognitionSuccessNotification,
+        Settings::Defaults::Recognition::RecognitionSuccessNotification
+    );
+    this->is_popup_timer_enabled_ = Settings::get(
+        Settings::Keys::Recognition::EnablePopupTimer,
+        Settings::Defaults::Recognition::EnablePopupTimer
+    );
+    this->is_popup_auto_accept_enabled_ = Settings::get(
+        Settings::Keys::Recognition::EnableAutomaticPopupAccept,
+        Settings::Defaults::Recognition::EnableAutomaticPopupAccept
+    );
 
     if (!this->is_popup_enabled_) {
         this->popup_timer_->stop();
@@ -469,7 +483,10 @@ void RecognitionNowPlayingPage::applySettings() {
 
     this->popup_timer_->setInterval(
         std::chrono::seconds(
-            Settings::get(Settings::Recognition::RecognitionPopupDelay, 120)
+            Settings::get(
+                Settings::Keys::Recognition::RecognitionPopupDelay,
+                Settings::Defaults::Recognition::RecognitionPopupDelay
+            )
         )
     );
 }

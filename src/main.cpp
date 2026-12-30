@@ -1,8 +1,9 @@
 #include "app/app.hpp"
 #include "app/system_tray_icon.hpp"
 
+#include "base/settings/settings_keys.hpp"
+
 #include "utils/dialog.hpp"
-#include "utils/settings.hpp"
 
 #include "gui/main_window.hpp"
 
@@ -62,7 +63,7 @@ int main (int argc, char *argv[]) {
     }
 
     app.controller()->init();
-    if (!app.settings()->get(Settings::Ui::Window::StartMinimized, false)) {
+    if (!app.settings()->get(Settings::Keys::Ui::StartMinimized, false)) {
         main_window->show();
     }
 

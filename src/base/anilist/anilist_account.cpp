@@ -2,6 +2,8 @@
 #include "base/anilist/anilist_keys.hpp"
 #include "base/anilist/anilist_config.hpp"
 
+#include "base/settings/settings_keys.hpp"
+
 #include "utils/enums.hpp"
 #include "utils/settings.hpp"
 #include "utils/links.hpp"
@@ -10,26 +12,26 @@
 
 
 AnilistAccount::AnilistAccount(QObject *parent) : QObject(parent) {
-    this->auth_token_ = Settings::get(Settings::Anilist::User::AuthToken, QString());
+    this->auth_token_ = Settings::get(Settings::Keys::Anilist::User::AuthToken, QString());
 
-    this->anilist_user_.user_id = Settings::get(Settings::Anilist::User::Id, InvalidId);
-    this->anilist_user_.username = Settings::get(Settings::Anilist::User::Name, QString());
-    this->anilist_user_.avatar_url = Settings::get(Settings::Anilist::User::AvatarUrl, QString());
+    this->anilist_user_.user_id = Settings::get(Settings::Keys::Anilist::User::Id, InvalidId);
+    this->anilist_user_.username = Settings::get(Settings::Keys::Anilist::User::Name, QString());
+    this->anilist_user_.avatar_url = Settings::get(Settings::Keys::Anilist::User::AvatarUrl, QString());
 
     this->anilist_user_.score_format = Settings::get(
-        Settings::Anilist::UserSettings::ScoreFormat,
+        Settings::Keys::Anilist::UserSettings::ScoreFormat,
         AnilistAccount::ScoreFormat::INVALID
     );
     this->anilist_user_.title_language = Settings::get(
-        Settings::Anilist::UserSettings::TitleLanguage,
+        Settings::Keys::Anilist::UserSettings::TitleLanguage,
         AnilistAccount::TitleLanguage::INVALID
     );
 
-    this->anilist_user_.anime_count = Settings::get(Settings::Anilist::UserStats::AnimeCount, 0);
-    this->anilist_user_.episodes_watched = Settings::get(Settings::Anilist::UserStats::EpisodesWatched, 0);
-    this->anilist_user_.minutes_watched = Settings::get(Settings::Anilist::UserStats::MinutesWatched, 0);
-    this->anilist_user_.mean_score = Settings::get(Settings::Anilist::UserStats::MeanScore, 0.0);
-    this->anilist_user_.std_deviation = Settings::get(Settings::Anilist::UserStats::StandardDeviation, 0.0);
+    this->anilist_user_.anime_count = Settings::get(Settings::Keys::Anilist::UserStats::AnimeCount, 0);
+    this->anilist_user_.episodes_watched = Settings::get(Settings::Keys::Anilist::UserStats::EpisodesWatched, 0);
+    this->anilist_user_.minutes_watched = Settings::get(Settings::Keys::Anilist::UserStats::MinutesWatched, 0);
+    this->anilist_user_.mean_score = Settings::get(Settings::Keys::Anilist::UserStats::MeanScore, 0.0);
+    this->anilist_user_.std_deviation = Settings::get(Settings::Keys::Anilist::UserStats::StandardDeviation, 0.0);
 }
 
 AnilistAccount::User AnilistAccount::userFromViewerJson(const QJsonObject &json_object) {
@@ -67,25 +69,25 @@ void AnilistAccount::setAuthToken(const QString &auth_token) {
     this->auth_token_ = auth_token;
 
     // Save auth token
-    Settings::set(Settings::Anilist::User::AuthToken, auth_token);
+    Settings::set(Settings::Keys::Anilist::User::AuthToken, auth_token);
 }
 
 void AnilistAccount::setUser(const AnilistAccount::User &user) {
     this->anilist_user_ = user;
 
     // Save user
-    Settings::set(Settings::Anilist::User::Id, user.user_id);
-    Settings::set(Settings::Anilist::User::Name, user.username);
-    Settings::set(Settings::Anilist::User::AvatarUrl, user.avatar_url);
+    Settings::set(Settings::Keys::Anilist::User::Id, user.user_id);
+    Settings::set(Settings::Keys::Anilist::User::Name, user.username);
+    Settings::set(Settings::Keys::Anilist::User::AvatarUrl, user.avatar_url);
 
-    Settings::set(Settings::Anilist::UserSettings::ScoreFormat, user.score_format);
-    Settings::set(Settings::Anilist::UserSettings::TitleLanguage, user.title_language);
+    Settings::set(Settings::Keys::Anilist::UserSettings::ScoreFormat, user.score_format);
+    Settings::set(Settings::Keys::Anilist::UserSettings::TitleLanguage, user.title_language);
 
-    Settings::set(Settings::Anilist::UserStats::AnimeCount, user.anime_count);
-    Settings::set(Settings::Anilist::UserStats::EpisodesWatched, user.episodes_watched);
-    Settings::set(Settings::Anilist::UserStats::MinutesWatched, user.minutes_watched);
-    Settings::set(Settings::Anilist::UserStats::MeanScore, user.mean_score);
-    Settings::set(Settings::Anilist::UserStats::StandardDeviation, user.std_deviation);
+    Settings::set(Settings::Keys::Anilist::UserStats::AnimeCount, user.anime_count);
+    Settings::set(Settings::Keys::Anilist::UserStats::EpisodesWatched, user.episodes_watched);
+    Settings::set(Settings::Keys::Anilist::UserStats::MinutesWatched, user.minutes_watched);
+    Settings::set(Settings::Keys::Anilist::UserStats::MeanScore, user.mean_score);
+    Settings::set(Settings::Keys::Anilist::UserStats::StandardDeviation, user.std_deviation);
 }
 
 bool AnilistAccount::isValid() const {

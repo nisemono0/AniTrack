@@ -1,5 +1,7 @@
 #include "gui/pages/recognition_search_page.hpp"
 
+#include "base/settings/settings_keys.hpp"
+
 #include "utils/settings.hpp"
 #include "utils/notif.hpp"
 
@@ -59,6 +61,9 @@ void RecognitionSearchPage::searchAnime() {
 }
 
 void RecognitionSearchPage::applySettings() {
-    this->is_notification_enabled_ = Settings::get(Settings::Recognition::RecognitionFailNotification, false);
+    this->is_notification_enabled_ = Settings::get(
+        Settings::Keys::Recognition::RecognitionFailNotification,
+        Settings::Defaults::Recognition::RecognitionFailNotification
+    );
 }
 

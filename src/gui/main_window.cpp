@@ -1,5 +1,7 @@
 #include "gui/main_window.hpp"
 
+#include "base/settings/settings_keys.hpp"
+
 #include "utils/dialog.hpp"
 #include "utils/links.hpp"
 #include "utils/web.hpp"
@@ -48,7 +50,7 @@ MainWindow::MainWindow(
 MainWindow::~MainWindow() {
     if (this->save_load_window_state_) {
         Settings::set(
-            Settings::Ui::Window::State,
+            Settings::Keys::Window::State,
             this->saveGeometry()
         );
     }
@@ -461,7 +463,7 @@ void MainWindow::setupMainWindow() {
 
     if (this->save_load_window_state_) {
         this->restoreGeometry(
-            Settings::get(Settings::Ui::Window::State, QByteArray())
+            Settings::get(Settings::Keys::Window::State, QByteArray())
         );
     }
 }
@@ -599,18 +601,36 @@ void MainWindow::showPage(ListWidgetNavigation::Page page) {
 }
 
 void MainWindow::applySettings() {
-    this->save_load_window_state_ = Settings::get(Settings::Ui::Window::SaveLoadWindowState, false);
+    this->save_load_window_state_ = Settings::get(
+        Settings::Keys::Ui::SaveLoadWindowState,
+        Settings::Defaults::Ui::SaveLoadWindowState
+    );
 
-    const bool recognition_enabled = Settings::get(Settings::Recognition::EnableAnimeRecognition, true);
+    const bool recognition_enabled = Settings::get(
+        Settings::Keys::Recognition::EnableAnimeRecognition,
+        Settings::Defaults::Recognition::EnableAnimeRecognition
+    );
 
-    const bool recognition_success_now_playing = Settings::get(Settings::Recognition::RecognitionSuccessGotoNowPlaying, true);
-    const bool recognition_success_message_dialog = Settings::get(Settings::Recognition::RecognitionSuccessMessage, false);
+    const bool recognition_success_now_playing = Settings::get(
+        Settings::Keys::Recognition::RecognitionSuccessGotoNowPlaying,
+        Settings::Defaults::Recognition::RecognitionSuccessGotoNowPlaying
+    );
+    const bool recognition_success_message_dialog = Settings::get(
+        Settings::Keys::Recognition::RecognitionSuccessMessage,
+        Settings::Defaults::Recognition::RecognitionSuccessMessage
+    );
 
     this->recognition_success_goto_now_playing_ = recognition_success_now_playing && recognition_enabled;
     this->recognition_success_message_dialog_ = recognition_success_message_dialog && recognition_enabled;
 
-    const bool recognition_fail_now_playing = Settings::get(Settings::Recognition::RecognitionFailGotoNowPlaying, true);
-    const bool recognition_fail_message_dialog = Settings::get(Settings::Recognition::RecognitionFailMessage, true);
+    const bool recognition_fail_now_playing = Settings::get(
+        Settings::Keys::Recognition::RecognitionFailGotoNowPlaying,
+        Settings::Defaults::Recognition::RecognitionFailGotoNowPlaying
+    );
+    const bool recognition_fail_message_dialog = Settings::get(
+        Settings::Keys::Recognition::RecognitionFailMessage,
+        Settings::Defaults::Recognition::RecognitionFailMessage
+    );
 
     this->recognition_fail_goto_now_playing_ = recognition_fail_now_playing && recognition_enabled;
     this->recognition_fail_message_dialog_ = recognition_fail_message_dialog && recognition_enabled;

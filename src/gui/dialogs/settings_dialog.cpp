@@ -1,5 +1,7 @@
 #include "gui/dialogs/settings_dialog.hpp"
 
+#include "base/settings/settings_keys.hpp"
+
 #include "utils/settings.hpp"
 
 #include <QPushButton>
@@ -79,157 +81,217 @@ void SettingsDialog::updateDialog() {
 
 void SettingsDialog::updateSyncSettings() {
     this->ui_->checkBoxUpdateUserInfo->setChecked(
-        Settings::get(Settings::Sync::UpdateUseInfoOnStart, false)
+        Settings::get(
+            Settings::Keys::Sync::UpdateUserInfoOnStart,
+            Settings::Defaults::Sync::UpdateUserInfoOnStart
+        )
     );
     this->ui_->checkBoxUpdateAnimeInfo->setChecked(
-        Settings::get(Settings::Sync::UpdateAnimeInfoOnStart, false)
+        Settings::get(
+            Settings::Keys::Sync::UpdateAnimeInfoOnStart,
+            Settings::Defaults::Sync::UpdateAnimeInfoOnStart
+        )
     );
     this->ui_->checkBoxSyncAnime->setChecked(
-        Settings::get(Settings::Sync::SyncAnimeOnStart, false)
+        Settings::get(
+            Settings::Keys::Sync::SyncAnimeOnStart,
+            Settings::Defaults::Sync::SyncAnimeOnStart
+        )
     );
 }
 
 void SettingsDialog::updateRecognitionSettings() {
     this->ui_->checkBoxEnableRecognition->setChecked(
-        Settings::get(Settings::Recognition::EnableAnimeRecognition, true)
+        Settings::get(
+            Settings::Keys::Recognition::EnableAnimeRecognition,
+            Settings::Defaults::Recognition::EnableAnimeRecognition
+        )
     );
     this->ui_->checkBoxEnableRecognitionPopup->setChecked(
-        Settings::get(Settings::Recognition::EnableRecognitionPopup, true)
+        Settings::get(
+            Settings::Keys::Recognition::EnableRecognitionPopup,
+            Settings::Defaults::Recognition::EnableRecognitionPopup
+        )
     );
     this->ui_->spinBoxMaxMatches->setValue(
-        Settings::get(Settings::Recognition::MaxCacheMatches, 10)
+        Settings::get(
+            Settings::Keys::Recognition::MaxCacheMatches,
+            Settings::Defaults::Recognition::MaxCacheMatches
+        )
     );
     this->ui_->doubleSpinBoxMatchScore->setValue(
-        Settings::get(Settings::Recognition::MinMatchScore, 0.6)
+        Settings::get(
+            Settings::Keys::Recognition::MinMatchScore,
+            Settings::Defaults::Recognition::MinMatchScore
+        )
     );
     this->ui_->spinBoxPopupTimerDelay->setValue(
-        Settings::get(Settings::Recognition::RecognitionPopupDelay, 120)
+        Settings::get(
+            Settings::Keys::Recognition::RecognitionPopupDelay,
+            Settings::Defaults::Recognition::RecognitionPopupDelay
+        )
     );
     this->ui_->checkBoxRecognitionSuccessGotoNowPlaying->setChecked(
-        Settings::get(Settings::Recognition::RecognitionSuccessGotoNowPlaying, true)
+        Settings::get(
+            Settings::Keys::Recognition::RecognitionSuccessGotoNowPlaying,
+            Settings::Defaults::Recognition::RecognitionSuccessGotoNowPlaying
+        )
     );
     this->ui_->checkBoxRecognitionSuccessMessage->setChecked(
-        Settings::get(Settings::Recognition::RecognitionSuccessMessage, false)
+        Settings::get(
+            Settings::Keys::Recognition::RecognitionSuccessMessage,
+            Settings::Defaults::Recognition::RecognitionSuccessMessage
+        )
     );
     this->ui_->checkBoxRecognitionSuccessNotification->setChecked(
-        Settings::get(Settings::Recognition::RecognitionSuccessNotification, true)
+        Settings::get(
+            Settings::Keys::Recognition::RecognitionSuccessNotification,
+            Settings::Defaults::Recognition::RecognitionSuccessNotification
+        )
     );
     this->ui_->checkBoxRecognitionFailGotoNowPlaying->setChecked(
-        Settings::get(Settings::Recognition::RecognitionFailGotoNowPlaying, true)
+        Settings::get(
+            Settings::Keys::Recognition::RecognitionFailGotoNowPlaying,
+            Settings::Defaults::Recognition::RecognitionFailGotoNowPlaying
+        )
     );
     this->ui_->checkBoxRecognitionFailMessage->setChecked(
-        Settings::get(Settings::Recognition::RecognitionFailMessage, true)
+        Settings::get(
+            Settings::Keys::Recognition::RecognitionFailMessage,
+            Settings::Defaults::Recognition::RecognitionFailMessage
+        )
     );
     this->ui_->checkBoxRecognitionFailNotification->setChecked(
-        Settings::get(Settings::Recognition::RecognitionFailNotification, false)
+        Settings::get(
+            Settings::Keys::Recognition::RecognitionFailNotification,
+            Settings::Defaults::Recognition::RecognitionFailNotification
+        )
     );
     this->ui_->checkBoxDisplayPopupTimeLeft->setChecked(
-        Settings::get(Settings::Recognition::EnablePopupTimer, true)
+        Settings::get(
+            Settings::Keys::Recognition::EnablePopupTimer,
+            Settings::Defaults::Recognition::EnablePopupTimer
+        )
     );
     this->ui_->checkBoxAutomaticPopupAccept->setChecked(
-        Settings::get(Settings::Recognition::EnableAutomaticPopupAccept, false)
+        Settings::get(
+            Settings::Keys::Recognition::EnableAutomaticPopupAccept,
+            Settings::Defaults::Recognition::EnableAutomaticPopupAccept
+        )
     );
 }
 
 void SettingsDialog::updateUiSettings() {
     this->ui_->checkBoxStartMinimized->setChecked(
-        Settings::get(Settings::Ui::Window::StartMinimized, false)
+        Settings::get(
+            Settings::Keys::Ui::StartMinimized,
+            Settings::Defaults::Ui::StartMinimized
+        )
     );
     this->ui_->checkBoxSaveWindowState->setChecked(
-        Settings::get(Settings::Ui::Window::SaveLoadWindowState, false)
+        Settings::get(
+            Settings::Keys::Ui::SaveLoadWindowState,
+            Settings::Defaults::Ui::SaveLoadWindowState
+        )
     );
     this->ui_->checkBoxSaveAnimeHeaderState->setChecked(
-        Settings::get(Settings::Ui::Window::SaveLoadAnimeHeaderState, false)
+        Settings::get(
+            Settings::Keys::Ui::SaveLoadAnimeHeaderState,
+            Settings::Defaults::Ui::SaveLoadAnimeHeaderState
+        )
     );
     this->ui_->checkBoxSaveSearchHeaderState->setChecked(
-        Settings::get(Settings::Ui::Window::SaveLoadSearchHeaderState, false)
+        Settings::get(
+            Settings::Keys::Ui::SaveLoadSearchHeaderState,
+            Settings::Defaults::Ui::SaveLoadSearchHeaderState
+        )
     );
 }
 
 void SettingsDialog::onDialogAccepted() {
     // Save sync settings
     Settings::set(
-        Settings::Sync::UpdateUseInfoOnStart,
+        Settings::Keys::Sync::UpdateUserInfoOnStart,
         this->ui_->checkBoxUpdateUserInfo->isChecked()
     );
     Settings::set(
-        Settings::Sync::UpdateAnimeInfoOnStart,
+        Settings::Keys::Sync::UpdateAnimeInfoOnStart,
         this->ui_->checkBoxUpdateAnimeInfo->isChecked()
     );
     Settings::set(
-        Settings::Sync::SyncAnimeOnStart,
+        Settings::Keys::Sync::SyncAnimeOnStart,
         this->ui_->checkBoxSyncAnime->isChecked()
     );
 
     // Save recognition settings
     Settings::set(
-        Settings::Recognition::EnableAnimeRecognition,
+        Settings::Keys::Recognition::EnableAnimeRecognition,
         this->ui_->checkBoxEnableRecognition->isChecked()
     );
     Settings::set(
-        Settings::Recognition::EnableRecognitionPopup,
+        Settings::Keys::Recognition::EnableRecognitionPopup,
         this->ui_->checkBoxEnableRecognitionPopup->isChecked()
     );
     Settings::set(
-        Settings::Recognition::MaxCacheMatches,
+        Settings::Keys::Recognition::MaxCacheMatches,
         this->ui_->spinBoxMaxMatches->value()
     );
     Settings::set(
-        Settings::Recognition::MinMatchScore,
+        Settings::Keys::Recognition::MinMatchScore,
         this->ui_->doubleSpinBoxMatchScore->value()
     );
     Settings::set(
-        Settings::Recognition::RecognitionPopupDelay,
+        Settings::Keys::Recognition::RecognitionPopupDelay,
         this->ui_->spinBoxPopupTimerDelay->value()
     );
     Settings::set(
-        Settings::Recognition::RecognitionSuccessGotoNowPlaying,
+        Settings::Keys::Recognition::RecognitionSuccessGotoNowPlaying,
         this->ui_->checkBoxRecognitionSuccessGotoNowPlaying->isChecked()
     );
     Settings::set(
-        Settings::Recognition::RecognitionSuccessMessage,
+        Settings::Keys::Recognition::RecognitionSuccessMessage,
         this->ui_->checkBoxRecognitionSuccessMessage->isChecked()
     );
     Settings::set(
-        Settings::Recognition::RecognitionSuccessNotification,
+        Settings::Keys::Recognition::RecognitionSuccessNotification,
         this->ui_->checkBoxRecognitionSuccessNotification->isChecked()
     );
     Settings::set(
-        Settings::Recognition::RecognitionFailGotoNowPlaying,
+        Settings::Keys::Recognition::RecognitionFailGotoNowPlaying,
         this->ui_->checkBoxRecognitionFailGotoNowPlaying->isChecked()
     );
     Settings::set(
-        Settings::Recognition::RecognitionFailMessage,
+        Settings::Keys::Recognition::RecognitionFailMessage,
         this->ui_->checkBoxRecognitionFailMessage->isChecked()
     );
     Settings::set(
-        Settings::Recognition::RecognitionFailNotification,
+        Settings::Keys::Recognition::RecognitionFailNotification,
         this->ui_->checkBoxRecognitionFailNotification->isChecked()
     );
     Settings::set(
-        Settings::Recognition::EnablePopupTimer,
+        Settings::Keys::Recognition::EnablePopupTimer,
         this->ui_->checkBoxDisplayPopupTimeLeft->isChecked()
     );
     Settings::set(
-        Settings::Recognition::EnableAutomaticPopupAccept,
+        Settings::Keys::Recognition::EnableAutomaticPopupAccept,
         this->ui_->checkBoxAutomaticPopupAccept->isChecked()
     );
 
     // Ui settings
     Settings::set(
-        Settings::Ui::Window::StartMinimized,
+        Settings::Keys::Ui::StartMinimized,
         this->ui_->checkBoxStartMinimized->isChecked()
     );
     Settings::set(
-        Settings::Ui::Window::SaveLoadWindowState,
+        Settings::Keys::Ui::SaveLoadWindowState,
         this->ui_->checkBoxSaveWindowState->isChecked()
     );
     Settings::set(
-        Settings::Ui::Window::SaveLoadAnimeHeaderState,
+        Settings::Keys::Ui::SaveLoadAnimeHeaderState,
         this->ui_->checkBoxSaveAnimeHeaderState->isChecked()
     );
     Settings::set(
-        Settings::Ui::Window::SaveLoadSearchHeaderState,
+        Settings::Keys::Ui::SaveLoadSearchHeaderState,
         this->ui_->checkBoxSaveSearchHeaderState->isChecked()
     );
 

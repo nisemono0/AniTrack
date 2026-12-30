@@ -2,6 +2,8 @@
 
 #include "gui/widgets/label.hpp"
 
+#include "base/settings/settings_keys.hpp"
+
 #include "utils/anilist.hpp"
 #include "utils/settings.hpp"
 #include "utils/notif.hpp"
@@ -109,6 +111,9 @@ void RecognitionSelectAnimePage::searchAnime() {
 }
 
 void RecognitionSelectAnimePage::applySettings() {
-    this->is_notification_enabled_ = Settings::get(Settings::Recognition::RecognitionFailNotification, false);
+    this->is_notification_enabled_ = Settings::get(
+        Settings::Keys::Recognition::RecognitionFailNotification,
+        Settings::Defaults::Recognition::RecognitionFailNotification
+    );
 }
 

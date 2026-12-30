@@ -1,7 +1,7 @@
 #include "base/recognition/recognition_manager.hpp"
 #include "base/recognition/title_normalizer.hpp"
 
-#include "base/settings/app_settings.hpp"
+#include "base/settings/settings_keys.hpp"
 
 #include "utils/log.hpp"
 #include "utils/settings.hpp"
@@ -216,9 +216,18 @@ void RecognitionManager::onMprisServicesCleared() {
 }
 
 void RecognitionManager::applySettings() {
-    this->recognition_enabled_ = Settings::get(Settings::Recognition::EnableAnimeRecognition, true);
-    this->min_score_ = Settings::get(Settings::Recognition::MinMatchScore, 0.6);
-    this->max_matches_ = Settings::get(Settings::Recognition::MaxCacheMatches, 10);
+    this->recognition_enabled_ = Settings::get(
+        Settings::Keys::Recognition::EnableAnimeRecognition,
+        Settings::Defaults::Recognition::EnableAnimeRecognition
+    );
+    this->min_score_ = Settings::get(
+        Settings::Keys::Recognition::MinMatchScore,
+        Settings::Defaults::Recognition::MinMatchScore
+    );
+    this->max_matches_ = Settings::get(
+        Settings::Keys::Recognition::MaxCacheMatches,
+        Settings::Defaults::Recognition::MaxCacheMatches
+    );
 
     if (!this->recognition_enabled_) {
         this->resetRecognition();
