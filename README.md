@@ -1,6 +1,8 @@
 # AniTrack
 
 Anime tracker for Linux that automatically detects anime video playback and tracks your progress using [AniList](https://anilist.co/).<br>
+Video detection works with any video players that support MPRIS and whose service is added to the allowed list. (Default: mpv, VLC, Haruna)
+
 Progress is stored locally and only synced with [AniList](https://anilist.co/) when requested.
 
 Greatly inspired by [Taiga](https://github.com/erengy/taiga).
