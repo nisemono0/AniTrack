@@ -59,6 +59,7 @@ inline const QString CircleAsterisk    = QStringLiteral(":/icons/circle-asterisk
 inline const QString Link              = QStringLiteral(":/icons/link");
 inline const QString ExternalLink      = QStringLiteral(":/icons/external-link");
 inline const QString ClockQuestion     = QStringLiteral(":/icons/clock-question");
+inline const QString Save              = QStringLiteral(":/icons/save");
 } // namespace Icons
 } // namespace AppResources
 
