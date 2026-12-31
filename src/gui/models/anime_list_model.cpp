@@ -121,6 +121,8 @@ QVariant AnimeListModel::data(const QModelIndex &index, int role) const {
                     return anime.entry.state().progress;
                 case Columns::EntryScore:
                     return anime.entry.state().score;
+                case Columns::MediaScore:
+                    return anime.media.weighted_score;
                 case Columns::Format:
                     return static_cast<int>(anime.media.format);
                 case Columns::Season:
@@ -159,6 +161,8 @@ QVariant AnimeListModel::data(const QModelIndex &index, int role) const {
                     return QVariant(); // Delegate column
                 case Columns::EntryScore:
                     return AnilistUtils::entryScoreToPrettyString(anime.entry.state().score, this->score_format_);
+                case Columns::MediaScore:
+                    return AnilistUtils::mediaScoreToPrettyString(anime.media.weighted_score);
                 case Columns::Format:
                     return AnilistUtils::mediaFormatToPrettyString(anime.media.format);
                 case Columns::Season:
@@ -194,6 +198,12 @@ QVariant AnimeListModel::data(const QModelIndex &index, int role) const {
             switch (column) {
                 case Columns::EntryScore: {
                     if (anime.entry.state().score <= 0) {
+                        return QBrush(Qt::gray);
+                    }
+                    break;
+                }
+                case Columns::MediaScore: {
+                    if (anime.media.weighted_score <= 0) {
                         return QBrush(Qt::gray);
                     }
                     break;
@@ -307,6 +317,8 @@ QVariant AnimeListModel::headerData(int section, Qt::Orientation orientation, in
                     return QStringLiteral("Progress");
                 case Columns::EntryScore:
                     return QStringLiteral("Score");
+                case Columns::MediaScore:
+                    return QStringLiteral("Rating");
                 case Columns::Format:
                     return QStringLiteral("Format");
                 case Columns::Season:

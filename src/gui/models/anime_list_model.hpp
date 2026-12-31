@@ -20,6 +20,7 @@ public:
         Title,
         Progress,
         EntryScore,
+        MediaScore,
         Format,
         Season,
         EntryStatus,

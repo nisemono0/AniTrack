@@ -406,6 +406,7 @@ void AnimeListView::setupHeader() {
         { AnimeListModel::Columns::Title,        QHeaderView::Interactive, 15, 350, false },
         { AnimeListModel::Columns::Progress,     QHeaderView::Interactive, 15, 115, false },
         { AnimeListModel::Columns::EntryScore,   QHeaderView::Interactive, 15, 40,  false },
+        { AnimeListModel::Columns::MediaScore,   QHeaderView::Interactive, 15, 50,  true  },
         { AnimeListModel::Columns::Format,       QHeaderView::Interactive, 15, 75,  false },
         { AnimeListModel::Columns::Season,       QHeaderView::Interactive, 15, 90,  false },
         { AnimeListModel::Columns::EntryStatus,  QHeaderView::Interactive, 15, 75,  false },
