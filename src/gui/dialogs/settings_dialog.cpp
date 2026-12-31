@@ -245,18 +245,6 @@ void SettingsDialog::updateUiSettings() {
             Settings::Defaults::Ui::SaveLoadWindowState
         )
     );
-    this->ui_->checkBoxSaveAnimeHeaderState->setChecked(
-        Settings::get(
-            Settings::Keys::Ui::SaveLoadAnimeHeaderState,
-            Settings::Defaults::Ui::SaveLoadAnimeHeaderState
-        )
-    );
-    this->ui_->checkBoxSaveSearchHeaderState->setChecked(
-        Settings::get(
-            Settings::Keys::Ui::SaveLoadSearchHeaderState,
-            Settings::Defaults::Ui::SaveLoadSearchHeaderState
-        )
-    );
 }
 
 void SettingsDialog::onDialogAccepted() {
@@ -348,14 +336,6 @@ void SettingsDialog::onDialogAccepted() {
         Settings::Keys::Ui::SaveLoadWindowState,
         this->ui_->checkBoxSaveWindowState->isChecked()
     );
-    Settings::set(
-        Settings::Keys::Ui::SaveLoadAnimeHeaderState,
-        this->ui_->checkBoxSaveAnimeHeaderState->isChecked()
-    );
-    Settings::set(
-        Settings::Keys::Ui::SaveLoadSearchHeaderState,
-        this->ui_->checkBoxSaveSearchHeaderState->isChecked()
-    );
 
     // Sync new settings to disk and signal the changes
     Settings::syncToDisk();
@@ -394,7 +374,5 @@ void SettingsDialog::onResetClicked() {
     // Reset ui settings
     this->ui_->checkBoxStartMinimized->setChecked(Settings::Defaults::Ui::StartMinimized);
     this->ui_->checkBoxSaveWindowState->setChecked(Settings::Defaults::Ui::SaveLoadWindowState);
-    this->ui_->checkBoxSaveAnimeHeaderState->setChecked(Settings::Defaults::Ui::SaveLoadAnimeHeaderState);
-    this->ui_->checkBoxSaveSearchHeaderState->setChecked(Settings::Defaults::Ui::SaveLoadSearchHeaderState);
 }
 

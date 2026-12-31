@@ -50,10 +50,8 @@ inline const QString EnableAutomaticPopupAccept       = QStringLiteral("Recognit
 } // namespace Recognition
 
 namespace Ui {
-inline const QString StartMinimized            = QStringLiteral("Window/StartMinimized");
-inline const QString SaveLoadWindowState       = QStringLiteral("Window/SaveLoadWindowState");
-inline const QString SaveLoadAnimeHeaderState  = QStringLiteral("Window/SaveLoadAnimeHeaderState");
-inline const QString SaveLoadSearchHeaderState = QStringLiteral("Window/SaveLoadSearchHeaderState");
+inline const QString StartMinimized      = QStringLiteral("Window/StartMinimized");
+inline const QString SaveLoadWindowState = QStringLiteral("Window/SaveLoadWindowState");
 } // namespace Ui
 
 namespace Window {
@@ -99,10 +97,8 @@ inline constexpr bool RecognitionFailNotification      = false;
 } // namespace Recognition
 
 namespace Ui {
-inline constexpr bool StartMinimized            = false;
-inline constexpr bool SaveLoadWindowState       = false;
-inline constexpr bool SaveLoadAnimeHeaderState  = false;
-inline constexpr bool SaveLoadSearchHeaderState = false;
+inline constexpr bool StartMinimized      = false;
+inline constexpr bool SaveLoadWindowState = false;
 } // namespace Ui
 } // namespace Settings::Defaults
 

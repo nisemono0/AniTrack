@@ -100,7 +100,7 @@ AnimeListView::AnimeListView(QWidget *parent) : QTreeView(parent) {
 }
 
 AnimeListView::~AnimeListView() {
-    if (this->save_load_header_state_) {
+    if (this->save_load_window_state_) {
         Settings::set(
             Settings::Keys::Window::AnimeList::HeaderState,
             this->anime_list_header_->saveState()
@@ -430,7 +430,7 @@ void AnimeListView::setupHeader() {
     this->anime_list_header_->saveCurrentState();
 
     // load the saved header state if option is set
-    if (this->save_load_header_state_) {
+    if (this->save_load_window_state_) {
         const QByteArray saved_header_state = Settings::get(
             Settings::Keys::Window::AnimeList::HeaderState,
             QByteArray()
@@ -894,9 +894,9 @@ void AnimeListView::onCustomContextMenuRequested(const QPoint &pos) {
 }
 
 void AnimeListView::applySettings() {
-    this->save_load_header_state_ = Settings::get(
-        Settings::Keys::Ui::SaveLoadAnimeHeaderState,
-        Settings::Defaults::Ui::SaveLoadAnimeHeaderState
+    this->save_load_window_state_ = Settings::get(
+        Settings::Keys::Ui::SaveLoadWindowState,
+        Settings::Defaults::Ui::SaveLoadWindowState
     );
 }
 

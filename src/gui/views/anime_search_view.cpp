@@ -59,7 +59,7 @@ AnimeSearchView::AnimeSearchView(QWidget *parent) : QTreeView(parent) {
 }
 
 AnimeSearchView::~AnimeSearchView() {
-    if (this->save_load_header_state_) {
+    if (this->save_load_window_state_) {
         Settings::set(
             Settings::Keys::Window::AnimeSearch::HeaderState,
             this->anime_search_header_->saveState()
@@ -250,7 +250,7 @@ void AnimeSearchView::setupHeader() {
     this->anime_search_header_->saveCurrentState();
 
     // load the saved header state if option is set
-    if (this->save_load_header_state_) {
+    if (this->save_load_window_state_) {
         const QByteArray saved_header_state = Settings::get(Settings::Keys::Window::AnimeSearch::HeaderState, QByteArray());
 
         if (!saved_header_state.isEmpty()) {
@@ -450,8 +450,8 @@ void AnimeSearchView::onCustomContextMenuRequested(const QPoint &pos) {
 }
 
 void AnimeSearchView::applySettings() {
-    this->save_load_header_state_ = Settings::get(
-        Settings::Keys::Ui::SaveLoadSearchHeaderState,
-        Settings::Defaults::Ui::SaveLoadSearchHeaderState
+    this->save_load_window_state_ = Settings::get(
+        Settings::Keys::Ui::SaveLoadWindowState,
+        Settings::Defaults::Ui::SaveLoadWindowState
     );
 }

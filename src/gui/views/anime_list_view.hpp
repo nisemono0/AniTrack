@@ -102,7 +102,7 @@ private:
     int last_tooltip_media_id_ = AnilistMedia::InvalidId;
     AnimeTooltip *anime_tooltip_;
 
-    bool save_load_header_state_ = false;
+    bool save_load_window_state_ = false;
 
     void initView();
 
