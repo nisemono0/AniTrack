@@ -162,7 +162,7 @@ bool AnimeSearchView::viewportEvent(QEvent *event) {
                     index.data(AnimeSearchModel::UserRoles::ToolTipStatus).toString(),
                     index.data(AnimeSearchModel::UserRoles::ToolTipSeason).toString(),
                     index.data(AnimeSearchModel::UserRoles::ToolTipGenres).toString(),
-                    index.data(AnimeSearchModel::UserRoles::ToolTipScore).toString()
+                    index.data(AnimeSearchModel::UserRoles::ToolTipMediaScore).toString()
                 );
             }
 
@@ -229,7 +229,7 @@ void AnimeSearchView::setupHeader() {
         { AnimeSearchModel::Columns::Title,      QHeaderView::Interactive, 15, 350, false },
         { AnimeSearchModel::Columns::Format,     QHeaderView::Interactive, 15, 75,  false },
         { AnimeSearchModel::Columns::Episodes,   QHeaderView::Interactive, 15, 80,  false },
-        { AnimeSearchModel::Columns::Score,      QHeaderView::Interactive, 15, 55,  false },
+        { AnimeSearchModel::Columns::MediaScore, QHeaderView::Interactive, 15, 55,  false },
         { AnimeSearchModel::Columns::Season,     QHeaderView::Interactive, 15, 90,  false },
         { AnimeSearchModel::Columns::Status,     QHeaderView::Interactive, 15, 90,  false },
         { AnimeSearchModel::Columns::NextAiring, QHeaderView::Interactive, 15, 150, true  },

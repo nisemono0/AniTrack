@@ -14,7 +14,7 @@ public:
         Title = 0,
         Format,
         Episodes,
-        Score,
+        MediaScore,
         Season,
         Status,
         NextAiring,
@@ -38,7 +38,7 @@ public:
         ToolTipStatus,
         ToolTipSeason,
         ToolTipGenres,
-        ToolTipScore,
+        ToolTipMediaScore,
         // For delegates
         IsAdult,
         InList,

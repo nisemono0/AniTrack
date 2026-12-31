@@ -72,7 +72,7 @@ QVariant AnimeSearchModel::data(const QModelIndex &index, int role) const {
                     return static_cast<int>(media.format);
                 case Columns::Episodes:
                     return media.episodes;
-                case Columns::Score:
+                case Columns::MediaScore:
                     return media.weighted_score;
                 case Columns::Season:
                     return media.season_year * 5 + static_cast<int>(media.season);
@@ -110,7 +110,7 @@ QVariant AnimeSearchModel::data(const QModelIndex &index, int role) const {
             return AnilistUtils::mediaSeasonToPrettyString(media.season, media.season_year);
         case UserRoles::ToolTipGenres:
             return media.genres.join(QStringLiteral(", "));
-        case UserRoles::ToolTipScore:
+        case UserRoles::ToolTipMediaScore:
             return AnilistUtils::mediaScoreToPrettyString(media.weighted_score);
         // Display role
         case Qt::DisplayRole: {
@@ -121,7 +121,7 @@ QVariant AnimeSearchModel::data(const QModelIndex &index, int role) const {
                     return AnilistUtils::mediaFormatToPrettyString(media.format);
                 case Columns::Episodes:
                     return AnilistUtils::mediaEpisodesToPrettyString(media.episodes);
-                case Columns::Score:
+                case Columns::MediaScore:
                     return AnilistUtils::mediaScoreToPrettyString(media.weighted_score);
                 case Columns::Season:
                     return AnilistUtils::mediaSeasonToPrettyString(media.season, media.season_year);
@@ -157,7 +157,7 @@ QVariant AnimeSearchModel::data(const QModelIndex &index, int role) const {
                     }
                     break;
                 }
-                case Columns::Score: {
+                case Columns::MediaScore: {
                     if (media.weighted_score <= 0) {
                         return QBrush(Qt::gray);
                     }
@@ -243,7 +243,7 @@ QVariant AnimeSearchModel::headerData(int section, Qt::Orientation orientation, 
                     return QStringLiteral("Format");
                 case Columns::Episodes:
                     return QStringLiteral("Episodes");
-                case Columns::Score:
+                case Columns::MediaScore:
                     return QStringLiteral("Score");
                 case Columns::Season:
                     return QStringLiteral("Season");

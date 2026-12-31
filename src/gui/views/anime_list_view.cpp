@@ -263,7 +263,7 @@ bool AnimeListView::viewportEvent(QEvent *event) {
                     index.data(AnimeListModel::UserRoles::ToolTipStatus).toString(),
                     index.data(AnimeListModel::UserRoles::ToolTipSeason).toString(),
                     index.data(AnimeListModel::UserRoles::ToolTipGenres).toString(),
-                    index.data(AnimeListModel::UserRoles::ToolTipScore).toString()
+                    index.data(AnimeListModel::UserRoles::ToolTipEntryScore).toString()
                 );
             }
 
@@ -338,7 +338,7 @@ void AnimeListView::setupDelegates() {
         this->private_delegate_
     );
     this->setItemDelegateForColumn(
-        static_cast<int>(AnimeListModel::Columns::Score),
+        static_cast<int>(AnimeListModel::Columns::EntryScore),
         this->score_delegate_
     );
     this->setItemDelegateForColumn(
@@ -405,7 +405,7 @@ void AnimeListView::setupHeader() {
         { AnimeListModel::Columns::PendingIcon,  QHeaderView::Fixed,       0,  15,  false },
         { AnimeListModel::Columns::Title,        QHeaderView::Interactive, 15, 350, false },
         { AnimeListModel::Columns::Progress,     QHeaderView::Interactive, 15, 115, false },
-        { AnimeListModel::Columns::Score,        QHeaderView::Interactive, 15, 40,  false },
+        { AnimeListModel::Columns::EntryScore,   QHeaderView::Interactive, 15, 40,  false },
         { AnimeListModel::Columns::Format,       QHeaderView::Interactive, 15, 75,  false },
         { AnimeListModel::Columns::Season,       QHeaderView::Interactive, 15, 90,  false },
         { AnimeListModel::Columns::EntryStatus,  QHeaderView::Interactive, 15, 75,  false },

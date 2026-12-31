@@ -19,7 +19,7 @@ public:
         PendingIcon = 0,
         Title,
         Progress,
-        Score,
+        EntryScore,
         Format,
         Season,
         EntryStatus,
@@ -48,7 +48,7 @@ public:
         ToolTipStatus,
         ToolTipSeason,
         ToolTipGenres,
-        ToolTipScore,
+        ToolTipEntryScore,
         // For delegate
         PendingOperation,
         EntryProgress,

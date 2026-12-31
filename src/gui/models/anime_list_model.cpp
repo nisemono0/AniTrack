@@ -108,7 +108,7 @@ QVariant AnimeListModel::data(const QModelIndex &index, int role) const {
             return AnilistUtils::mediaSeasonToPrettyString(anime.media.season, anime.media.season_year);
         case UserRoles::ToolTipGenres:
             return anime.media.genres.join(QStringLiteral(", "));
-        case UserRoles::ToolTipScore:
+        case UserRoles::ToolTipEntryScore:
             return AnilistUtils::mediaScoreToPrettyString(anime.media.weighted_score);
         // Role used to sort the columns
         case UserRoles::Sort: {
@@ -119,7 +119,7 @@ QVariant AnimeListModel::data(const QModelIndex &index, int role) const {
                     return AnilistUtils::animeTitleToPrettyString(anime.media.title, this->title_language_);
                 case Columns::Progress:
                     return anime.entry.state().progress;
-                case Columns::Score:
+                case Columns::EntryScore:
                     return anime.entry.state().score;
                 case Columns::Format:
                     return static_cast<int>(anime.media.format);
@@ -157,7 +157,7 @@ QVariant AnimeListModel::data(const QModelIndex &index, int role) const {
                     return AnilistUtils::animeTitleToPrettyString(anime.media.title, this->title_language_);
                 case Columns::Progress:
                     return QVariant(); // Delegate column
-                case Columns::Score:
+                case Columns::EntryScore:
                     return AnilistUtils::entryScoreToPrettyString(anime.entry.state().score, this->score_format_);
                 case Columns::Format:
                     return AnilistUtils::mediaFormatToPrettyString(anime.media.format);
@@ -192,7 +192,7 @@ QVariant AnimeListModel::data(const QModelIndex &index, int role) const {
         // Color
         case Qt::ForegroundRole: {
             switch (column) {
-                case Columns::Score: {
+                case Columns::EntryScore: {
                     if (anime.entry.state().score <= 0) {
                         return QBrush(Qt::gray);
                     }
@@ -305,7 +305,7 @@ QVariant AnimeListModel::headerData(int section, Qt::Orientation orientation, in
                     return QStringLiteral("Anime title");
                 case Columns::Progress:
                     return QStringLiteral("Progress");
-                case Columns::Score:
+                case Columns::EntryScore:
                     return QStringLiteral("Score");
                 case Columns::Format:
                     return QStringLiteral("Format");
@@ -358,7 +358,7 @@ Qt::ItemFlags AnimeListModel::flags(const QModelIndex &index) const {
     switch (static_cast<Columns>(index.column())) {
         case Columns::Progress:
             return QAbstractItemModel::flags(index) | Qt::ItemIsEditable;
-        case Columns::Score:
+        case Columns::EntryScore:
             return QAbstractItemModel::flags(index) | Qt::ItemIsEditable;
         case Columns::EntryStatus:
             return QAbstractItemModel::flags(index) | Qt::ItemIsEditable;
