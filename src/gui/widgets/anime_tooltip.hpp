@@ -22,7 +22,7 @@ public:
                          const QString &status,
                          const QString &season,
                          const QString &genres,
-                         const QString &score);
+                         const QString &rating);
 
     void showAtPosition(const QPoint &global_pos);
     void updatePosition(const QPoint &global_pos);
@@ -41,7 +41,7 @@ private:
     QLabel *status_;
     QLabel *season_;
     QLabel *genres_;
-    QLabel *score_;
+    QLabel *rating_;
 
     void initWidget();
     void setupWidget();

@@ -601,7 +601,7 @@
                   </widget>
                  </item>
                  <item row="11" column="1">
-                  <widget class="QLabel" name="labelScore">
+                  <widget class="QLabel" name="labelRating">
                    <property name="sizePolicy">
                     <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
                      <horstretch>0</horstretch>
@@ -612,7 +612,7 @@
                     <cursorShape>IBeamCursor</cursorShape>
                    </property>
                    <property name="text">
-                    <string>Score</string>
+                    <string>Rating</string>
                    </property>
                    <property name="wordWrap">
                     <bool>true</bool>
@@ -908,7 +908,7 @@
                   </widget>
                  </item>
                  <item row="11" column="0">
-                  <widget class="QLabel" name="labelScoreTitle">
+                  <widget class="QLabel" name="labelRatingTitle">
                    <property name="sizePolicy">
                     <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
                      <horstretch>0</horstretch>
@@ -922,7 +922,7 @@
                     </size>
                    </property>
                    <property name="text">
-                    <string>Score:</string>
+                    <string>Rating:</string>
                    </property>
                    <property name="wordWrap">
                     <bool>true</bool>

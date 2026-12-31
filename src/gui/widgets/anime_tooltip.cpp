@@ -24,7 +24,7 @@ void AnimeTooltip::updateAnimeInfo(const QString &cover_url,
                                    const QString &status,
                                    const QString &season,
                                    const QString &genres,
-                                   const QString &score) {
+                                   const QString &rating) {
 
     auto *image_request = Cache::requestPixmap(cover_url);
     connect(image_request, &ImageRequest::finished, this, [this] (const QPixmap &pixmap) {
@@ -55,7 +55,7 @@ void AnimeTooltip::updateAnimeInfo(const QString &cover_url,
     this->status_->setText(status);
     this->season_->setText(season);
     this->genres_->setText(genres);
-    this->score_->setText(score);
+    this->rating_->setText(rating);
 }
 
 void AnimeTooltip::showAtPosition(const QPoint &global_pos) {
@@ -95,7 +95,7 @@ void AnimeTooltip::initWidget() {
     this->status_ = new QLabel(this);
     this->season_ = new QLabel(this);
     this->genres_ = new QLabel(this);
-    this->score_ = new QLabel(this);
+    this->rating_ = new QLabel(this);
 
     this->genres_->setWordWrap(true);
 }
@@ -174,8 +174,8 @@ void AnimeTooltip::setupLayout() {
     g_layout->addWidget(new QLabel(QStringLiteral("Genres:"), this), 5, 0);
     g_layout->addWidget(this->genres_, 5, 1);
 
-    g_layout->addWidget(new QLabel(QStringLiteral("Score:"), this), 6, 0);
-    g_layout->addWidget(this->score_, 6, 1);
+    g_layout->addWidget(new QLabel(QStringLiteral("Rating:"), this), 6, 0);
+    g_layout->addWidget(this->rating_, 6, 1);
 
     v_layout->addStretch();
 }
