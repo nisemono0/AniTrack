@@ -25,6 +25,8 @@ signals:
 private:
     Ui::LoginTokenDialog *ui_;
 
+    void initDialog();
+    void setupDialog();
 };
 
 

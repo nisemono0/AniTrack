@@ -1,5 +1,7 @@
 #include "gui/dialogs/settings_dialog.hpp"
 
+#include "app/app_resources.hpp"
+
 #include "base/settings/settings_keys.hpp"
 
 #include "utils/settings.hpp"
@@ -15,28 +17,6 @@ SettingsDialog::SettingsDialog(QWidget *parent) :
     this->initDialog();
     this->setupDialog();
     this->updateDialog();
-
-    connect(this, &QDialog::accepted, this, &SettingsDialog::onDialogAccepted);
-
-    auto *restore_button = this->ui_->buttonBox->button(QDialogButtonBox::RestoreDefaults);
-    connect(restore_button, &QPushButton::clicked, this, &SettingsDialog::onResetClicked);
-
-    connect(this->ui_->pushButtonAddMPRISService, &QPushButton::clicked, this, [this] {
-        const QString mpris_service = this->ui_->lineEditMPRISServiceName->text();
-        const bool item_exists = this->ui_->comboBoxAllowedMPRISService->findText(mpris_service) != -1;
-
-        if (!mpris_service.isEmpty() && !item_exists) {
-            this->ui_->comboBoxAllowedMPRISService->addItem(mpris_service);
-        }
-    });
-
-    connect(this->ui_->pushButtonRemoveMPRISService, &QPushButton::clicked, this, [this] {
-        const int item_index = this->ui_->comboBoxAllowedMPRISService->currentIndex();
-
-        if (item_index >= 0) {
-            this->ui_->comboBoxAllowedMPRISService->removeItem(item_index);
-        }
-    });
 }
 
 SettingsDialog::~SettingsDialog() {
@@ -56,9 +36,26 @@ void SettingsDialog::showOrFocus() {
 
 void SettingsDialog::initDialog() {
     this->ui_->setupUi(this);
+
+    this->ui_->buttonBox->button(QDialogButtonBox::RestoreDefaults)->setIcon(
+        QIcon(AppResources::Icons::Restore)
+    );
+
+    this->ui_->buttonBox->button(QDialogButtonBox::Save)->setIcon(
+        QIcon(AppResources::Icons::Save)
+    );
+
+    this->ui_->buttonBox->button(QDialogButtonBox::Close)->setIcon(
+        QIcon(AppResources::Icons::X)
+    );
 }
 
 void SettingsDialog::setupDialog() {
+    connect(this, &QDialog::accepted, this, &SettingsDialog::onDialogAccepted);
+
+    auto *restore_button = this->ui_->buttonBox->button(QDialogButtonBox::RestoreDefaults);
+    connect(restore_button, &QPushButton::clicked, this, &SettingsDialog::onResetClicked);
+
     connect(this->ui_->checkBoxEnableRecognition, &QCheckBox::checkStateChanged, this, [this] (Qt::CheckState state) {
         const bool recognition_enabled = state == Qt::Checked;
         const bool recognition_popup_enabled = this->ui_->checkBoxEnableRecognitionPopup->checkState() == Qt::Checked;
@@ -95,6 +92,23 @@ void SettingsDialog::setupDialog() {
         this->ui_->spinBoxPopupTimerDelay->setEnabled(recognition_popup_enabled);
         this->ui_->checkBoxDisplayPopupTimeLeft->setEnabled(recognition_popup_enabled);
         this->ui_->checkBoxAutomaticPopupAccept->setEnabled(recognition_popup_enabled);
+    });
+
+    connect(this->ui_->pushButtonAddMPRISService, &QPushButton::clicked, this, [this] {
+        const QString mpris_service = this->ui_->lineEditMPRISServiceName->text();
+        const bool item_exists = this->ui_->comboBoxAllowedMPRISService->findText(mpris_service) != -1;
+
+        if (!mpris_service.isEmpty() && !item_exists) {
+            this->ui_->comboBoxAllowedMPRISService->addItem(mpris_service);
+        }
+    });
+
+    connect(this->ui_->pushButtonRemoveMPRISService, &QPushButton::clicked, this, [this] {
+        const int item_index = this->ui_->comboBoxAllowedMPRISService->currentIndex();
+
+        if (item_index >= 0) {
+            this->ui_->comboBoxAllowedMPRISService->removeItem(item_index);
+        }
     });
 }
 

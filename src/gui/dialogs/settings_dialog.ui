@@ -175,6 +175,10 @@
        <property name="text">
         <string>Add</string>
        </property>
+       <property name="icon">
+        <iconset resource="../../res/resources.qrc">
+         <normaloff>:/icons/plus</normaloff>:/icons/plus</iconset>
+       </property>
       </widget>
      </item>
     </layout>
@@ -204,6 +208,10 @@
        </property>
        <property name="text">
         <string>Remove</string>
+       </property>
+       <property name="icon">
+        <iconset resource="../../res/resources.qrc">
+         <normaloff>:/icons/minus</normaloff>:/icons/minus</iconset>
        </property>
       </widget>
      </item>
@@ -479,7 +487,9 @@
    </item>
   </layout>
  </widget>
- <resources/>
+ <resources>
+  <include location="../../res/resources.qrc"/>
+ </resources>
  <connections>
   <connection>
    <sender>buttonBox</sender>

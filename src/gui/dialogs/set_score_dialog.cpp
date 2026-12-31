@@ -1,6 +1,10 @@
 #include "gui/dialogs/set_score_dialog.hpp"
 
+#include "app/app_resources.hpp"
+
 #include "utils/anilist.hpp"
+
+#include <QPushButton>
 
 
 SetScoreDialog::SetScoreDialog(
@@ -11,9 +15,8 @@ SetScoreDialog::SetScoreDialog(
 ) : QDialog(parent),
     ui_(new Ui::SetScoreDialog) {
 
-    this->ui_->setupUi(this);
-
-    this->setAttribute(Qt::WA_DeleteOnClose);
+    this->initDialog();
+    this->setupDialog();
 
     connect(this->ui_->spinBoxScore, &QSpinBox::valueChanged, this, [this, score_format] (int value) {
         this->ui_->labelPrettyScore->setText(
@@ -22,14 +25,29 @@ SetScoreDialog::SetScoreDialog(
     });
 
     this->populateDialog(anime_list, title_language);
-
-    connect(this, &QDialog::accepted, this, [this] {
-        emit scoreAccepted(this->ui_->spinBoxScore->value());
-    });
 }
 
 SetScoreDialog::~SetScoreDialog() {
     delete this->ui_;
+}
+
+void SetScoreDialog::initDialog() {
+    this->ui_->setupUi(this);
+    this->setAttribute(Qt::WA_DeleteOnClose);
+
+    this->ui_->buttonBox->button(QDialogButtonBox::Ok)->setIcon(
+        QIcon(AppResources::Icons::Check)
+    );
+
+    this->ui_->buttonBox->button(QDialogButtonBox::Cancel)->setIcon(
+        QIcon(AppResources::Icons::X)
+    );
+}
+
+void SetScoreDialog::setupDialog() {
+    connect(this, &QDialog::accepted, this, [this] {
+        emit scoreAccepted(this->ui_->spinBoxScore->value());
+    });
 }
 
 void SetScoreDialog::populateDialog(const QList<AnilistAnime> &anime_list, AnilistAccount::TitleLanguage title_language) {

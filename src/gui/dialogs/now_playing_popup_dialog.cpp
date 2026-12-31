@@ -5,6 +5,8 @@
 #include "utils/log.hpp"
 #include "utils/cache.hpp"
 
+#include <QPushButton>
+
 
 NowPlayingPopupDialog::NowPlayingPopupDialog(
     const QString &header_text,
@@ -15,20 +17,13 @@ NowPlayingPopupDialog::NowPlayingPopupDialog(
 ) : QDialog(parent),
     ui_(new Ui::NowPlayingPopupDialog) {
 
-    this->ui_->setupUi(this);
+    this->initDialog();
+    this->setupDialog();
 
     this->setHeaderText(header_text);
     this->setBodyText(body_text);
     this->setCoverUrl(cover_url);
     this->setPopupType(popup_type);
-
-    this->setAttribute(Qt::WA_DeleteOnClose);
-
-    connect(this, &QDialog::rejected, this, &NowPlayingPopupDialog::popupRejected);
-    connect(this, &QDialog::accepted, this, [this] {
-        emit popupAccepted(this->popup_type_);
-    });
-
 }
 
 NowPlayingPopupDialog::~NowPlayingPopupDialog() {
@@ -69,6 +64,27 @@ void NowPlayingPopupDialog::setPopupType(PopupType popup_type) {
 void NowPlayingPopupDialog::resizeEvent(QResizeEvent *event) {
     QDialog::resizeEvent(event);
     this->updateCoverImage();
+}
+
+void NowPlayingPopupDialog::initDialog() {
+    this->ui_->setupUi(this);
+
+    this->setAttribute(Qt::WA_DeleteOnClose);
+
+    this->ui_->buttonBox->button(QDialogButtonBox::Yes)->setIcon(
+        QIcon(AppResources::Icons::Check)
+    );
+
+    this->ui_->buttonBox->button(QDialogButtonBox::No)->setIcon(
+        QIcon(AppResources::Icons::X)
+    );
+}
+
+void NowPlayingPopupDialog::setupDialog() {
+    connect(this, &QDialog::rejected, this, &NowPlayingPopupDialog::popupRejected);
+    connect(this, &QDialog::accepted, this, [this] {
+        emit popupAccepted(this->popup_type_);
+    });
 }
 
 void NowPlayingPopupDialog::updateCoverImage() {

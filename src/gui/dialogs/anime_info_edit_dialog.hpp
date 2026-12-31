@@ -62,6 +62,9 @@ private:
     AnilistEntry::State original_state_;
     AnilistEntry::State new_state_;
 
+    void initDialog();
+    void setupDialog();
+
     void setAnime(const AnilistAnime &anime);
     void setMedia(const AnilistMedia &media);
 

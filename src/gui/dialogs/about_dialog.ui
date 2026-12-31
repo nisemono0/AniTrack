@@ -305,6 +305,10 @@
          <property name="text">
           <string>Copy to clipboard</string>
          </property>
+         <property name="icon">
+          <iconset resource="../../res/resources.qrc">
+           <normaloff>:/icons/copy</normaloff>:/icons/copy</iconset>
+         </property>
         </widget>
        </item>
       </layout>

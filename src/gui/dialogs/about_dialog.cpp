@@ -1,5 +1,7 @@
 #include "gui/dialogs/about_dialog.hpp"
 
+#include "app/app_resources.hpp"
+
 #include <QPushButton>
 #include <QClipboard>
 
@@ -8,10 +10,45 @@ AboutDialog::AboutDialog(QWidget *parent) :
     QDialog(parent),
     ui_(new Ui::AboutDialog) {
 
+    this->initDialog();
+    this->setupDialog();
+}
+
+AboutDialog::~AboutDialog() {
+    delete this->ui_;
+}
+
+void AboutDialog::showOrFocus() {
+    if (this->isVisible()) {
+        this->raise();
+        this->activateWindow();
+        return;
+    }
+    this->show();
+}
+
+void AboutDialog::initDialog() {
     this->ui_->setupUi(this);
 
-    this->setupDialog();
+    this->ui_->labelAppNameVersion->setText(
+        QStringLiteral("%1 v%2").arg(
+            QApplication::applicationName(),
+            QApplication::applicationVersion()
+        )
+    );
 
+    this->ui_->labelQt->setText(qVersion());
+    this->ui_->labelTablerIcons->setText(TABLER_ICONS_VERSION);
+    this->ui_->labelAnitomy->setText(ANITOMY_VERSION);
+    this->ui_->labelAnimeRelations->setText(ANIME_RELATIONS_VERSION);
+    this->ui_->labelUtf8proc->setText(UTF8PROC_VERSION);
+
+    this->ui_->buttonBox->button(QDialogButtonBox::Close)->setIcon(
+        QIcon(AppResources::Icons::X)
+    );
+}
+
+void AboutDialog::setupDialog() {
     connect(this->ui_->pushButtonCopyToClipboard, &QPushButton::clicked, this, [this] {
         auto *clipboard = QApplication::clipboard();
         const QString info = QStringLiteral(
@@ -32,34 +69,5 @@ AboutDialog::AboutDialog(QWidget *parent) :
 
         clipboard->setText(info);
     });
-}
-
-AboutDialog::~AboutDialog() {
-    delete this->ui_;
-}
-
-void AboutDialog::showOrFocus() {
-    if (this->isVisible()) {
-        this->raise();
-        this->activateWindow();
-        return;
-    }
-    this->show();
-}
-
-void AboutDialog::setupDialog() {
-    this->ui_->labelAppNameVersion->setText(
-        QStringLiteral("%1 v%2").arg(
-            QApplication::applicationName(),
-            QApplication::applicationVersion()
-        )
-    );
-
-    this->ui_->labelQt->setText(qVersion());
-    this->ui_->labelTablerIcons->setText(TABLER_ICONS_VERSION);
-    this->ui_->labelAnitomy->setText(ANITOMY_VERSION);
-    this->ui_->labelAnimeRelations->setText(ANIME_RELATIONS_VERSION);
-    this->ui_->labelUtf8proc->setText(UTF8PROC_VERSION);
-
 }
 

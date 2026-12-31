@@ -12,35 +12,8 @@ LoggerDialog::LoggerDialog(QWidget *parent) :
     QDialog(parent),
     ui_(new Ui::LoggerDialog) {
 
-    // Ui setup
-    this->ui_->setupUi(this);
-
-    // Set standard icons for buttons
-    this->ui_->pushButtonSaveLogs->setIcon(
-        this->style()->standardIcon(QStyle::SP_DialogSaveButton)
-    );
-    this->ui_->pushButtonClearLogs->setIcon(
-        this->style()->standardIcon(QStyle::SP_DialogResetButton)
-    );
-    this->ui_->pushButtonClose->setIcon(
-        this->style()->standardIcon(QStyle::SP_DialogCloseButton)
-    );
-
-    // Event filters for buttons
-    this->ui_->pushButtonSaveLogs->installEventFilter(this);
-    this->ui_->pushButtonClearLogs->installEventFilter(this);
-    this->ui_->pushButtonClose->installEventFilter(this);
-
-    // Show default status tip
-    this->showDefaultStatusTip();
-
-    // Save/Clear/Close buttons
-    connect(this->ui_->pushButtonSaveLogs, &QPushButton::clicked, this, &LoggerDialog::saveLogs);
-    connect(this->ui_->pushButtonClearLogs, &QPushButton::clicked, this->ui_->plainTextEditLogs, &QPlainTextEdit::clear);
-    connect(this->ui_->pushButtonClose, &QPushButton::clicked, this, &LoggerDialog::hide);
-    // Update status tip when block count changes
-    connect(this->ui_->plainTextEditLogs, &QPlainTextEdit::blockCountChanged, this, &LoggerDialog::onBlockCountChanged);
-
+    this->initDialog();
+    this->setupDialog();
 }
 
 LoggerDialog::~LoggerDialog() {
@@ -85,6 +58,28 @@ bool LoggerDialog::eventFilter(QObject *o, QEvent *e) {
     }
 
     return QDialog::eventFilter(o, e);
+}
+
+void LoggerDialog::initDialog() {
+    // Ui setup
+    this->ui_->setupUi(this);
+
+    // Event filters for buttons
+    this->ui_->pushButtonSaveLogs->installEventFilter(this);
+    this->ui_->pushButtonClearLogs->installEventFilter(this);
+    this->ui_->pushButtonClose->installEventFilter(this);
+
+    // Show default status tip
+    this->showDefaultStatusTip();
+}
+
+void LoggerDialog::setupDialog() {
+    // Save/Clear/Close buttons
+    connect(this->ui_->pushButtonSaveLogs, &QPushButton::clicked, this, &LoggerDialog::saveLogs);
+    connect(this->ui_->pushButtonClearLogs, &QPushButton::clicked, this->ui_->plainTextEditLogs, &QPlainTextEdit::clear);
+    connect(this->ui_->pushButtonClose, &QPushButton::clicked, this, &LoggerDialog::hide);
+    // Update status tip when block count changes
+    connect(this->ui_->plainTextEditLogs, &QPlainTextEdit::blockCountChanged, this, &LoggerDialog::onBlockCountChanged);
 }
 
 void LoggerDialog::showDefaultStatusTip() {

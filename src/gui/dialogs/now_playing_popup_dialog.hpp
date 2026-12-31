@@ -47,6 +47,9 @@ private:
 
     PopupType popup_type_;
 
+    void initDialog();
+    void setupDialog();
+
     void updateCoverImage();
 };
 

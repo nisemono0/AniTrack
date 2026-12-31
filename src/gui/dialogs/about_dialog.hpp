@@ -22,6 +22,7 @@ public slots:
 private:
     Ui::AboutDialog *ui_;
 
+    void initDialog();
     void setupDialog();
 };
 

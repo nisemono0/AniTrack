@@ -29,6 +29,9 @@ signals:
 private:
     Ui::SetEpisodeDialog *ui_;
 
+    void initDialog();
+    void setupDialog();
+
     void populateDialog(const QList<AnilistAnime> &anime_list, AnilistAccount::TitleLanguage title_language);
 };
 

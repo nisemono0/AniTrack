@@ -1,6 +1,10 @@
 #include "gui/dialogs/set_episode_dialog.hpp"
 
+#include "app/app_resources.hpp"
+
 #include "utils/anilist.hpp"
+
+#include <QPushButton>
 
 
 SetEpisodeDialog::SetEpisodeDialog(
@@ -10,19 +14,33 @@ SetEpisodeDialog::SetEpisodeDialog(
 ) : QDialog(parent),
     ui_(new Ui::SetEpisodeDialog) {
 
-    this->ui_->setupUi(this);
+    this->initDialog();
+    this->setupDialog();
 
     this->populateDialog(anime_list, title_language);
-
-    this->setAttribute(Qt::WA_DeleteOnClose);
-
-    connect(this, &QDialog::accepted, this, [this] {
-        emit episodeAccepted(this->ui_->spinBoxEpisodeNumber->value());
-    });
 }
 
 SetEpisodeDialog::~SetEpisodeDialog() {
     delete this->ui_;
+}
+
+void SetEpisodeDialog::initDialog() {
+    this->ui_->setupUi(this);
+    this->setAttribute(Qt::WA_DeleteOnClose);
+
+    this->ui_->buttonBox->button(QDialogButtonBox::Ok)->setIcon(
+        QIcon(AppResources::Icons::Check)
+    );
+
+    this->ui_->buttonBox->button(QDialogButtonBox::Cancel)->setIcon(
+        QIcon(AppResources::Icons::X)
+    );
+}
+
+void SetEpisodeDialog::setupDialog() {
+    connect(this, &QDialog::accepted, this, [this] {
+        emit episodeAccepted(this->ui_->spinBoxEpisodeNumber->value());
+    });
 }
 
 void SetEpisodeDialog::populateDialog(const QList<AnilistAnime> &anime_list, AnilistAccount::TitleLanguage title_language) {

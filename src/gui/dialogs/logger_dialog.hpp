@@ -28,6 +28,9 @@ private:
     // Ui
     Ui::LoggerDialog *ui_;
 
+    void initDialog();
+    void setupDialog();
+
     void showDefaultStatusTip();
 
 private slots:

@@ -1,5 +1,7 @@
 #include "gui/dialogs/anime_info_edit_dialog.hpp"
 
+#include "app/app_resources.hpp"
+
 #include "utils/anilist.hpp"
 #include "utils/date.hpp"
 #include "utils/sync.hpp"
@@ -17,36 +19,8 @@ AnimeInfoEditDialog::AnimeInfoEditDialog(QWidget *parent) :
     QDialog(parent),
     ui_(new Ui::AnimeInfoEditDialog) {
 
-    this->ui_->setupUi(this);
-
-    connect(this->ui_->spinBoxEpisodesWatched, &QSpinBox::valueChanged, this, [this] (int i) {
-        this->new_state_.progress = i;
-    });
-    connect(this->ui_->spinBoxRewatches, &QSpinBox::valueChanged, this, [this] (int i) {
-        this->new_state_.repeat = i;
-    });
-    connect(this->ui_->spinBoxScore, &QSpinBox::valueChanged, this, [this] (int i) {
-        this->new_state_.score = i;
-        this->ui_->labelFormattedScore->setText(
-            AnilistUtils::entryScoreToPrettyString(i, this->score_format_)
-        );
-    });
-    connect(this->ui_->comboBoxEditStatus, &AnimeStatusComboBox::animeStatusActivated, this, [this] (AnilistEntry::Status status) {
-        this->new_state_.status = status;
-    });
-    connect(this->ui_->widgetStartedDatePicker, &DatePicker::dateChanged, this, [this] (QDate date) {
-        this->new_state_.started_at = date;
-    });
-    connect(this->ui_->widgetCompletedDatePicker, &DatePicker::dateChanged, this, [this] (QDate date) {
-        this->new_state_.completed_at = date;
-    });
-    connect(this->ui_->plainTextEditNotes, &QPlainTextEdit::textChanged, this, [this] {
-        this->new_state_.notes = this->ui_->plainTextEditNotes->toPlainText();
-    });
-
-    connect(this->ui_->buttonBox, &QDialogButtonBox::accepted, this, &AnimeInfoEditDialog::updateAnime);
-    connect(this->ui_->buttonBox, &QDialogButtonBox::rejected, this, &AnimeInfoEditDialog::rejectDialog);
-    connect(this->ui_->comboBoxAddStatus, &AnimeStatusComboBox::animeStatusActivated, this, &AnimeInfoEditDialog::addAnime);
+    this->initDialog();
+    this->setupDialog();
 }
 
 AnimeInfoEditDialog::~AnimeInfoEditDialog() {
@@ -146,6 +120,49 @@ void AnimeInfoEditDialog::showOrFocusAdd(const AnilistMedia &media) {
     this->ui_->comboBoxAddStatus->setCurrentIndex(-1);
 
     this->showOrFocus();
+}
+
+void AnimeInfoEditDialog::initDialog() {
+    this->ui_->setupUi(this);
+
+    this->ui_->buttonBox->button(QDialogButtonBox::Save)->setIcon(
+        QIcon(AppResources::Icons::Save)
+    );
+
+    this->ui_->buttonBox->button(QDialogButtonBox::Close)->setIcon(
+        QIcon(AppResources::Icons::X)
+    );
+}
+
+void AnimeInfoEditDialog::setupDialog() {
+    connect(this->ui_->spinBoxEpisodesWatched, &QSpinBox::valueChanged, this, [this] (int i) {
+        this->new_state_.progress = i;
+    });
+    connect(this->ui_->spinBoxRewatches, &QSpinBox::valueChanged, this, [this] (int i) {
+        this->new_state_.repeat = i;
+    });
+    connect(this->ui_->spinBoxScore, &QSpinBox::valueChanged, this, [this] (int i) {
+        this->new_state_.score = i;
+        this->ui_->labelFormattedScore->setText(
+            AnilistUtils::entryScoreToPrettyString(i, this->score_format_)
+        );
+    });
+    connect(this->ui_->comboBoxEditStatus, &AnimeStatusComboBox::animeStatusActivated, this, [this] (AnilistEntry::Status status) {
+        this->new_state_.status = status;
+    });
+    connect(this->ui_->widgetStartedDatePicker, &DatePicker::dateChanged, this, [this] (QDate date) {
+        this->new_state_.started_at = date;
+    });
+    connect(this->ui_->widgetCompletedDatePicker, &DatePicker::dateChanged, this, [this] (QDate date) {
+        this->new_state_.completed_at = date;
+    });
+    connect(this->ui_->plainTextEditNotes, &QPlainTextEdit::textChanged, this, [this] {
+        this->new_state_.notes = this->ui_->plainTextEditNotes->toPlainText();
+    });
+
+    connect(this->ui_->buttonBox, &QDialogButtonBox::accepted, this, &AnimeInfoEditDialog::updateAnime);
+    connect(this->ui_->buttonBox, &QDialogButtonBox::rejected, this, &AnimeInfoEditDialog::rejectDialog);
+    connect(this->ui_->comboBoxAddStatus, &AnimeStatusComboBox::animeStatusActivated, this, &AnimeInfoEditDialog::addAnime);
 }
 
 void AnimeInfoEditDialog::setAnime(const AnilistAnime &anime) {
