@@ -9,6 +9,8 @@
 #include "utils/settings.hpp"
 #include "utils/notif.hpp"
 
+#include <QPointer>
+
 
 RecognitionNowPlayingPage::RecognitionNowPlayingPage(QWidget *parent) :
     QWidget(parent),
@@ -150,7 +152,7 @@ void RecognitionNowPlayingPage::updateExternalLinks() {
 
         auto *h_layout = new QHBoxLayout();
 
-        QLabel *site_icon = new QLabel();
+        QPointer<QLabel> site_icon = new QLabel();
         site_icon->setFixedSize(
             RecognitionNowPlayingPage::ExternalLinkIconSize,
             RecognitionNowPlayingPage::ExternalLinkIconSize
@@ -164,7 +166,11 @@ void RecognitionNowPlayingPage::updateExternalLinks() {
         }
 
         auto *request = Cache::requestPixmap(external_link.icon);
-        connect(request, &ImageRequest::finished, this, [this, site_icon] (const QPixmap &pixmap) {
+        connect(request, &ImageRequest::finished, this, [site_icon] (const QPixmap &pixmap) {
+            if (!site_icon) {
+                return;
+            }
+
             site_icon->setPixmap(
                 pixmap.scaled(
                     site_icon->size(),
@@ -174,6 +180,10 @@ void RecognitionNowPlayingPage::updateExternalLinks() {
             );
         });
         connect(request, &ImageRequest::failed, this, [this, site_icon] {
+            if (!site_icon) {
+                return;
+            }
+
             site_icon->setPixmap(
                 this->no_external_link_icon_.scaled(
                     site_icon->size(),
@@ -183,7 +193,7 @@ void RecognitionNowPlayingPage::updateExternalLinks() {
             );
         });
 
-        QLabel *site_name = new QLabel();
+        QPointer<QLabel> site_name = new QLabel();
         site_name->setDisabled(external_link.is_disabled);
         site_name->setOpenExternalLinks(!external_link.is_disabled);
         site_name->setWordWrap(true);
