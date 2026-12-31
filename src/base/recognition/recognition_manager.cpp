@@ -17,13 +17,10 @@ RecognitionManager::RecognitionManager(
     this->initWatcher();
 
     this->anime_redirection_ = new AnimeRedirection(this);
-
-    this->applySettings();
-    connect(App::instance()->settings(), &AppSettings::settingsChanged, this, &RecognitionManager::applySettings);
 }
 
-void RecognitionManager::registerRunningPlayers() {
-    this->mpris_watcher_->registerRunningPlayers();
+void RecognitionManager::startupRecognition() {
+    this->applySettings();
 }
 
 void RecognitionManager::onSyncFinished() {
@@ -54,6 +51,36 @@ void RecognitionManager::onRecognizedAnimeSelected(const AnilistAnime &selected_
     this->recognition_cache_->add(this->recognized_file_info_.title, selected_anime.media.id);
 
     this->handleSingleMatch(selected_anime.media.id);
+}
+
+void RecognitionManager::applySettings() {
+    this->recognition_enabled_ = Settings::get(
+        Settings::Keys::Recognition::EnableAnimeRecognition,
+        Settings::Defaults::Recognition::EnableAnimeRecognition
+    );
+    this->min_score_ = Settings::get(
+        Settings::Keys::Recognition::MinMatchScore,
+        Settings::Defaults::Recognition::MinMatchScore
+    );
+    this->max_matches_ = Settings::get(
+        Settings::Keys::Recognition::MaxCacheMatches,
+        Settings::Defaults::Recognition::MaxCacheMatches
+    );
+
+    this->mpris_watcher_->reset();
+    this->mpris_watcher_->setAllowedServices(
+        Settings::get(
+            Settings::Keys::Recognition::AllowedMPRISServices,
+            Settings::Defaults::Recognition::AllowedMPRISServices
+        )
+    );
+    emit requestShowIdlePage();
+
+    if (!this->recognition_enabled_) {
+        this->resetRecognition();
+    } else {
+        this->mpris_watcher_->registerRunningPlayers();
+    }
 }
 
 void RecognitionManager::resetRecognition() {
@@ -213,35 +240,5 @@ void RecognitionManager::onMediaFileChanged(const QString &filename) {
 void RecognitionManager::onMprisServicesCleared() {
     this->resetRecognition();
     emit requestShowIdlePage();
-}
-
-void RecognitionManager::applySettings() {
-    this->recognition_enabled_ = Settings::get(
-        Settings::Keys::Recognition::EnableAnimeRecognition,
-        Settings::Defaults::Recognition::EnableAnimeRecognition
-    );
-    this->min_score_ = Settings::get(
-        Settings::Keys::Recognition::MinMatchScore,
-        Settings::Defaults::Recognition::MinMatchScore
-    );
-    this->max_matches_ = Settings::get(
-        Settings::Keys::Recognition::MaxCacheMatches,
-        Settings::Defaults::Recognition::MaxCacheMatches
-    );
-
-    this->mpris_watcher_->setAllowedServices(
-        Settings::get(
-            Settings::Keys::Recognition::AllowedMPRISServices,
-            Settings::Defaults::Recognition::AllowedMPRISServices
-        )
-    );
-
-    if (!this->recognition_enabled_) {
-        this->resetRecognition();
-        emit requestShowIdlePage();
-    } else {
-        this->mpris_watcher_->reset();
-        this->mpris_watcher_->registerRunningPlayers();
-    }
 }
 

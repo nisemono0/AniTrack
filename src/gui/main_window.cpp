@@ -44,7 +44,7 @@ MainWindow::MainWindow(
     this->setupMainWindow();
     this->setupTray();
 
-    connect(App::instance()->settings(), &AppSettings::settingsChanged, this, &MainWindow::applySettings);
+    this->setupSettings();
 }
 
 MainWindow::~MainWindow() {
@@ -481,6 +481,11 @@ void MainWindow::setupTray() {
     connect(this, &MainWindow::trayAboutTriggered, this->ui_->actionAbout, &QAction::trigger);
 }
 
+void MainWindow::setupSettings() {
+    connect(App::instance()->settings(), &AppSettings::settingsChanged, this, &MainWindow::applySettings);
+    connect(this, &MainWindow::requestApplyRecognitionSettings, this->app_controller_, &AppController::requestApplyRecognitionSettings);
+}
+
 void MainWindow::showInfiniteProgressDialog(const QString &title, const QString &message) {
     if (this->infinite_progress_dialog_) {
         this->infinite_progress_dialog_->raise();
@@ -634,5 +639,7 @@ void MainWindow::applySettings() {
 
     this->recognition_fail_goto_now_playing_ = recognition_fail_now_playing && recognition_enabled;
     this->recognition_fail_message_dialog_ = recognition_fail_message_dialog && recognition_enabled;
+
+    emit requestApplyRecognitionSettings();
 }
 

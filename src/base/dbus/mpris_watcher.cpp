@@ -81,8 +81,6 @@ void MprisWatcher::reset() {
 
     this->current_file_url_.clear();
     this->active_services_.clear();
-
-    emit mprisServicesCleared();
 }
 
 void MprisWatcher::setAllowedServices(const QStringList &allowed_services) {

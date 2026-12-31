@@ -32,12 +32,13 @@ AppController::AppController(
 void AppController::init() {
     this->account_manager_->ensureLoggedIn();
     this->database_controller_->initialLoad();
-    this->recognition_manager_->registerRunningPlayers();
+    this->recognition_manager_->startupRecognition();
 
-    if (Settings::get(
+    const bool update_anime_info = Settings::get(
         Settings::Keys::Sync::UpdateUserInfoOnStart,
         Settings::Defaults::Sync::UpdateUserInfoOnStart
-    )) {
+    );
+    if (update_anime_info) {
         this->account_manager_->requestUserUpdate();
     }
 
@@ -184,6 +185,8 @@ void AppController::setupRecognitionConnections() {
     connect(this->database_controller_, &DatabaseController::animeAddFinished, this->recognition_manager_, &RecognitionManager::onAnimeAddFinished);
 
     connect(this, &AppController::recognizedAnimeSelected, this->recognition_manager_, &RecognitionManager::onRecognizedAnimeSelected);
+
+    connect(this, &AppController::requestApplyRecognitionSettings, this->recognition_manager_, &RecognitionManager::applySettings);
 }
 
 void AppController::onInfoOccurred(const QString &context, const QString &message) {

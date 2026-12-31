@@ -23,13 +23,15 @@ public:
     );
     ~RecognitionManager() = default;
 
-    void registerRunningPlayers();
+    void startupRecognition();
 
 public slots:
     void onSyncFinished();
 
     void onAnimeAddFinished(const QList<AnilistAnime> &anime_list);
     void onRecognizedAnimeSelected(const AnilistAnime &selected_anime);
+
+    void applySettings();
 
 signals:
     void requestShowNoMatchPage(const QString &message);
@@ -67,8 +69,6 @@ private:
 private slots:
     void onMediaFileChanged(const QString &filename);
     void onMprisServicesCleared();
-
-    void applySettings();
 
 };
 

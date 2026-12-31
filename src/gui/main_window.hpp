@@ -57,6 +57,8 @@ signals:
 
     void exitTriggered();
 
+    void requestApplyRecognitionSettings();
+
 protected:
     void keyPressEvent(QKeyEvent *event) override;
     void hideEvent(QHideEvent *event) override;
@@ -110,6 +112,8 @@ private:
     void setupMainWindow();
 
     void setupTray();
+
+    void setupSettings();
 
 private slots:
     // Show/Close the infinite progress dialog

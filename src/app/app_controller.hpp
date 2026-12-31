@@ -121,6 +121,8 @@ signals:
 
     void recognizedAnimeSelected(const AnilistAnime &recognized_anime);
 
+    void requestApplyRecognitionSettings();
+
     // Ui
     void requestShowInfiniteProgressDialog(const QString &title, const QString &message);
     void requestCloseInfiniteProgressDialog();
