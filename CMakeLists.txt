@@ -26,7 +26,7 @@ function(get_git_version output_var source_dir)
 endfunction()
 
 # Set tabler-icons version used
-set(TABLER_ICONS_VERSION "3.61.0")
+set(TABLER_ICONS_VERSION "3.65.0")
 # Set anitomy version
 get_git_version(ANITOMY_VERSION "${CMAKE_SOURCE_DIR}/deps/anitomy")
 # Set anime-relations version
